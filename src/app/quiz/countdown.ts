@@ -35,7 +35,9 @@ export class Countdown {
     this.remainingSeconds.set(seconds);
     this.ticking = setInterval(() => {
       this.remainingSeconds.update((remaining) => remaining - 1);
-      if (this.remainingSeconds() > 0) return;
+      if (this.remainingSeconds() > 0) {
+        return;
+      }
       this.stop();
       ring();
     }, oneSecond);

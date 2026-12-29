@@ -30,7 +30,9 @@ const videoIdFormat = /^[\w-]{11}$/;
  * @returns The 11 character video id, or `null` if the text is not a link to a YouTube video.
  */
 export function findYoutubeVideoId(link: string): string | null {
-  if (!URL.canParse(link)) return null;
+  if (!URL.canParse(link)) {
+    return null;
+  }
 
   const { hostname, pathname, searchParams } = new URL(link);
   let videoId: string | null | undefined;

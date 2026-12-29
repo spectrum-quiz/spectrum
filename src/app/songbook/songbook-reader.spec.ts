@@ -8,7 +8,9 @@ function findProblems(content: unknown): readonly string[] {
   try {
     new SongbookReader().read(typeof content === 'string' ? content : JSON.stringify(content));
   } catch (error) {
-    if (error instanceof SongbookError) return error.problems;
+    if (error instanceof SongbookError) {
+      return error.problems;
+    }
     throw error;
   }
   return [];

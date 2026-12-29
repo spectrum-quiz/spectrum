@@ -73,12 +73,16 @@ export type PlayerMessage = JoinMessage | ChooseCategoryMessage | BuzzMessage | 
  * @returns The checked message with a tidied player name, or `null` if the data makes no sense.
  */
 export function readPlayerMessage(data: unknown): PlayerMessage | null {
-  if (typeof data !== 'object' || data === null) return null;
+  if (typeof data !== 'object' || data === null) {
+    return null;
+  }
 
   const { type, playerId, name, category } = data as Readonly<Record<string, unknown>>;
   switch (type) {
     case 'join': {
-      if (typeof playerId !== 'string' || !playerId || typeof name !== 'string') return null;
+      if (typeof playerId !== 'string' || !playerId || typeof name !== 'string') {
+        return null;
+      }
       const tidyName = name.trim().slice(0, maximumNameLength);
       return tidyName ? { type, playerId, name: tidyName } : null;
     }

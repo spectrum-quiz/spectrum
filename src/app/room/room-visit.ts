@@ -160,7 +160,9 @@ export class RoomVisit {
    * @param message What to say.
    */
   say(message: PlayerMessage): void {
-    if (this.line?.open) this.line.send(message);
+    if (this.line?.open) {
+      this.line.send(message);
+    }
   }
 
   /**
@@ -188,7 +190,9 @@ export class RoomVisit {
     });
     peer.on('error', (error) => {
       // Once the line to the TV is open, the PeerJS service is no longer needed and may fail.
-      if (!this.line?.open) this.handleLostCall(peer, error.type);
+      if (!this.line?.open) {
+        this.handleLostCall(peer, error.type);
+      }
     });
   }
 
@@ -212,7 +216,9 @@ export class RoomVisit {
    * @param reason Name PeerJS gives to the kind of problem, if it is known.
    */
   private handleLostCall(peer: Peer, reason?: string): void {
-    if (this.peer !== peer) return;
+    if (this.peer !== peer) {
+      return;
+    }
 
     this.hangUp();
     if (this.status() === 'entering') {
@@ -235,7 +241,9 @@ export class RoomVisit {
    */
   private callAgainAfterBreak(): void {
     const wasInside = this.status() === 'inside' || this.status() === 'returning';
-    if (this.document.visibilityState !== 'visible' || !wasInside || !this.ticket) return;
+    if (this.document.visibilityState !== 'visible' || !wasInside || !this.ticket) {
+      return;
+    }
 
     this.currentStatus.set('returning');
     this.call(this.ticket);

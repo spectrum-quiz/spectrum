@@ -74,7 +74,9 @@ export class FakeLine extends FakeEventSource {
    * Ends the connection. Both devices are informed.
    */
   close(): void {
-    if (!this.open) return;
+    if (!this.open) {
+      return;
+    }
     this.open = this.otherEnd.open = false;
     this.emit('close');
     this.otherEnd.emit('close');

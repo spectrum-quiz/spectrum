@@ -82,7 +82,9 @@ export class Quizmaster {
    */
   startQuiz(): void {
     const songbook = this.songbook();
-    if (songbook && this.isReady()) this.runningQuiz.set(new Quiz(songbook, this.players));
+    if (songbook && this.isReady()) {
+      this.runningQuiz.set(new Quiz(songbook, this.players));
+    }
   }
 
   /**
@@ -109,13 +111,18 @@ export class Quizmaster {
 
     const player = this.players.find(playerId);
     const quiz = this.quiz();
-    if (!player || !quiz) return;
+    if (!player || !quiz) {
+      return;
+    }
 
     if (message.type === 'buzz') {
       quiz.buzz(player);
     } else if (player === quiz.currentPlayer()) {
-      if (message.type === 'choose-category') quiz.chooseCategory(message.category);
-      else quiz.continue();
+      if (message.type === 'choose-category') {
+        quiz.chooseCategory(message.category);
+      } else {
+        quiz.continue();
+      }
     }
   }
 

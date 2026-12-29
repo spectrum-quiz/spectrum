@@ -125,11 +125,15 @@ export class Quiz {
    * @param name Name of the chosen category. Unknown and used-up categories are ignored.
    */
   chooseCategory(name: string): void {
-    if (this.phase() !== 'choosing') return;
+    if (this.phase() !== 'choosing') {
+      return;
+    }
 
     const deck = this.decks.find((candidate) => candidate.name === name);
     const song = deck?.draw();
-    if (!deck || !song) return;
+    if (!deck || !song) {
+      return;
+    }
 
     this.drawnFrom.set(deck);
     this.drawnSong.set(song);
@@ -141,7 +145,9 @@ export class Quiz {
    * Opens the buzzers. Call this once the loaded song can actually be heard.
    */
   startListening(): void {
-    if (this.phase() === 'cueing') this.currentPhase.set('listening');
+    if (this.phase() === 'cueing') {
+      this.currentPhase.set('listening');
+    }
   }
 
   /**
@@ -151,7 +157,9 @@ export class Quiz {
    * @param player The person who pressed the buzzer.
    */
   buzz(player: Player): void {
-    if (this.phase() !== 'listening') return;
+    if (this.phase() !== 'listening') {
+      return;
+    }
 
     this.fastestPlayer.set(player);
     this.currentPhase.set('answering');
@@ -164,7 +172,9 @@ export class Quiz {
    * song.
    */
   reveal(): void {
-    if (this.phase() !== 'listening' && this.phase() !== 'answering') return;
+    if (this.phase() !== 'listening' && this.phase() !== 'answering') {
+      return;
+    }
 
     this.answerTimer.stop();
     this.players.passTurn();
@@ -176,7 +186,9 @@ export class Quiz {
    * played. The same player chooses again, so nobody loses their turn because of a broken song.
    */
   skipSong(): void {
-    if (this.phase() !== 'cueing' && this.phase() !== 'listening') return;
+    if (this.phase() !== 'cueing' && this.phase() !== 'listening') {
+      return;
+    }
     this.beginRound();
   }
 
@@ -185,7 +197,9 @@ export class Quiz {
    * song.
    */
   continue(): void {
-    if (this.phase() === 'revealed') this.beginRound();
+    if (this.phase() === 'revealed') {
+      this.beginRound();
+    }
   }
 
   /**

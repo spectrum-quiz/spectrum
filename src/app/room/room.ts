@@ -139,7 +139,9 @@ export class Room {
    */
   announce(announcement: GameSnapshot): void {
     this.announcement = announcement;
-    for (const line of this.lines.values()) line.send(announcement);
+    for (const line of this.lines.values()) {
+      line.send(announcement);
+    }
   }
 
   /**
@@ -156,10 +158,14 @@ export class Room {
         playerId = message.playerId;
         this.letIn(playerId, line);
       }
-      if (message && playerId) this.inbox.next({ playerId, message });
+      if (message && playerId) {
+        this.inbox.next({ playerId, message });
+      }
     });
     line.on('close', () => {
-      if (playerId) this.letOut(playerId, line);
+      if (playerId) {
+        this.letOut(playerId, line);
+      }
     });
   }
 
@@ -173,8 +179,12 @@ export class Room {
   private letIn(playerId: string, line: DataConnection): void {
     const previousLine = this.lines.get(playerId);
     this.lines.set(playerId, line);
-    if (previousLine !== line) previousLine?.close();
-    if (this.announcement) line.send(this.announcement);
+    if (previousLine !== line) {
+      previousLine?.close();
+    }
+    if (this.announcement) {
+      line.send(this.announcement);
+    }
   }
 
   /**
@@ -185,7 +195,9 @@ export class Room {
    * @param line The phone line that was closed.
    */
   private letOut(playerId: string, line: DataConnection): void {
-    if (this.lines.get(playerId) !== line) return;
+    if (this.lines.get(playerId) !== line) {
+      return;
+    }
     this.lines.delete(playerId);
     this.exit.next(playerId);
   }
@@ -198,7 +210,9 @@ export class Room {
    */
   private reconnectLater(peer: Peer): void {
     setTimeout(() => {
-      if (peer.disconnected && !peer.destroyed) peer.reconnect();
+      if (peer.disconnected && !peer.destroyed) {
+        peer.reconnect();
+      }
     }, reconnectDelay);
   }
 
@@ -209,7 +223,9 @@ export class Room {
    * @param reason Name PeerJS gives to the kind of problem.
    */
   private handleOpeningError(reason: string): void {
-    if (this.status() === 'open') return;
+    if (this.status() === 'open') {
+      return;
+    }
 
     this.peer?.destroy();
     if (reason === 'unavailable-id') {

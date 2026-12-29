@@ -33,7 +33,9 @@ export class SongbookReader {
   read(text: string): Songbook {
     this.problems = [];
     const songbook = this.readSongbook(this.parse(text));
-    if (this.problems.length > 0) throw new SongbookError(this.problems);
+    if (this.problems.length > 0) {
+      throw new SongbookError(this.problems);
+    }
     return songbook;
   }
 
@@ -136,7 +138,9 @@ export class SongbookReader {
    */
   private readList(entries: UncheckedEntries, key: string, place: string): readonly unknown[] {
     const value = entries[key];
-    if (Array.isArray(value) && value.length > 0) return value;
+    if (Array.isArray(value) && value.length > 0) {
+      return value;
+    }
     this.problems.push(`${place} needs "${key}", a list with at least one entry.`);
     return [];
   }
@@ -152,7 +156,9 @@ export class SongbookReader {
    */
   private readText(entries: UncheckedEntries, key: string, place: string): string {
     const value = entries[key];
-    if (typeof value === 'string' && value.trim()) return value.trim();
+    if (typeof value === 'string' && value.trim()) {
+      return value.trim();
+    }
     this.problems.push(`${place} needs "${key}", a text that is not empty.`);
     return '';
   }
@@ -187,8 +193,12 @@ export class SongbookReader {
     place: string,
   ): number | undefined {
     const value = entries[key];
-    if (value === undefined) return undefined;
-    if (typeof value === 'number' && Number.isInteger(value) && value >= 0) return value;
+    if (value === undefined) {
+      return undefined;
+    }
+    if (typeof value === 'number' && Number.isInteger(value) && value >= 0) {
+      return value;
+    }
     this.problems.push(`${place} has a "${key}" that is not a whole number of zero or more.`);
     return undefined;
   }
@@ -203,7 +213,9 @@ export class SongbookReader {
    */
   private readVideoId(entries: UncheckedEntries, place: string): string {
     const link = this.readText(entries, 'youtubeUrl', place);
-    if (!link) return '';
+    if (!link) {
+      return '';
+    }
 
     const videoId = findYoutubeVideoId(link);
     if (!videoId) {
