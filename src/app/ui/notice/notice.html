@@ -1,0 +1,7 @@
+<div class="flex gap-2.5 rounded-lg border p-3" [class]="appearance()">
+  <span class="mt-1.5 size-2 shrink-0 rounded-full bg-current" aria-hidden="true"></span>
+  <div>
+    <p class="text-sm font-semibold">{{ heading() }}</p>
+    <p class="mt-0.5 text-sm text-secondary"><ng-content /></p>
+  </div>
+</div>

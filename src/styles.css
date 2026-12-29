@@ -1,0 +1,21 @@
+@import 'tailwindcss' source('./');
+@import '@fontsource-variable/geist';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+
+  --color-canvas: #101015;
+  --color-surface: #18181f;
+  --color-raised: #22222b;
+  --color-border: #30303b;
+  --color-control: #60606f;
+  --color-foreground: #f5f4f8;
+  --color-muted: #a4a3b1;
+  --color-secondary: #bcc7dd;
+  --color-primary: #ff8000;
+  --color-primary-hover: #ff9a37;
+  --color-on-primary: #1b1007;
+  --color-success: #69d6a5;
+  --color-warning: #f7bd65;
+}

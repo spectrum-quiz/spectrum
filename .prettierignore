@@ -1,0 +1,7 @@
+/.angular/
+/.npm-cache/
+/coverage/
+/dist/
+/out-tsc/
+/package-lock.json
+/PROJECT.md

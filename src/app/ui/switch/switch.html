@@ -1,0 +1,20 @@
+<label
+  class="flex min-h-11 cursor-pointer items-center justify-between gap-4 has-disabled:cursor-not-allowed has-disabled:opacity-50"
+>
+  <span class="text-sm font-medium text-foreground">{{ label() }}</span>
+  <span class="relative inline-flex shrink-0">
+    <input
+      #control
+      class="peer sr-only"
+      type="checkbox"
+      role="switch"
+      [checked]="checked()"
+      [disabled]="disabled()"
+      (change)="checked.set(control.checked)"
+    />
+    <span
+      class="relative h-6 w-11 rounded-full border border-control bg-canvas transition-colors peer-checked:border-primary peer-checked:bg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary after:absolute after:start-0.5 after:top-0.5 after:size-4.5 after:rounded-full after:bg-muted after:transition-transform peer-checked:after:translate-x-5 peer-checked:after:bg-on-primary"
+      aria-hidden="true"
+    ></span>
+  </span>
+</label>

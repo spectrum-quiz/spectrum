@@ -1,0 +1,7 @@
+@reference 'tailwindcss';
+
+@layer components {
+  :host {
+    @apply inline-flex shrink-0;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "files.associations": {
+    "**/src/styles.css": "tailwindcss"
+  },
+  "prettier.documentSelectors": ["**/src/styles.css"],
+  "prettier.requireConfig": true,
+  "editor.quickSuggestions": {
+    "strings": "on"
+  }
+}

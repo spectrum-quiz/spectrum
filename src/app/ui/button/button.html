@@ -1,0 +1,11 @@
+<button
+  class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border text-sm leading-tight font-semibold transition-colors disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-muted/70 disabled:hover:bg-surface"
+  [class]="appearance()"
+  [type]="type()"
+  [disabled]="disabled()"
+  [attr.autofocus]="autofocus() ? '' : null"
+  [attr.aria-label]="ariaLabel()"
+  (click)="activated.emit($event)"
+>
+  <ng-content />
+</button>

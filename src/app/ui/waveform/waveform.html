@@ -1,0 +1,25 @@
+<div
+  class="relative h-[clamp(6.75rem,11vw,9.5rem)] overflow-hidden rounded-[0.625rem] border border-border bg-[linear-gradient(to_right,#f8e0d10a_1px,transparent_1px),linear-gradient(to_bottom,#f8e0d10a_1px,transparent_1px),radial-gradient(ellipse_at_32%_50%,#3c231b,#18151b_72%)] bg-size-[10%_100%,100%_25%,100%_100%] bg-position-[left_center,center,center] px-3 py-5 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-[#f8e0d11a]"
+>
+  <div
+    class="relative grid h-full auto-cols-fr grid-flow-col items-center gap-[clamp(2px,0.5vw,5px)]"
+  >
+    @for (height of bars(); track $index) {
+      <span
+        class="rounded-full bg-primary"
+        [class]="height"
+        [class.opacity-35]="$index >= playedBars()"
+      ></span>
+    }
+
+    @if (value() === 0) {
+      <span class="absolute -inset-y-2 left-0 w-px bg-primary-hover"></span>
+    } @else {
+      <progress
+        class="absolute -top-2 left-0 h-[calc(100%+1rem)] w-full appearance-none border-0 bg-transparent [&::-moz-progress-bar]:border-r [&::-moz-progress-bar]:border-primary-hover [&::-moz-progress-bar]:bg-transparent [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:border-r [&::-webkit-progress-value]:border-primary-hover [&::-webkit-progress-value]:bg-transparent"
+        [value]="value()"
+        [max]="max()"
+      ></progress>
+    }
+  </div>
+</div>

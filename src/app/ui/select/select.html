@@ -1,0 +1,13 @@
+<label class="block text-sm font-medium">
+  {{ label() }}
+  <select
+    #control
+    class="mt-2 min-h-11 w-full min-w-0 rounded-lg border border-control bg-canvas px-3 text-sm text-foreground disabled:opacity-50"
+    [disabled]="disabled()"
+    (change)="value.set(control.value)"
+  >
+    @for (option of options(); track option) {
+      <option [value]="option" [selected]="option === value()">{{ option }}</option>
+    }
+  </select>
+</label>

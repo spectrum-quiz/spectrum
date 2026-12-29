@@ -1,0 +1,18 @@
+<label class="text-sm font-medium" [for]="controlId()">{{ label() }}</label>
+<div class="mt-2 flex gap-2.5">
+  <input
+    #control
+    class="min-h-11 w-full min-w-0 rounded-lg border border-control bg-canvas px-3 text-sm text-foreground placeholder:text-muted disabled:opacity-50"
+    type="text"
+    [class]="variant() === 'code' ? 'font-mono tracking-widest uppercase' : ''"
+    [id]="controlId()"
+    [placeholder]="placeholder()"
+    [attr.maxlength]="maxLength()"
+    [attr.autocomplete]="autocomplete()"
+    [spellcheck]="spellcheck()"
+    [disabled]="disabled()"
+    [value]="value()"
+    (input)="value.set(control.value)"
+  />
+  <ng-content />
+</div>

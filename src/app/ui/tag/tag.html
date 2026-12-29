@@ -1,0 +1,20 @@
+<ng-template #content><ng-content /></ng-template>
+
+@if (pressed() === undefined) {
+  <span
+    class="inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs leading-tight font-medium"
+    [class]="appearance()"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </span>
+} @else {
+  <button
+    class="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs leading-tight font-medium transition-colors hover:border-primary"
+    type="button"
+    [class]="appearance()"
+    [attr.aria-pressed]="pressed()"
+    (click)="activated.emit($event)"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </button>
+}
