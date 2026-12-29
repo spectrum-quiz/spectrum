@@ -187,7 +187,7 @@ export class RoomVisit {
       );
       line.on('data', (snapshot) => this.receive(snapshot as GameSnapshot));
       line.on('iceStateChanged', (state) => {
-        if (state === lostContact) {
+        if (state === lostContact && line.open) {
           this.handleLostCall(peer);
         }
       });
@@ -226,18 +226,36 @@ export class RoomVisit {
       return;
     }
 
+    const problem = this.explainFailure(reason);
     this.hangUp();
     if (this.status() === 'entering') {
-      this.currentProblem.set(
-        reason === nobodyThere
-          ? 'There is no room with this code. Check the code on the TV.'
-          : 'The room could not be reached. Check your internet connection and try again.',
-      );
+      this.currentProblem.set(problem);
       this.currentStatus.set('outside');
     } else {
       this.currentStatus.set('returning');
       this.timer = setTimeout(() => this.ticket && this.call(this.ticket), redialDelay);
     }
+  }
+
+  /**
+   * Finds the right words for a player whose call has failed. Has to be asked before hanging up,
+   * because it depends on how far the call got.
+   *
+   * @param reason Name PeerJS gives to the kind of problem, if it is known.
+   * @returns One or two sentences that say what is wrong and what the player can do.
+   */
+  private explainFailure(reason?: string): string {
+    if (reason === nobodyThere) {
+      return 'There is no room with this code. Check the code on the TV.';
+    }
+    if (this.line && !reason) {
+      // PeerJS knows the room and did not complain, so only the way between the devices is blocked.
+      return (
+        'This phone cannot connect to the TV. Connect both to the same Wi-Fi, but not to the ' +
+        'hotspot of a phone, and try again.'
+      );
+    }
+    return 'The room could not be reached. Check your internet connection and try again.';
   }
 
   /**

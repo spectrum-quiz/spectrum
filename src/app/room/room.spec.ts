@@ -3,7 +3,7 @@ import { GameSnapshot } from './game-snapshot';
 import { peerFactory } from './peer-factory';
 import { ReceivedMessage, Room } from './room';
 import { RoomVisit } from './room-visit';
-import { FakePeerNetwork } from './testing/fake-peer-network';
+import { FakeLine, FakePeer, FakePeerNetwork } from './testing/fake-peer-network';
 
 /**
  * Waits long enough for all pretended network events that are already on their way.
@@ -45,7 +45,10 @@ describe('Room and RoomVisit', () => {
     await settle();
   });
 
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
 
   /**
    * Sends Anna into the room and waits until she has arrived.
@@ -95,11 +98,28 @@ describe('Room and RoomVisit', () => {
   });
 
   it('gives up at once when the browser cannot connect', async () => {
-    visit.enter({ roomCode: 'NONE', playerId: 'anna', name: 'Anna' });
+    visit.enter({ roomCode: room.code(), playerId: 'anna', name: 'Anna' });
     await Promise.resolve();
     network.peers[1].lines[0].emit('error', { type: 'negotiation-failed' });
     expect(visit.status()).toBe('outside');
-    expect(visit.problem()).toContain('could not be reached');
+    expect(visit.problem()).toContain('same Wi-Fi');
+  });
+
+  it('explains that there is no way between the phone and the TV', async () => {
+    vi.spyOn(network, 'find').mockReturnValue(new FakePeer(network, 'unreachable'));
+    vi.spyOn(FakeLine.prototype, 'emit').mockImplementation(() => undefined);
+    await enter();
+    await vi.advanceTimersByTimeAsync(15_000);
+    expect(visit.status()).toBe('outside');
+    expect(visit.problem()).toContain('same Wi-Fi');
+  });
+
+  it('is patient while the browser is still looking for a way to the TV', async () => {
+    visit.enter({ roomCode: room.code(), playerId: 'anna', name: 'Anna' });
+    await Promise.resolve();
+    network.peers[1].lines[0].emit('iceStateChanged', 'disconnected');
+    await settle();
+    expect(visit.status()).toBe('inside');
   });
 
   it('gives up when nobody answers', async () => {

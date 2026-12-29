@@ -163,7 +163,7 @@ export class Room {
       }
     });
     line.on('iceStateChanged', (state) => {
-      if (state === lostContact) {
+      if (state === lostContact && line.open) {
         line.close();
       }
     });
