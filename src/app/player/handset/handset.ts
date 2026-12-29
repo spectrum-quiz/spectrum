@@ -43,7 +43,7 @@ export class Handset {
   readonly continued = output<void>();
 
   /**
-   * Whether it is up to this player to choose the next category.
+   * Whether this player has the turn. They choose the category and start the next song.
    */
   protected readonly hasTurn = computed(
     () => this.snapshot().currentPlayer?.id === this.playerId(),
@@ -68,6 +68,23 @@ export class Handset {
       return `${answeringPlayer?.name} is answering`;
     }
     return 'Do you know the song?';
+  });
+
+  /**
+   * Tells the player what happens after the revealed song.
+   */
+  protected readonly nextStepHint = computed(() => {
+    const { nextStep, currentPlayer } = this.snapshot();
+    switch (nextStep) {
+      case 'song':
+        return 'Another song from this category follows.';
+      case 'category':
+        return this.hasTurn()
+          ? 'You choose the next category.'
+          : `${currentPlayer?.name} chooses the next category.`;
+      case 'end':
+        return 'There are no songs left.';
+    }
   });
 
   /**

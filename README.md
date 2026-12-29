@@ -9,14 +9,16 @@ rules that all code in this repository follows.
 ## How a game works
 
 1. Open the app on the TV (or on a computer connected to it) and select **Host a game**.
-2. Upload a songbook or use the sample.
+2. Upload a songbook or use the sample. Then choose how many songs are played per category before the next
+   player chooses a new one.
 3. All players scan the QR code with their phones, or open the app and type in the room code. Everybody
    enters a name.
 4. Select **Start game** on the TV.
 5. The first player chooses a category on their phone. The TV plays a random song from it.
 6. Whoever knows the song presses the buzzer. The music pauses and the player has 10 seconds to say the
    answer out loud.
-7. The TV reveals the song. The next player chooses a category.
+7. The TV reveals the song. Either another song from the same category follows, or the next player chooses a
+   category.
 
 Everybody counts their own points. If nobody knows a song, select **Nobody knows? Reveal it** on the TV.
 
@@ -61,8 +63,8 @@ to select **Download it as a template** in the lobby and to change the downloade
 
 If the file contains mistakes, the app lists all of them together with the place where they are.
 
-Some videos may only be watched on YouTube itself. The app skips them during the game and lets the same
-player choose again.
+Some videos may only be watched on YouTube itself. The app skips them during the game and plays another song
+from the same category instead.
 
 ## Put it on GitHub Pages
 

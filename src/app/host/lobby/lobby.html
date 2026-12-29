@@ -42,6 +42,17 @@
     <sp-panel labelledBy="songbook-heading">
       <h2 id="songbook-heading" class="mb-4 text-xl font-semibold tracking-tight">Songbook</h2>
       <app-songbook-picker [(songbook)]="quizmaster.songbook" />
+      @if (quizmaster.largestCategorySize() > 1) {
+        <div class="mt-5 border-t border-border pt-5">
+          <sp-slider
+            label="Songs per category"
+            [min]="1"
+            [max]="quizmaster.largestCategorySize()"
+            [(value)]="quizmaster.songsPerCategory"
+          />
+          <p class="mt-1 text-sm text-muted">{{ songsPerCategoryHint() }}</p>
+        </div>
+      }
     </sp-panel>
 
     <sp-panel class="flex-1" labelledBy="players-heading">

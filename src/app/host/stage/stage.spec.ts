@@ -49,7 +49,7 @@ describe('Stage', () => {
       { ...song, title: 'Same Song' },
       { ...song, title: 'Same Song' },
     ];
-    quiz = new Quiz({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players);
+    quiz = new Quiz({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players, 1);
 
     const fixture = TestBed.createComponent(Stage);
     fixture.componentRef.setInput('quiz', quiz);
@@ -96,12 +96,13 @@ describe('Stage', () => {
     expect(quiz.phase()).toBe('revealed');
   });
 
-  it('explains why a song was skipped', async () => {
+  it('replaces a broken song and explains why', async () => {
     quiz.chooseCategory('Rock');
     await render();
     youtubeEvents['onError']({ data: 150 });
     await render();
-    expect(quiz.phase()).toBe('choosing');
+    expect(quiz.phase()).toBe('cueing');
+    expect(video.loadVideoById).toHaveBeenCalledTimes(2);
     expect(element.textContent).toContain('may only be watched on YouTube itself');
   });
 

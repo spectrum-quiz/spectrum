@@ -7,6 +7,23 @@ describe('Quiz', () => {
   let quiz: Quiz;
 
   /**
+   * Starts a game with three songs in two categories.
+   */
+  function createQuiz(songsPerCategory: number): Quiz {
+    return new Quiz(
+      {
+        title: 'Party',
+        categories: [
+          { name: 'Rock', songs: [createSong('A'), createSong('B')] },
+          { name: 'Pop', songs: [createSong('C')] },
+        ],
+      },
+      players,
+      songsPerCategory,
+    );
+  }
+
+  /**
    * Creates a song that differs from others only by its title.
    */
   function createSong(title: string): Song {
@@ -18,16 +35,7 @@ describe('Quiz', () => {
     players = new PlayerCircle();
     players.welcome('1', 'Anna');
     players.welcome('2', 'Ben');
-    quiz = new Quiz(
-      {
-        title: 'Party',
-        categories: [
-          { name: 'Rock', songs: [createSong('A'), createSong('B')] },
-          { name: 'Pop', songs: [createSong('C')] },
-        ],
-      },
-      players,
-    );
+    quiz = createQuiz(1);
   });
 
   afterEach(() => vi.useRealTimers());
@@ -97,12 +105,86 @@ describe('Quiz', () => {
     expect(quiz.phase()).toBe('choosing');
   });
 
-  it('lets the same player choose again when a song is skipped', () => {
+  it('replaces a skipped song without counting it', () => {
     quiz.chooseCategory('Rock');
+    const brokenSong = quiz.song();
+    quiz.skipSong();
+    expect(quiz.phase()).toBe('cueing');
+    expect(quiz.song()).not.toBe(brokenSong);
+    expect(quiz.songNumber()).toBe(1);
+  });
+
+  it('lets the same player choose again if a category contains only broken songs', () => {
+    quiz.chooseCategory('Pop');
     quiz.skipSong();
     expect(quiz.phase()).toBe('choosing');
     expect(quiz.currentPlayer()?.name()).toBe('Anna');
-    expect(quiz.categories()[0].songsLeft).toBe(1);
+  });
+
+  describe('with several songs per category', () => {
+    beforeEach(() => {
+      players = new PlayerCircle();
+      players.welcome('1', 'Anna');
+      players.welcome('2', 'Ben');
+      quiz = createQuiz(2);
+    });
+
+    /**
+     * Lets the current song play and reveals it.
+     */
+    function revealSong(): void {
+      quiz.startListening();
+      quiz.reveal();
+    }
+
+    it('stays in the category until all songs have been played', () => {
+      quiz.chooseCategory('Rock');
+      expect([quiz.songNumber(), quiz.songCount()]).toEqual([1, 2]);
+      revealSong();
+      expect(quiz.nextStep()).toBe('song');
+      expect(quiz.currentPlayer()?.name()).toBe('Anna');
+
+      quiz.continue();
+      expect(quiz.phase()).toBe('cueing');
+      expect(quiz.categoryName()).toBe('Rock');
+      expect([quiz.songNumber(), quiz.songCount()]).toEqual([2, 2]);
+      revealSong();
+      expect(quiz.nextStep()).toBe('category');
+      expect(quiz.currentPlayer()?.name()).toBe('Ben');
+
+      quiz.continue();
+      expect(quiz.phase()).toBe('choosing');
+    });
+
+    it('switches earlier if the category has fewer songs', () => {
+      quiz.chooseCategory('Pop');
+      expect(quiz.songCount()).toBe(1);
+      revealSong();
+      expect(quiz.nextStep()).toBe('category');
+      expect(quiz.currentPlayer()?.name()).toBe('Ben');
+    });
+
+    it('passes the turn on if the last song of a started category is broken', () => {
+      quiz.chooseCategory('Rock');
+      revealSong();
+      quiz.continue();
+      quiz.skipSong();
+      expect(quiz.phase()).toBe('choosing');
+      expect(quiz.currentPlayer()?.name()).toBe('Ben');
+    });
+
+    it('announces the end of the game', () => {
+      quiz.chooseCategory('Pop');
+      revealSong();
+      quiz.continue();
+      quiz.chooseCategory('Rock');
+      revealSong();
+      quiz.continue();
+      revealSong();
+      expect(quiz.nextStep()).toBe('end');
+      quiz.continue();
+      expect(quiz.phase()).toBe('finished');
+    });
   });
 
   it('does not reveal anything after the game was stopped', () => {

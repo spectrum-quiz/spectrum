@@ -19,6 +19,7 @@ describe('Room and RoomVisit', () => {
     answeringPlayer: null,
     secondsLeft: 0,
     categories: [],
+    nextStep: 'category',
     revealedSong: null,
   };
   let network: FakePeerNetwork;

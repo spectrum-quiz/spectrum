@@ -38,13 +38,11 @@
         </h1>
         <p class="mt-2 text-xl text-secondary">{{ game.revealedSong?.artist }}</p>
         <div class="mt-10">
+          <p class="text-muted">{{ nextStepHint() }}</p>
           @if (hasTurn()) {
-            <p class="mb-4 text-muted">You choose the next category.</p>
-            <sp-button (activated)="continued.emit()">Continue</sp-button>
-          } @else {
-            <p class="text-muted">
-              Next up: <span class="text-foreground">{{ game.currentPlayer?.name }}</span>
-            </p>
+            <sp-button class="mt-4" (activated)="continued.emit()">
+              {{ game.nextStep === 'song' ? 'Next song' : 'Continue' }}
+            </sp-button>
           }
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { CategorySummary } from '../quiz/category-summary';
-import { QuizPhase } from '../quiz/quiz';
+import { NextStep, QuizPhase } from '../quiz/quiz';
 import { Song } from '../songbook/song';
 
 /**
@@ -50,6 +50,11 @@ export interface GameSnapshot {
    * All categories of the game, including used-up ones.
    */
   readonly categories: readonly CategorySummary[];
+
+  /**
+   * What happens after the current song. Only meaningful while the answer is revealed.
+   */
+  readonly nextStep: NextStep;
 
   /**
    * The song of the round, but only once the answer has been revealed. Before that it is `null`, so

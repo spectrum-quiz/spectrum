@@ -19,6 +19,7 @@ describe('Handset', () => {
         { name: 'Rock', songsLeft: 2 },
         { name: 'Pop', songsLeft: 0 },
       ],
+      nextStep: 'category',
       revealedSong: null,
       ...changes,
     };
@@ -63,5 +64,11 @@ describe('Handset', () => {
   it('lets only the next player continue after the answer was revealed', () => {
     expect(findActiveButtons(show({ phase: 'revealed' }))).toEqual(['Continue']);
     expect(findActiveButtons(show({ phase: 'revealed', currentPlayer: ben }))).toEqual([]);
+  });
+
+  it('announces another song from the same category', () => {
+    const element = show({ phase: 'revealed', nextStep: 'song' });
+    expect(element.textContent).toContain('Another song from this category follows.');
+    expect(findActiveButtons(element)).toEqual(['Next song']);
   });
 });

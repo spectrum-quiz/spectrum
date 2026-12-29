@@ -87,4 +87,23 @@ describe('Quizmaster', () => {
     departures.next('1');
     expect(quizmaster.isReady()).toBe(false);
   });
+
+  it('lowers the number of songs per category if the songbook is too small', () => {
+    const [{ songs }] = quizmaster.songbook()!.categories;
+    expect(quizmaster.songsPerCategory()).toBe(1);
+    quizmaster.songsPerCategory.set(2);
+    quizmaster.songbook.set({ title: 'Small', categories: [{ name: 'Pop', songs: [songs[0]] }] });
+    expect(quizmaster.songsPerCategory()).toBe(1);
+  });
+
+  it('plays as many songs per category as the host wants', () => {
+    hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    quizmaster.songsPerCategory.set(2);
+    quizmaster.startQuiz();
+    hear('1', { type: 'choose-category', category: 'Rock' });
+    quizmaster.quiz()?.startListening();
+    quizmaster.quiz()?.reveal();
+    expect(announce().nextStep).toBe('song');
+    expect(hear('1', { type: 'continue' }).phase).toBe('cueing');
+  });
 });

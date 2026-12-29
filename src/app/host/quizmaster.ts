@@ -1,4 +1,4 @@
-import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, linkedSignal, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Player } from '../quiz/player';
 import { PlayerCircle } from '../quiz/player-circle';
@@ -33,6 +33,24 @@ export class Quizmaster {
   readonly songbook = signal<Songbook | null>(null);
 
   /**
+   * Number of songs in the largest category of the songbook. It makes no sense to play more songs
+   * in a row.
+   */
+  readonly largestCategorySize = computed(() =>
+    Math.max(1, ...(this.songbook()?.categories.map(({ songs }) => songs.length) ?? [])),
+  );
+
+  /**
+   * How many songs are played in a row before the next player chooses a category. The host can
+   * change it before the quiz starts. It is lowered automatically if the songbook does not have
+   * enough songs.
+   */
+  readonly songsPerCategory = linkedSignal<number, number>({
+    source: this.largestCategorySize,
+    computation: (largestSize, previous) => Math.min(previous?.value ?? 1, largestSize),
+  });
+
+  /**
    * The running quiz as a changeable value. Only the quizmaster may change it.
    */
   private readonly runningQuiz = signal<Quiz | null>(null);
@@ -60,6 +78,7 @@ export class Quizmaster {
       answeringPlayer: this.summarize(quiz?.answeringPlayer()),
       secondsLeft: quiz?.secondsLeft() ?? 0,
       categories: quiz?.categories() ?? [],
+      nextStep: quiz?.nextStep() ?? 'category',
       revealedSong: quiz?.phase() === 'revealed' ? quiz.song() : null,
     };
   });
@@ -83,7 +102,7 @@ export class Quizmaster {
   startQuiz(): void {
     const songbook = this.songbook();
     if (songbook && this.isReady()) {
-      this.runningQuiz.set(new Quiz(songbook, this.players));
+      this.runningQuiz.set(new Quiz(songbook, this.players, this.songsPerCategory()));
     }
   }
 

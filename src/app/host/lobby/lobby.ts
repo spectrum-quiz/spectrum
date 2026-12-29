@@ -5,6 +5,7 @@ import { Button } from '../../ui/button/button';
 import { Notice } from '../../ui/notice/notice';
 import { Panel } from '../../ui/panel/panel';
 import { QrCode } from '../../ui/qr-code/qr-code';
+import { Slider } from '../../ui/slider/slider';
 import { Tag } from '../../ui/tag/tag';
 import { Quizmaster } from '../quizmaster';
 import { SongbookPicker } from '../songbook-picker/songbook-picker';
@@ -15,7 +16,7 @@ import { SongbookPicker } from '../songbook-picker/songbook-picker';
  */
 @Component({
   selector: 'app-lobby',
-  imports: [Button, ConnectionWarning, Notice, Panel, QrCode, SongbookPicker, Tag],
+  imports: [Button, ConnectionWarning, Notice, Panel, QrCode, Slider, SongbookPicker, Tag],
   templateUrl: './lobby.html',
   styleUrl: './lobby.scss',
 })
@@ -42,6 +43,16 @@ export class Lobby {
   protected readonly joinAddress = computed(
     () => new URL(`#/join?room=${this.room.code()}`, document.baseURI).href,
   );
+
+  /**
+   * Explains what the selected number of songs per category means for the game.
+   */
+  protected readonly songsPerCategoryHint = computed(() => {
+    const songs = this.quizmaster.songsPerCategory();
+    return songs === 1
+      ? 'The next player chooses a category after every song.'
+      : `The next player chooses a category after ${songs} songs, or earlier if the category runs out.`;
+  });
 
   /**
    * Tells the host what is still missing before the game can start.

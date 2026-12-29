@@ -57,8 +57,8 @@ export class Stage {
   protected readonly jukebox = viewChild.required(Jukebox);
 
   /**
-   * One sentence that explains why the last song could not be played. Empty if there was no
-   * problem.
+   * One sentence that explains why the last song could not be played. It is displayed until the
+   * next song is revealed. Empty if there was no problem.
    */
   protected readonly problem = signal('');
 
@@ -71,19 +71,37 @@ export class Stage {
   });
 
   /**
+   * Tells everybody what happens after the revealed song.
+   */
+  protected readonly nextStepHint = computed(() => {
+    const quiz = this.quiz();
+    switch (quiz.nextStep()) {
+      case 'song':
+        return `Next: song ${quiz.songNumber() + 1} of ${quiz.songCount()}`;
+      case 'category':
+        return `${quiz.currentPlayer()?.name()} chooses the next category`;
+      case 'end':
+        return 'There are no songs left';
+    }
+  });
+
+  /**
    * Number of seconds a player has to answer. The countdown ring is completely filled at this
    * value.
    */
   protected readonly answerSeconds = answerSeconds;
 
   /**
-   * Makes the jukebox follow the quiz.
+   * Makes the jukebox follow the quiz. A new song has to be inserted even if the step stays the
+   * same, because a broken song is replaced by another one right away.
    */
   constructor() {
     effect(() => {
       const quiz = this.quiz();
       const jukebox = this.jukebox();
+      // Reading both values makes Angular run this again whenever one of them changes.
       quiz.phase();
+      quiz.song();
       untracked(() => this.operateJukebox(quiz, jukebox));
     });
   }
@@ -117,12 +135,12 @@ export class Stage {
     const song = quiz.song();
     switch (quiz.phase()) {
       case 'cueing':
-        this.problem.set('');
         if (song) {
           void jukebox.insert(song);
         }
         break;
       case 'revealed':
+        this.problem.set('');
         jukebox.play();
         break;
       case 'answering':

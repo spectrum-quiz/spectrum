@@ -13,7 +13,8 @@ import { SongDeck } from './song-deck';
 export const answerSeconds = 10;
 
 /**
- * The steps every round goes through, in this order:
+ * The steps of the game. A player chooses a category, and then one or more songs from it are
+ * played:
  *
  * - `choosing`: one player picks a category.
  * - `cueing`: a song was drawn and is being loaded. Nothing can be heard yet.
@@ -22,9 +23,20 @@ export const answerSeconds = 10;
  *   answer.
  * - `revealed`: everybody sees which song it was.
  *
- * After the last song the quiz ends up in `finished` instead of `choosing`.
+ * After `revealed`, the game continues with `cueing` if another song from the same category
+ * follows, with `choosing` if it is time for a new category, or with `finished` if all songs have
+ * been played.
  */
 export type QuizPhase = 'choosing' | 'cueing' | 'listening' | 'answering' | 'revealed' | 'finished';
+
+/**
+ * What happens after the current song:
+ *
+ * - `song`: another song from the same category follows.
+ * - `category`: the next player chooses a new category.
+ * - `end`: the game is over, because there are no songs left.
+ */
+export type NextStep = 'song' | 'category' | 'end';
 
 /**
  * One game from the first to the last song. It knows the rules and decides what may happen when.
@@ -62,6 +74,12 @@ export class Quiz {
   private readonly drawnFrom = signal<SongDeck | null>(null);
 
   /**
+   * The position of the current song within its category as a changeable value. Only the quiz
+   * itself may change it.
+   */
+  private readonly currentSongNumber = signal(0);
+
+  /**
    * The player who pressed the buzzer as a changeable value. Only the quiz itself may change it.
    */
   private readonly fastestPlayer = signal<Player | null>(null);
@@ -83,6 +101,20 @@ export class Quiz {
   readonly categoryName = computed(() => this.drawnFrom()?.name ?? '');
 
   /**
+   * How many songs have been played since the category was chosen, including the current one. The
+   * first song has the number one.
+   */
+  readonly songNumber = this.currentSongNumber.asReadonly();
+
+  /**
+   * How many songs are played in total before the next player chooses a category. This is less than
+   * the host has asked for if the category does not have enough songs left.
+   */
+  readonly songCount = computed(() =>
+    Math.min(this.songsPerCategory, this.songNumber() + (this.drawnFrom()?.songsLeft() ?? 0)),
+  );
+
+  /**
    * The player who pressed the buzzer first in this round, or `null` if nobody has pressed it yet.
    */
   readonly answeringPlayer = this.fastestPlayer.asReadonly();
@@ -93,8 +125,8 @@ export class Quiz {
   readonly secondsLeft = this.answerTimer.secondsLeft;
 
   /**
-   * The player who chooses the next category. As soon as a song is revealed, this is the next
-   * player.
+   * The player who has the turn: they have chosen the current category or are about to choose one.
+   * The turn is passed on as soon as the last song of the category is revealed.
    */
   readonly currentPlayer = computed(() => this.players.currentPlayer());
 
@@ -106,21 +138,35 @@ export class Quiz {
   );
 
   /**
+   * What happens after the current song.
+   */
+  readonly nextStep = computed<NextStep>(() => {
+    if (this.songNumber() < this.songCount()) {
+      return 'song';
+    }
+    return this.categories().some((category) => category.songsLeft > 0) ? 'category' : 'end';
+  });
+
+  /**
    * Prepares a new game and gives the turn to the first player.
    *
    * @param songbook The categories and songs to play with.
    * @param players The people who take part.
+   * @param songsPerCategory How many songs are played in a row before the next player chooses a
+   *   category.
    */
   constructor(
     songbook: Songbook,
     private readonly players: PlayerCircle,
+    private readonly songsPerCategory: number,
   ) {
     this.decks = songbook.categories.map((category) => new SongDeck(category));
     this.players.passTurn();
   }
 
   /**
-   * Starts a round by drawing a song from a category. Works only while a category is being chosen.
+   * Chooses a category and draws the first song from it. Works only while a category is being
+   * chosen.
    *
    * @param name Name of the chosen category. Unknown and used-up categories are ignored.
    */
@@ -130,15 +176,13 @@ export class Quiz {
     }
 
     const deck = this.decks.find((candidate) => candidate.name === name);
-    const song = deck?.draw();
-    if (!deck || !song) {
+    if (!deck?.songsLeft()) {
       return;
     }
 
     this.drawnFrom.set(deck);
-    this.drawnSong.set(song);
-    this.fastestPlayer.set(null);
-    this.currentPhase.set('cueing');
+    this.currentSongNumber.set(1);
+    this.cueSong(deck);
   }
 
   /**
@@ -167,9 +211,9 @@ export class Quiz {
   }
 
   /**
-   * Shows everybody which song it was and passes the turn on to the next player. Usually this
-   * happens automatically, but it can also be triggered early, for example when nobody knows the
-   * song.
+   * Shows everybody which song it was. Usually this happens automatically, but it can also be
+   * triggered early, for example when nobody knows the song. If it was the last song of the
+   * category, the turn is passed on to the next player.
    */
   reveal(): void {
     if (this.phase() !== 'listening' && this.phase() !== 'answering') {
@@ -177,28 +221,49 @@ export class Quiz {
     }
 
     this.answerTimer.stop();
-    this.players.passTurn();
+    if (this.nextStep() !== 'song') {
+      this.players.passTurn();
+    }
     this.currentPhase.set('revealed');
   }
 
   /**
    * Throws the current song away without revealing it, for example because its video cannot be
-   * played. The same player chooses again, so nobody loses their turn because of a broken song.
+   * played. Another song from the same category takes its place, so the broken one does not count.
+   *
+   * If the category has no songs left, a new one is chosen. The same player may do this if they
+   * have not heard a single song from their category yet.
    */
   skipSong(): void {
     if (this.phase() !== 'cueing' && this.phase() !== 'listening') {
       return;
     }
-    this.beginRound();
+
+    const deck = this.drawnFrom();
+    if (deck?.songsLeft()) {
+      this.cueSong(deck);
+      return;
+    }
+    if (this.songNumber() > 1) {
+      this.players.passTurn();
+    }
+    this.finishCategory();
   }
 
   /**
-   * Leaves the revealed answer and moves on to the next round, or ends the game after the last
-   * song.
+   * Leaves the revealed answer and does whatever {@link nextStep} says.
    */
   continue(): void {
-    if (this.phase() === 'revealed') {
-      this.beginRound();
+    if (this.phase() !== 'revealed') {
+      return;
+    }
+
+    const deck = this.drawnFrom();
+    if (deck && this.nextStep() === 'song') {
+      this.currentSongNumber.update((songNumber) => songNumber + 1);
+      this.cueSong(deck);
+    } else {
+      this.finishCategory();
     }
   }
 
@@ -211,9 +276,21 @@ export class Quiz {
   }
 
   /**
-   * Lets the current player choose a category, or ends the game if there are no songs left.
+   * Draws the next song and gets everything ready for it.
+   *
+   * @param deck The deck of the chosen category. It must not be empty.
    */
-  private beginRound(): void {
+  private cueSong(deck: SongDeck): void {
+    this.drawnSong.set(deck.draw());
+    this.fastestPlayer.set(null);
+    this.currentPhase.set('cueing');
+  }
+
+  /**
+   * Lets the player who has the turn choose a new category, or ends the game if there are no songs
+   * left.
+   */
+  private finishCategory(): void {
     const hasSongsLeft = this.categories().some((category) => category.songsLeft > 0);
     this.currentPhase.set(hasSongsLeft ? 'choosing' : 'finished');
   }
