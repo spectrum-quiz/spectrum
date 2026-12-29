@@ -4,6 +4,7 @@ import { Room } from '../../room/room';
 import { Button } from '../../ui/button/button';
 import { Dialog } from '../../ui/dialog/dialog';
 import { Logo } from '../../ui/logo/logo';
+import { Intermission } from '../intermission/intermission';
 import { Invitation } from '../invitation/invitation';
 import { Lobby } from '../lobby/lobby';
 import { Quizmaster } from '../quizmaster';
@@ -16,10 +17,11 @@ import { TeamPlanner } from '../team-planner/team-planner';
  */
 @Component({
   selector: 'app-host-page',
-  imports: [Button, Dialog, Invitation, Lobby, Logo, RouterLink, Stage, TeamPlanner],
+  imports: [Button, Dialog, Intermission, Invitation, Lobby, Logo, RouterLink, Stage, TeamPlanner],
   providers: [Room, Quizmaster],
   templateUrl: './host-page.html',
   styleUrl: './host-page.scss',
+  host: { '(window:beforeunload)': 'warnBeforeLeaving($event)' },
 })
 export class HostPage {
   /**
@@ -49,7 +51,19 @@ export class HostPage {
    * Opens the room right away, so that the players can join as soon as they see the TV.
    */
   constructor() {
-    this.room.open();
+    void this.quizmaster.openRoom();
+  }
+
+  /**
+   * Makes the browser ask before it closes the page in the middle of a game. A reloaded game can be
+   * continued, but a closed one is gone, and the browser does not tell which of them it will be.
+   *
+   * @param event The browser's announcement that the page is about to disappear.
+   */
+  protected warnBeforeLeaving(event: BeforeUnloadEvent): void {
+    if (this.isPlaying()) {
+      event.preventDefault();
+    }
   }
 
   /**

@@ -6,6 +6,7 @@ import { Countdown } from './countdown';
 import { HouseRules } from './house-rules';
 import { Player } from './player';
 import { PlayerCircle } from './player-circle';
+import { QuizNotes } from './quiz-notes';
 import { SongDeck } from './song-deck';
 
 /**
@@ -44,11 +45,6 @@ export type NextStep = 'song' | 'category' | 'end';
  */
 export class Quiz {
   /**
-   * One deck of songs per category of the songbook.
-   */
-  private readonly decks: readonly SongDeck[];
-
-  /**
    * Timer that runs while a player is answering.
    */
   private readonly answerTimer = new Countdown();
@@ -83,13 +79,6 @@ export class Quiz {
    * The number of completed rounds as a changeable value. Only the quiz itself may change it.
    */
   private readonly completedRounds = signal(0);
-
-  /**
-   * The number of rounds in this game. This is less than the host has asked for if the songbook
-   * does not have enough songs. The game can still end earlier if videos are broken or if the same
-   * song belongs to several categories.
-   */
-  readonly roundCount: number;
 
   /**
    * The number of the current round. The first round has the number one. A round begins as soon as
@@ -168,23 +157,78 @@ export class Quiz {
   });
 
   /**
-   * Prepares a new game and gives the turn to the first player.
+   * Use {@link start} or {@link resume} to get a game.
+   *
+   * @param decks One deck of songs per category of the songbook.
+   * @param players The people who take part.
+   * @param rules What the group has agreed on for this game.
+   * @param roundCount The number of rounds in this game. This is less than the host has asked for
+   *   if the songbook does not have enough songs. The game can still end earlier if videos are
+   *   broken or if the same song belongs to several categories.
+   */
+  private constructor(
+    private readonly decks: readonly SongDeck[],
+    private readonly players: PlayerCircle,
+    readonly rules: HouseRules,
+    readonly roundCount: number,
+  ) {}
+
+  /**
+   * Starts a new game and gives the turn to the first player.
    *
    * @param songbook The categories and songs to play with.
    * @param players The people who take part.
    * @param rules What the group has agreed on for this game.
+   * @returns The game. The first player may choose a category right away.
    */
-  constructor(
-    songbook: Songbook,
-    private readonly players: PlayerCircle,
-    readonly rules: HouseRules,
-  ) {
-    this.decks = songbook.categories.map((category) => new SongDeck(category));
-    const possibleRounds = this.decks
+  static start(songbook: Songbook, players: PlayerCircle, rules: HouseRules): Quiz {
+    const decks = songbook.categories.map((category) => new SongDeck(category));
+    const possibleRounds = decks
       .map((deck) => Math.ceil(deck.songsLeft() / rules.songsPerCategory))
       .reduce((sum, rounds) => sum + rounds, 0);
-    this.roundCount = Math.min(rules.rounds, possibleRounds);
-    this.players.passTurn();
+    players.passTurn();
+    return new Quiz(decks, players, rules, Math.min(rules.rounds, possibleRounds));
+  }
+
+  /**
+   * Continues a game that was interrupted. If this happened in the middle of a song, the same song
+   * is played again from its start. If the answer was already revealed, the game moves on to
+   * whatever comes after it.
+   *
+   * @param notes What was written down before the interruption.
+   * @param players The people who take part. Their turns must already be restored.
+   * @returns The game.
+   */
+  static resume(notes: QuizNotes, players: PlayerCircle): Quiz {
+    const decks = notes.decks.map((deck) => new SongDeck(deck));
+    const quiz = new Quiz(decks, players, notes.rules, notes.roundCount);
+    quiz.completedRounds.set(notes.completedRounds);
+    quiz.drawnFrom.set(decks.find((deck) => deck.name === notes.categoryName) ?? null);
+    quiz.drawnSong.set(notes.song);
+    quiz.currentSongNumber.set(notes.songNumber);
+
+    const wasPlaying = notes.phase === 'listening' || notes.phase === 'answering';
+    quiz.currentPhase.set(wasPlaying ? 'cueing' : notes.phase);
+    quiz.continue();
+    return quiz;
+  }
+
+  /**
+   * Writes down everything that is needed to continue the game later.
+   *
+   * @returns The notes. Pass them to {@link resume} to continue.
+   */
+  takeNotes(): QuizNotes {
+    return {
+      rules: this.rules,
+      roundCount: this.roundCount,
+      completedRounds: this.completedRounds(),
+      decks: this.decks.map((deck) => deck.takeNotes()),
+      phase: this.phase(),
+      song: this.song(),
+      categoryName: this.categoryName(),
+      songNumber: this.songNumber(),
+    };
   }
 
   /**

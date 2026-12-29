@@ -4,7 +4,8 @@ import { Subject } from 'rxjs';
 import { GameSnapshot } from './game-snapshot';
 import { lostContact, peerFactory } from './peer-factory';
 import { PlayerMessage, readPlayerMessage } from './player-message';
-import { createRoomCode, toRoomAddress } from './room-code';
+import { toRoomAddress } from './room-code';
+import { RoomKey, createRoomKey } from './room-key';
 
 /**
  * Milliseconds to wait before trying to reach the PeerJS service again after the contact was lost.
@@ -78,6 +79,11 @@ export class Room {
   private readonly exit = new Subject<string>();
 
   /**
+   * The key as a changeable value. Only the room itself may change it.
+   */
+  private readonly currentKey = signal<RoomKey | null>(null);
+
+  /**
    * The room code as a changeable value. Only the room itself may change it.
    */
   private readonly currentCode = signal('');
@@ -86,6 +92,12 @@ export class Room {
    * The status as a changeable value. Only the room itself may change it.
    */
   private readonly currentStatus = signal<RoomStatus>('opening');
+
+  /**
+   * Opens the same room again after an interruption. It is `null` until the room was opened for the
+   * first time.
+   */
+  readonly key = this.currentKey.asReadonly();
 
   /**
    * The code players type in to enter the room. Empty until the room is open.
@@ -115,11 +127,15 @@ export class Room {
   }
 
   /**
-   * Opens the room under a new, random code. Can be called again if opening the room failed.
+   * Opens the room. Can be called again if opening the room failed.
+   *
+   * @param key Says which room to open. If it is left out, the previous key is used again. The very
+   *   first time, this is a new, random one.
    */
-  open(): void {
-    const code = createRoomCode();
-    const peer = this.createPeer(toRoomAddress(code));
+  open(key: RoomKey = this.key() ?? createRoomKey()): void {
+    const { code, secret } = key;
+    const peer = this.createPeer(toRoomAddress(code), secret);
+    this.currentKey.set(key);
     this.peer = peer;
     this.currentStatus.set('opening');
 
@@ -235,7 +251,7 @@ export class Room {
     this.peer?.destroy();
     if (reason === 'unavailable-id') {
       // Somebody else in the world is already using this code, so simply try another one.
-      this.open();
+      this.open(createRoomKey());
     } else {
       this.currentStatus.set('failed');
     }

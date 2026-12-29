@@ -1,5 +1,6 @@
 import { computed, signal } from '@angular/core';
 import { Player } from './player';
+import { PlayerCircleNotes } from './player-circle-notes';
 import { TeamSheet } from './team-sheet';
 
 /**
@@ -30,6 +31,11 @@ export class PlayerCircle {
    * The players whose phones can be reached right now.
    */
   readonly presentPlayers = computed(() => this.seats().filter((player) => player.isConnected()));
+
+  /**
+   * The players who have a seat but whose phones cannot be reached right now.
+   */
+  readonly missingPlayers = computed(() => this.seats().filter((player) => !player.isConnected()));
 
   /**
    * The players who still have to choose a team before they can take part.
@@ -108,6 +114,41 @@ export class PlayerCircle {
         nextPlayer,
       ]);
     }
+  }
+
+  /**
+   * Writes down who sits where, who plays with whom and who has had the turn.
+   *
+   * @returns The notes. Pass them to {@link restore} to get the same circle back.
+   */
+  takeNotes(): PlayerCircleNotes {
+    return {
+      players: this.seats().map(({ id, name, team }) => ({
+        id,
+        name: name(),
+        teamId: team()?.id ?? null,
+      })),
+      turns: this.turns().map(({ id }) => id),
+      teams: this.teams.takeNotes(),
+    };
+  }
+
+  /**
+   * Gives everybody from the notes their seat back. They count as missing until their phones have
+   * returned.
+   *
+   * @param notes What was written down earlier.
+   */
+  restore(notes: PlayerCircleNotes): void {
+    this.teams.restore(notes.teams);
+    const players = notes.players.map(({ id, name, teamId }) => {
+      const player = new Player(id, name);
+      player.team.set(this.teams.teams().find((team) => team.id === teamId) ?? null);
+      player.leave();
+      return player;
+    });
+    this.seats.set(players);
+    this.turns.set(notes.turns.flatMap((id) => players.find((player) => player.id === id) ?? []));
   }
 
   /**

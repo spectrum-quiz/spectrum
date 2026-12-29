@@ -110,7 +110,10 @@ Do not store payment details with the provider, and create a new credential if t
 
 ## Good to know
 
-- The TV runs the whole game. Reloading its page ends the game and creates a new room.
+- The TV runs the whole game. Its page may be reloaded at any time: the room code, players, teams and songs
+  stay the same, and all phones return on their own. Then select **Continue the game** on the TV. If this
+  happens in the middle of a song, the song starts again.
+- Closing the browser tab on the TV ends the game for good. A new tab always gets a new room.
 - Phones may lose their connection or be reloaded at any time. They get their place in the game back.
 - The TV and the phones talk to each other directly. The free PeerJS service only helps them to find each
   other. This works best if all devices are in the same Wi-Fi. There often is no direct way if a phone uses
@@ -161,3 +164,7 @@ Open `spectrum/` as a workspace folder in VS Code to use format on save and the 
 
 The quiz runs only on the TV. Whenever something changes, the TV sends a snapshot of the game to all
 phones. The phones display it and send back what their players do. The `Quizmaster` connects both sides.
+
+The TV also writes the state of the game into its `Logbook`, which the browser keeps until the tab is closed.
+If you change what is written there, increase the `notesVersion` in
+[`src/app/host/logbook.ts`](src/app/host/logbook.ts). The app then ignores notes of older versions.

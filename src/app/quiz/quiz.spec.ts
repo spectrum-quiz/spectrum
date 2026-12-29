@@ -11,7 +11,7 @@ describe('Quiz', () => {
    * Starts a game with three songs in two categories.
    */
   function createQuiz(songsPerCategory: number, rounds = 50): Quiz {
-    return new Quiz(
+    return Quiz.start(
       {
         title: 'Party',
         categories: [
@@ -166,7 +166,7 @@ describe('Quiz', () => {
       { name: 'Rock', songs: [a] },
       { name: 'Party', songs: [a, b] },
     ];
-    quiz = new Quiz({ title: 'Party', categories }, players, rules);
+    quiz = Quiz.start({ title: 'Party', categories }, players, rules);
     expect([playRound('Rock'), playRound('Party')]).toEqual(['A', 'B']);
     expect(quiz.phase()).toBe('finished');
   });
@@ -275,5 +275,65 @@ describe('Quiz', () => {
     quiz.stop();
     vi.advanceTimersByTime(answerSeconds * 1000);
     expect(quiz.phase()).toBe('finished');
+  });
+
+  describe('after an interruption', () => {
+    /**
+     * Continues the current game from its notes, like after the page was reloaded.
+     *
+     * @returns The song that was played before the interruption.
+     */
+    function interrupt(): Song | null {
+      const notes = quiz.takeNotes();
+      quiz.stop();
+      quiz = Quiz.resume(structuredClone(notes), players);
+      return notes.song;
+    }
+
+    it('lets the same player choose', () => {
+      playRound('Rock');
+      interrupt();
+      expect(quiz.phase()).toBe('choosing');
+      expect(quiz.roundNumber()).toBe(2);
+      expect(quiz.roundCount).toBe(3);
+      expect(quiz.currentPlayer()?.name()).toBe('Ben');
+      expect(quiz.categories()).toEqual([
+        { name: 'Rock', songsLeft: 1 },
+        { name: 'Pop', songsLeft: 1 },
+      ]);
+    });
+
+    it('plays the same song again and lets everybody buzz', () => {
+      quiz.chooseCategory('Rock');
+      quiz.startListening();
+      quiz.buzz(players.find('1')!);
+      const song = interrupt();
+      expect(quiz.phase()).toBe('cueing');
+      expect(quiz.song()).toEqual(song);
+      expect(quiz.categoryName()).toBe('Rock');
+      expect(quiz.answeringPlayer()).toBeNull();
+
+      quiz.startListening();
+      quiz.reveal();
+      quiz.continue();
+      expect([song?.title, playRound('Rock')].sort()).toEqual(['A', 'B']);
+    });
+
+    it('moves on if the answer was already revealed', () => {
+      quiz = createQuiz(2);
+      quiz.chooseCategory('Rock');
+      quiz.startListening();
+      quiz.reveal();
+      const firstSong = interrupt();
+      expect(quiz.phase()).toBe('cueing');
+      expect(quiz.songNumber()).toBe(2);
+      expect(quiz.song()?.title).not.toBe(firstSong?.title);
+
+      quiz.startListening();
+      quiz.reveal();
+      interrupt();
+      expect(quiz.phase()).toBe('choosing');
+      expect(quiz.roundNumber()).toBe(2);
+    });
   });
 });

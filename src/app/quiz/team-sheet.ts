@@ -2,6 +2,7 @@ import { Signal, computed, signal } from '@angular/core';
 import { Player } from './player';
 import { shuffle } from './shuffle';
 import { Team } from './team';
+import { TeamSheetNotes } from './team-sheet-notes';
 
 /**
  * The names teams have until the host types in others. There can be at most as many teams as there
@@ -108,6 +109,38 @@ export class TeamSheet {
         player.team.set(teams[index % teams.length]),
       );
     }
+  }
+
+  /**
+   * Writes down all teams, but not who belongs to them.
+   *
+   * @returns The notes. Pass them to {@link restore} to get the same teams back.
+   */
+  takeNotes(): TeamSheetNotes {
+    return {
+      entryCount: this.entryCount,
+      teams: this.teams().map(({ id, defaultName, customName }) => ({
+        id,
+        defaultName,
+        customName: customName(),
+      })),
+    };
+  }
+
+  /**
+   * Replaces all teams with those from the notes. They do not have any members at first.
+   *
+   * @param notes What was written down earlier.
+   */
+  restore(notes: TeamSheetNotes): void {
+    this.entryCount = notes.entryCount;
+    this.entries.set(
+      notes.teams.map(({ id, defaultName, customName }) => {
+        const team = new Team(id, defaultName, this.everybody);
+        team.customName.set(customName);
+        return team;
+      }),
+    );
   }
 
   /**

@@ -5,20 +5,7 @@
     <div class="flex h-full flex-col items-center justify-center gap-6 py-4 text-center">
       <h1 id="join-heading" class="text-2xl font-semibold tracking-tight">Join with your phone</h1>
       <app-connection-warning />
-      @switch (room.status()) {
-        @case ('open') {
-          <app-invitation />
-        }
-        @case ('opening') {
-          <p class="text-muted" role="status">Opening the room…</p>
-        }
-        @case ('failed') {
-          <sp-notice class="text-start" heading="The room could not be opened" tone="warning">
-            Check your internet connection and try again.
-          </sp-notice>
-          <sp-button (activated)="room.open()">Try again</sp-button>
-        }
-      }
+      <app-room-door><app-invitation /></app-room-door>
     </div>
   </sp-panel>
 

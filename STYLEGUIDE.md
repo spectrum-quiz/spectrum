@@ -49,6 +49,7 @@ If a member would surprise somebody who knows the real thing, it belongs somewhe
 | `Jukebox`      | A music box                       | insert a song, play, pause      | decide when the music has to stop |
 | `Room`         | A room that opens with a code     | let people in, announce things  | know the rules of the game        |
 | `Quizmaster`   | The person who runs the evening   | listen, start and end a quiz    | draw anything on the screen       |
+| `Logbook`      | The quizmaster's notebook         | open, write an entry            | understand what the notes mean    |
 
 Further rules for classes:
 

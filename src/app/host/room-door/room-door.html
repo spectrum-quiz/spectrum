@@ -1,0 +1,14 @@
+@switch (room.status()) {
+  @case ('open') {
+    <ng-content />
+  }
+  @case ('opening') {
+    <p class="text-muted" role="status">Opening the room…</p>
+  }
+  @case ('failed') {
+    <sp-notice class="text-start" heading="The room could not be opened" tone="warning">
+      Check your internet connection and try again.
+    </sp-notice>
+    <sp-button class="mt-6" (activated)="room.open()">Try again</sp-button>
+  }
+}

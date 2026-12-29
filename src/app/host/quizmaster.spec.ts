@@ -1,8 +1,11 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 import { GameSnapshot } from '../room/game-snapshot';
 import { PlayerMessage } from '../room/player-message';
 import { ReceivedMessage, Room } from '../room/room';
+import { RoomKey } from '../room/room-key';
+import { GameNotes, Logbook } from './logbook';
 import { Quizmaster } from './quizmaster';
 
 describe('Quizmaster', () => {
@@ -10,19 +13,12 @@ describe('Quizmaster', () => {
   const departures = new Subject<string>();
   let announcements: GameSnapshot[];
   let quizmaster: Quizmaster;
+  let latestNotes: GameNotes | null;
 
   beforeEach(() => {
     vi.useFakeTimers();
-    announcements = [];
-    const room = {
-      messages,
-      departures,
-      announce: (snapshot: GameSnapshot) => announcements.push(snapshot),
-    };
-    TestBed.configureTestingModule({
-      providers: [Quizmaster, { provide: Room, useValue: room }],
-    });
-    quizmaster = TestBed.inject(Quizmaster);
+    latestNotes = null;
+    loadPage();
     const song = { artist: 'Artist', startAtSeconds: 0 };
     const songs = [
       { ...song, title: 'Song One', youtubeVideoId: 'video-1' },
@@ -35,6 +31,34 @@ describe('Quizmaster', () => {
   });
 
   afterEach(() => vi.useRealTimers());
+
+  /**
+   * Opens the page of the TV. If it is not the first time, this is the same as reloading it.
+   */
+  function loadPage(): void {
+    announcements = [];
+    const key = signal<RoomKey | null>(null);
+    const room = {
+      messages,
+      departures,
+      announce: (snapshot: GameSnapshot) => announcements.push(snapshot),
+      key,
+      open: (newKey = { code: 'KQTB', secret: 'secret' }) => key.set(newKey),
+    };
+    const logbook = {
+      open: () => Promise.resolve(latestNotes),
+      write: (notes: GameNotes) => (latestNotes = structuredClone(notes)),
+    };
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        Quizmaster,
+        { provide: Room, useValue: room },
+        { provide: Logbook, useValue: logbook },
+      ],
+    });
+    quizmaster = TestBed.inject(Quizmaster);
+  }
 
   /**
    * Pretends that a player said something and returns what is announced afterwards.
@@ -174,5 +198,51 @@ describe('Quizmaster', () => {
     quizmaster.quiz()?.reveal();
     expect(announce().nextStep).toBe('song');
     expect(hear('1', { type: 'continue' }).phase).toBe('cueing');
+  });
+
+  it('continues the quiz after the page was reloaded', async () => {
+    await quizmaster.openRoom();
+    quizmaster.answerSeconds.set(20);
+    quizmaster.players.teams.prepare();
+    const [team] = quizmaster.players.teams.teams();
+    hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    hear('1', { type: 'choose-team', teamId: team.id });
+    quizmaster.startQuiz();
+    hear('1', { type: 'choose-category', category: 'Rock' });
+    const song = quizmaster.quiz()?.song();
+    const { roomKey } = latestNotes!;
+
+    loadPage();
+    announce();
+    await quizmaster.openRoom();
+    expect(quizmaster.isInterrupted()).toBe(true);
+    expect(announce()).toMatchObject({ phase: 'cueing', players: [], answerSeconds: 20 });
+    expect(latestNotes?.roomKey).toEqual(roomKey);
+    expect(quizmaster.quiz()?.song()).toEqual(song);
+
+    const { players, currentPlayer } = hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    expect(players).toEqual([{ id: '1', name: 'Anna', teamId: team.id }]);
+    expect(currentPlayer?.name).toBe('Anna');
+    quizmaster.resumeQuiz();
+    expect(quizmaster.isInterrupted()).toBe(false);
+  });
+
+  it('returns to the lobby after a reload if the quiz was over', async () => {
+    await quizmaster.openRoom();
+    hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    quizmaster.rounds.set(1);
+    quizmaster.startQuiz();
+    hear('1', { type: 'choose-category', category: 'Rock' });
+    quizmaster.quiz()?.startListening();
+    quizmaster.quiz()?.reveal();
+    expect(hear('1', { type: 'continue' }).phase).toBe('finished');
+
+    loadPage();
+    await quizmaster.openRoom();
+    expect(announce().phase).toBe('lobby');
+    expect(quizmaster.isInterrupted()).toBe(false);
+    expect(quizmaster.rounds()).toBe(1);
+    expect(quizmaster.songbook()?.title).toBe('Party');
+    expect(quizmaster.players.missingPlayers()).toHaveLength(1);
   });
 });

@@ -61,4 +61,29 @@ describe('PlayerCircle', () => {
       'Cleo',
     ]);
   });
+
+  it('can be restored with all seats, teams and turns', () => {
+    const circle = createCircle();
+    circle.teams.prepare();
+    const [teamA, teamB] = circle.teams.teams();
+    teamB.customName.set('The Queens');
+    circle.find('1')?.team.set(teamA);
+    circle.find('2')?.team.set(teamB);
+    circle.passTurn();
+
+    const restored = new PlayerCircle();
+    restored.restore(structuredClone(circle.takeNotes()));
+    expect(restored.takeNotes()).toEqual(circle.takeNotes());
+    expect(restored.presentPlayers()).toEqual([]);
+    expect(restored.missingPlayers()).toHaveLength(3);
+    expect(restored.currentPlayer()?.name()).toBe('Anna');
+
+    restored.welcome('1', 'Anna');
+    expect(restored.welcome('2', 'Ben').team()?.name()).toBe('The Queens');
+    expect(restored.isUndecided(restored.welcome('3', 'Cleo'))).toBe(true);
+    restored.passTurn();
+    expect(restored.currentPlayer()?.name()).toBe('Ben');
+    restored.teams.add();
+    expect(new Set(restored.teams.teams().map((team) => team.id)).size).toBe(3);
+  });
 });

@@ -19,8 +19,11 @@ export const lostContact: RTCIceConnectionState = 'disconnected';
  *
  * @param address The address other devices can call. Leave it out if nobody needs to call this
  *   device.
+ * @param secret Proves that the address belongs to this device. With the same secret, the device
+ *   can use its address again right away, even if the PeerJS service has not noticed yet that the
+ *   previous telephone is gone.
  */
-export type PeerFactory = (address?: string) => Peer;
+export type PeerFactory = (address?: string, secret?: string) => Peer;
 
 /**
  * Provides the function that creates peers. Classes ask for it instead of creating peers on their
@@ -28,8 +31,8 @@ export type PeerFactory = (address?: string) => Peer;
  */
 export const peerFactory = new InjectionToken<PeerFactory>('peerFactory', {
   providedIn: 'root',
-  factory: () => (address) => {
-    const options = { config: connectionSettings };
+  factory: () => (address, secret) => {
+    const options = { config: connectionSettings, ...(secret && { token: secret }) };
     return address ? new Peer(address, options) : new Peer(options);
   },
 });

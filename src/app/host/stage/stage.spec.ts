@@ -49,7 +49,7 @@ describe('Stage', () => {
       { ...song, title: 'Song One', youtubeVideoId: 'video-1' },
       { ...song, title: 'Song Two', youtubeVideoId: 'video-2' },
     ];
-    quiz = new Quiz({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players, {
+    quiz = Quiz.start({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players, {
       rounds: 5,
       songsPerCategory: 1,
       answerSeconds: 10,

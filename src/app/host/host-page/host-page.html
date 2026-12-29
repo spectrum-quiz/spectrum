@@ -9,6 +9,7 @@
       }
       <sp-button
         variant="secondary"
+        [disabled]="!room.code()"
         [ariaLabel]="'Room code ' + room.code() + '. Show QR code'"
         (activated)="invitationDialog.open()"
       >
@@ -31,7 +32,9 @@
   }
 </header>
 
-@if (quizmaster.quiz(); as quiz) {
+@if (quizmaster.isInterrupted()) {
+  <app-intermission />
+} @else if (quizmaster.quiz(); as quiz) {
   <app-stage [quiz]="quiz" (closed)="returnToLobby()" />
 } @else if (isPlanningTeams()) {
   <app-team-planner (closed)="isPlanningTeams.set(false)" />

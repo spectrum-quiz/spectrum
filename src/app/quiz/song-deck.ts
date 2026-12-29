@@ -50,6 +50,16 @@ export class SongDeck {
   }
 
   /**
+   * Writes down which songs are left. A new deck built from these notes contains the same cards,
+   * but in another order.
+   *
+   * @returns The category with only those songs that have not been played yet.
+   */
+  takeNotes(): Category {
+    return { name: this.name, songs: this.cards() };
+  }
+
+  /**
    * Takes a song out of the deck, no matter where it is. Nothing happens if the deck does not
    * contain it.
    *

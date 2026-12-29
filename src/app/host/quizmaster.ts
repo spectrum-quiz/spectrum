@@ -1,5 +1,6 @@
-import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HouseRules } from '../quiz/house-rules';
 import { Player } from '../quiz/player';
 import { PlayerCircle } from '../quiz/player-circle';
 import { Quiz } from '../quiz/quiz';
@@ -7,6 +8,7 @@ import { GameSnapshot, PlayerSummary } from '../room/game-snapshot';
 import { PlayerMessage } from '../room/player-message';
 import { Room } from '../room/room';
 import { Songbook } from '../songbook/songbook';
+import { GameNotes, Logbook } from './logbook';
 
 /**
  * The person who runs the evening: welcomes the players, starts the quiz, listens to what the
@@ -14,6 +16,9 @@ import { Songbook } from '../songbook/songbook';
  *
  * The quizmaster connects the two halves of the app. The {@link Quiz} knows the rules but nothing
  * about phones, and the {@link Room} knows the phones but nothing about the rules.
+ *
+ * The quizmaster also keeps a {@link Logbook}, so that the game can go on after the page was
+ * reloaded.
  */
 @Injectable()
 export class Quizmaster {
@@ -21,6 +26,16 @@ export class Quizmaster {
    * The room in which the TV and the phones meet.
    */
   private readonly room = inject(Room);
+
+  /**
+   * Contains the state of the game before the page was reloaded.
+   */
+  private readonly logbook = inject(Logbook);
+
+  /**
+   * Knows whether the host has left the page.
+   */
+  private readonly destroyRef = inject(DestroyRef);
 
   /**
    * Everybody who takes part, and their teams. Both stay when a new quiz is started.
@@ -51,6 +66,15 @@ export class Quizmaster {
   readonly answerSeconds = signal(10);
 
   /**
+   * The rules for the next quiz.
+   */
+  private readonly rules = computed<HouseRules>(() => ({
+    rounds: this.rounds(),
+    songsPerCategory: this.songsPerCategory(),
+    answerSeconds: this.answerSeconds(),
+  }));
+
+  /**
    * The running quiz as a changeable value. Only the quizmaster may change it.
    */
   private readonly runningQuiz = signal<Quiz | null>(null);
@@ -59,6 +83,16 @@ export class Quizmaster {
    * The running quiz, or `null` while everybody is still waiting for the start.
    */
   readonly quiz = this.runningQuiz.asReadonly();
+
+  /**
+   * Whether the quiz is interrupted as a changeable value. Only the quizmaster may change it.
+   */
+  private readonly interruption = signal(false);
+
+  /**
+   * Whether the {@link quiz} is waiting for the host to continue it, because the page was reloaded.
+   */
+  readonly isInterrupted = this.interruption.asReadonly();
 
   /**
    * Whether everything needed to start is there: some songs and at least one player who can take
@@ -104,6 +138,25 @@ export class Quizmaster {
   });
 
   /**
+   * What has to be written into the logbook. It is `null` until the room was opened for the first
+   * time, so that the old entry is not overwritten before it was read. A quiz that is over does not
+   * have to be continued, so it is left out.
+   */
+  private readonly notes = computed<GameNotes | null>(() => {
+    const roomKey = this.room.key();
+    const quiz = this.quiz();
+    return (
+      roomKey && {
+        roomKey,
+        songbook: this.songbook(),
+        rules: this.rules(),
+        players: this.players.takeNotes(),
+        quiz: quiz && quiz.phase() !== 'finished' ? quiz.takeNotes() : null,
+      }
+    );
+  });
+
+  /**
    * Starts listening to the players and announces every change of the game to them.
    */
   constructor() {
@@ -114,6 +167,28 @@ export class Quizmaster {
       .pipe(takeUntilDestroyed())
       .subscribe((playerId) => this.players.find(playerId)?.leave());
     effect(() => this.room.announce(this.snapshot()));
+    effect(() => {
+      const notes = this.notes();
+      if (notes) {
+        this.logbook.write(notes);
+      }
+    });
+  }
+
+  /**
+   * Opens the room, so that the players can join. If the page was only reloaded, it is the same
+   * room as before, and everything in it is as it was.
+   */
+  async openRoom(): Promise<void> {
+    const notes = await this.logbook.open();
+    if (this.destroyRef.destroyed) {
+      return;
+    }
+
+    if (notes) {
+      this.restore(notes);
+    }
+    this.room.open(notes?.roomKey);
   }
 
   /**
@@ -123,13 +198,15 @@ export class Quizmaster {
   startQuiz(): void {
     const songbook = this.songbook();
     if (songbook && this.isReady() && !this.quiz()) {
-      const rules = {
-        rounds: this.rounds(),
-        songsPerCategory: this.songsPerCategory(),
-        answerSeconds: this.answerSeconds(),
-      };
-      this.runningQuiz.set(new Quiz(songbook, this.players, rules));
+      this.runningQuiz.set(Quiz.start(songbook, this.players, this.rules()));
     }
+  }
+
+  /**
+   * Goes on with a quiz that was interrupted.
+   */
+  resumeQuiz(): void {
+    this.interruption.set(false);
   }
 
   /**
@@ -139,6 +216,25 @@ export class Quizmaster {
   endQuiz(): void {
     this.quiz()?.stop();
     this.runningQuiz.set(null);
+    this.interruption.set(false);
+  }
+
+  /**
+   * Brings everything back to where it was before the page was reloaded.
+   *
+   * @param notes The latest entry of the logbook.
+   */
+  private restore(notes: GameNotes): void {
+    this.songbook.set(notes.songbook);
+    this.rounds.set(notes.rules.rounds);
+    this.songsPerCategory.set(notes.rules.songsPerCategory);
+    this.answerSeconds.set(notes.rules.answerSeconds);
+    this.players.restore(notes.players);
+    if (notes.quiz) {
+      const quiz = Quiz.resume(notes.quiz, this.players);
+      this.runningQuiz.set(quiz);
+      this.interruption.set(quiz.phase() !== 'finished');
+    }
   }
 
   /**

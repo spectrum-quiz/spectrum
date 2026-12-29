@@ -193,6 +193,32 @@ describe('Room and RoomVisit', () => {
     expect(room.code()).not.toBe(taken);
   });
 
+  it('can be opened again with the same key, so that the players return', async () => {
+    await enter();
+    const key = room.key()!;
+    network.peers[0].destroy();
+    expect(visit.status()).toBe('returning');
+
+    const reloadedRoom = TestBed.runInInjectionContext(() => new Room());
+    expect(reloadedRoom.key()).toBeNull();
+    reloadedRoom.open(key);
+    reloadedRoom.announce(lobby);
+    await vi.advanceTimersByTimeAsync(2001);
+    expect(reloadedRoom.code()).toBe(key.code);
+    expect(visit.status()).toBe('inside');
+  });
+
+  it('keeps its code if opening the room has to be tried again', async () => {
+    const code = room.code();
+    network.nextFailure = 'network';
+    room.open();
+    await settle();
+    room.open();
+    await settle();
+    expect(room.status()).toBe('open');
+    expect(room.code()).toBe(code);
+  });
+
   it('reports that it could not be opened', async () => {
     network.nextFailure = 'network';
     room.open();
