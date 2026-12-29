@@ -1,5 +1,6 @@
 import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { createRandomText } from '../room/random-text';
+import { reserveForTab } from '../room/tab-reservation';
 
 /**
  * Characters that may appear in the id of a player.
@@ -11,12 +12,6 @@ const idCharacters = 'abcdefghijklmnopqrstuvwxyz0123456789';
  * same.
  */
 const idLength = 20;
-
-/**
- * Milliseconds to wait until an id becomes free. After a page was reloaded, it takes a moment until
- * the browser has cleaned up the old page and cancelled its reservation.
- */
-const reservationTimeout = 2000;
 
 /**
  * Name of the entry in the browser's memory that contains the id of the player.
@@ -132,34 +127,8 @@ export class NameTag {
    * that comes second therefore gets a new id.
    */
   private async reserveId(): Promise<void> {
-    while (!(await this.tryToReserve(this.id()))) {
+    while (!(await reserveForTab(this.window, this.id()))) {
       this.currentId.set(this.createId());
     }
-  }
-
-  /**
-   * Reserves an id for this browser tab. The browser cancels the reservation when the tab is
-   * closed.
-   *
-   * @param id The id to reserve.
-   * @returns Whether it worked. It fails if another tab keeps the same id reserved. Browsers that
-   *   do not support reservations always agree.
-   */
-  private tryToReserve(id: string): Promise<boolean> {
-    const locks: LockManager | undefined = this.window.navigator.locks;
-    if (!locks) {
-      return Promise.resolve(true);
-    }
-
-    return new Promise((resolve) => {
-      const signal = AbortSignal.timeout(reservationTimeout);
-      locks
-        .request(id, { signal }, () => {
-          resolve(true);
-          // The browser keeps the reservation until this promise is fulfilled, which never happens.
-          return new Promise<void>(() => undefined);
-        })
-        .catch(() => resolve(false));
-    });
   }
 }
