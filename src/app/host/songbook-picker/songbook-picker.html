@@ -1,0 +1,44 @@
+@if (songbook(); as songbook) {
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <p class="text-lg font-semibold">{{ songbook.title }}</p>
+      <p class="mt-0.5 text-sm text-muted">
+        {{ songCount() }} songs in {{ songbook.categories.length }} categories
+      </p>
+    </div>
+    <sp-button variant="secondary" size="compact" (activated)="clear()">Change</sp-button>
+  </div>
+  <div class="mt-4 flex flex-wrap gap-2">
+    @for (category of songbook.categories; track category.name) {
+      <sp-tag>{{ category.name }}</sp-tag>
+    }
+  </div>
+} @else {
+  <sp-file-drop accept=".json,application/json" (fileChosen)="open($event)">
+    <span class="font-semibold">Upload your songbook</span>
+    <span class="text-sm text-muted">Drop a JSON file here or click to browse</span>
+  </sp-file-drop>
+
+  @if (problems().length > 0) {
+    <div class="mt-4" role="alert">
+      <sp-notice heading="This songbook cannot be used" tone="warning">
+        <span class="block max-h-40 overflow-y-auto">
+          @for (problem of problems(); track $index) {
+            <span class="mt-1 block">{{ problem }}</span>
+          }
+        </span>
+      </sp-notice>
+    </div>
+  }
+
+  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <sp-button variant="secondary" (activated)="openSample()">Use the sample songbook</sp-button>
+    <a
+      class="rounded-sm text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary"
+      download="spectrum-songbook.json"
+      [href]="sampleAddress"
+    >
+      Download it as a template
+    </a>
+  </div>
+}

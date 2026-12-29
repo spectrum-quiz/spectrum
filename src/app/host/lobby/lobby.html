@@ -1,0 +1,70 @@
+<main
+  class="mx-auto grid w-full max-w-7xl flex-1 content-center gap-5 px-5 pb-8 sm:px-8 lg:grid-cols-2 lg:px-12"
+>
+  <sp-panel variant="highlight" labelledBy="join-heading">
+    <div class="flex h-full flex-col items-center justify-center gap-6 py-4 text-center">
+      <h1 id="join-heading" class="text-2xl font-semibold tracking-tight">Join with your phone</h1>
+      @switch (room.status()) {
+        @case ('open') {
+          <sp-qr-code
+            class="w-52 max-w-full animate-pop"
+            label="QR code that opens the join page"
+            [text]="joinAddress()"
+          />
+          <p class="text-muted">
+            Scan the code or open
+            <span class="font-medium break-all text-foreground">{{ appAddress }}</span>
+          </p>
+          <div>
+            <p class="text-sm font-medium text-muted">Room code</p>
+            <p
+              class="ps-[0.18em] font-mono text-7xl leading-tight font-bold tracking-[0.18em] text-primary"
+            >
+              {{ room.code() }}
+            </p>
+          </div>
+        }
+        @case ('opening') {
+          <p class="text-muted" role="status">Opening the room…</p>
+        }
+        @case ('failed') {
+          <sp-notice class="text-start" heading="The room could not be opened" tone="warning">
+            Check your internet connection and try again.
+          </sp-notice>
+          <sp-button (activated)="room.open()">Try again</sp-button>
+        }
+      }
+    </div>
+  </sp-panel>
+
+  <div class="flex min-w-0 flex-col gap-5">
+    <sp-panel labelledBy="songbook-heading">
+      <h2 id="songbook-heading" class="mb-4 text-xl font-semibold tracking-tight">Songbook</h2>
+      <app-songbook-picker [(songbook)]="quizmaster.songbook" />
+    </sp-panel>
+
+    <sp-panel class="flex-1" labelledBy="players-heading">
+      <h2 id="players-heading" class="text-xl font-semibold tracking-tight">
+        Players
+        <span class="text-muted">{{ quizmaster.players.presentPlayers().length }}</span>
+      </h2>
+      <div class="mt-4 flex min-h-9 flex-wrap gap-2" aria-live="polite">
+        @for (player of quizmaster.players.presentPlayers(); track player.id) {
+          <sp-tag class="animate-pop" tone="primary">
+            <span class="text-base">{{ player.name() }}</span>
+          </sp-tag>
+        } @empty {
+          <p class="text-muted">Nobody is here yet.</p>
+        }
+      </div>
+      <div
+        class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5"
+      >
+        <p class="text-sm text-muted">{{ hint() }}</p>
+        <sp-button [disabled]="!quizmaster.isReady()" (activated)="quizmaster.startQuiz()">
+          Start game
+        </sp-button>
+      </div>
+    </sp-panel>
+  </div>
+</main>

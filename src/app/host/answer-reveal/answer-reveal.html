@@ -1,0 +1,42 @@
+@let afterTitle = titleWords().length + 1;
+
+<sp-burst [delay]="delayOf(0)" />
+<div class="relative text-center lg:text-start">
+  <p
+    class="animate-rise text-base font-semibold tracking-[0.16em] text-primary uppercase"
+    [style.animation-delay.ms]="delayOf(0)"
+  >
+    The answer is
+  </p>
+  <h1
+    class="mt-3 text-5xl leading-[1.02] font-bold tracking-[-0.045em] text-balance wrap-break-word xl:text-6xl"
+  >
+    @for (word of titleWords(); track $index) {
+      <span class="inline-block animate-rise" [style.animation-delay.ms]="delayOf($index + 1)">{{
+        word
+      }}</span>{{ ' ' }}
+    }
+  </h1>
+  <p
+    class="mt-4 animate-rise text-3xl font-medium text-secondary"
+    [style.animation-delay.ms]="delayOf(afterTitle)"
+  >
+    {{ song().artist }}
+  </p>
+  <div class="mt-6 flex flex-wrap justify-center gap-2.5 lg:justify-start">
+    @if (song().year; as year) {
+      <sp-tag
+        class="animate-pop"
+        tone="primary"
+        [style.animation-delay.ms]="delayOf(afterTitle + 2)"
+      >
+        <span class="text-lg font-semibold tabular-nums">{{ year }}</span>
+      </sp-tag>
+    }
+    @if (song().album; as album) {
+      <sp-tag class="animate-pop" [style.animation-delay.ms]="delayOf(afterTitle + 3)">
+        <span class="text-lg">{{ album }}</span>
+      </sp-tag>
+    }
+  </div>
+</div>

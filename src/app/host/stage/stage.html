@@ -1,0 +1,118 @@
+@let phase = quiz().phase();
+@let isRevealed = phase === 'revealed';
+
+<main
+  class="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pb-8 sm:px-8 lg:px-12"
+>
+  @if (phase === 'choosing') {
+    <section class="animate-rise">
+      <h1 class="text-center text-4xl leading-tight font-bold tracking-tight lg:text-6xl">
+        <span class="text-primary">{{ quiz().currentPlayer()?.name() }}</span>, choose a category
+      </h1>
+      <p class="mt-3 text-center text-lg text-muted">Tap it on your phone.</p>
+      @if (problem()) {
+        <div class="mx-auto mt-6 max-w-xl" role="alert">
+          <sp-notice heading="That song was skipped" tone="warning">{{ problem() }}</sp-notice>
+        </div>
+      }
+      <app-category-picker
+        class="mt-10"
+        [categories]="quiz().categories()"
+        (chosen)="chooseCategory($event)"
+      />
+    </section>
+  }
+
+  @if (phase === 'finished') {
+    <section class="animate-rise text-center">
+      <h1 class="text-5xl leading-tight font-bold tracking-tight lg:text-7xl">
+        That was the last song
+      </h1>
+      <p class="mt-4 text-xl text-muted">Count your points. Who won?</p>
+      <sp-button class="mt-8" autofocus (activated)="closed.emit()">Back to the lobby</sp-button>
+    </section>
+  }
+
+  <!--
+    The video must stay on the page all the time. It is only hidden between two rounds, because the
+    jukebox would have to be set up again if it was removed.
+  -->
+  <div
+    class="grid items-center gap-8 transition-[grid-template-columns] duration-1000 ease-in-out lg:gap-x-0"
+    [class]="
+      isRoundRunning()
+        ? isRevealed
+          ? 'lg:grid-cols-[1.15fr_1fr]'
+          : 'lg:grid-cols-[1fr_0fr]'
+        : 'pointer-events-none invisible absolute inset-x-0 top-0'
+    "
+  >
+    <div
+      class="relative aspect-video w-[min(100%,calc((100dvh-15rem)*16/9))] justify-self-center overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_18px_45px_#06050944]"
+    >
+      <app-jukebox
+        class="absolute inset-0"
+        (started)="quiz().startListening()"
+        (ended)="quiz().reveal()"
+        (failed)="handleBrokenSong($event)"
+      />
+      <sp-curtain [open]="isRevealed || !isRoundRunning()">
+        <div class="flex h-full flex-col items-center justify-center p-[5%] text-center">
+          @if (phase === 'answering') {
+            <div class="flex animate-pop flex-col items-center gap-6">
+              <p class="text-4xl font-bold tracking-tight wrap-break-word lg:text-6xl">
+                <span class="text-primary">{{ quiz().answeringPlayer()?.name() }}</span>, what is
+                it?
+              </p>
+              <sp-countdown-ring
+                class="w-36 lg:w-52"
+                [secondsLeft]="quiz().secondsLeft()"
+                [totalSeconds]="answerSeconds"
+              />
+            </div>
+          } @else {
+            <p class="text-2xl font-semibold tracking-tight text-secondary">
+              {{ quiz().categoryName() }}
+            </p>
+            <sp-equalizer class="my-[4%] h-1/2 w-full" [playing]="phase === 'listening'" />
+            @if (phase === 'listening') {
+              <p class="animate-rise text-xl font-medium">Hit the buzzer when you know the song!</p>
+            } @else if (jukebox().isBlocked()) {
+              <sp-button autofocus (activated)="jukebox().play()">Start the music</sp-button>
+            } @else {
+              <p class="text-xl text-muted">Loading the song…</p>
+            }
+          }
+        </div>
+      </sp-curtain>
+    </div>
+
+    @if (isRevealed && quiz().song(); as song) {
+      <app-answer-reveal class="min-w-0 lg:ps-12" [song]="song" />
+    }
+  </div>
+
+  @if (isRoundRunning()) {
+    <div class="mt-6 flex min-h-11 flex-wrap items-center justify-center gap-x-5 gap-y-3">
+      @switch (phase) {
+        @case ('cueing') {
+          <sp-button variant="ghost" (activated)="quiz().skipSong()">Skip this song</sp-button>
+        }
+        @case ('listening') {
+          <sp-button variant="secondary" (activated)="quiz().reveal()">
+            Nobody knows? Reveal it
+          </sp-button>
+        }
+        @case ('answering') {
+          <sp-button variant="secondary" (activated)="quiz().reveal()">Reveal now</sp-button>
+        }
+        @case ('revealed') {
+          <p class="text-lg text-muted">
+            Next up: <span class="text-foreground">{{ quiz().currentPlayer()?.name() }}</span>
+          </p>
+          <sp-button (activated)="quiz().continue()">Continue</sp-button>
+        }
+      }
+    </div>
+  }
+</main>

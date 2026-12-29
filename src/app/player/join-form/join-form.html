@@ -1,0 +1,31 @@
+<form class="grid gap-5" (submit)="submit($event)">
+  <sp-field
+    controlId="room-code"
+    label="Room code"
+    variant="code"
+    placeholder="Shown on the TV"
+    autocomplete="off"
+    [spellcheck]="false"
+    [maxLength]="roomCodeLength"
+    [disabled]="busy()"
+    [(value)]="roomCode"
+  />
+  <sp-field
+    controlId="player-name"
+    label="Your name"
+    placeholder="Everybody can see it"
+    autocomplete="nickname"
+    [spellcheck]="false"
+    [maxLength]="maximumNameLength"
+    [disabled]="busy()"
+    [(value)]="name"
+  />
+  @if (problem()) {
+    <div role="alert">
+      <sp-notice heading="That did not work" tone="warning">{{ problem() }}</sp-notice>
+    </div>
+  }
+  <sp-button class="*:w-full" type="submit" [disabled]="!isComplete() || busy()">
+    {{ busy() ? 'Joining…' : 'Join' }}
+  </sp-button>
+</form>

@@ -1,0 +1,7 @@
+@reference 'tailwindcss';
+
+@layer components {
+  :host {
+    @apply flex min-h-dvh flex-col bg-[radial-gradient(ellipse_52rem_28rem_at_88%_4rem,#251c20,transparent_80%)];
+  }
+}

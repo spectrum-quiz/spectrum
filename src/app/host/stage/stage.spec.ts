@@ -1,0 +1,120 @@
+import { TestBed } from '@angular/core/testing';
+import { PlayerCircle } from '../../quiz/player-circle';
+import { Quiz } from '../../quiz/quiz';
+import { YoutubeApi } from '../jukebox/youtube-api';
+import { Stage } from './stage';
+
+/**
+ * The parts of YouTube's settings for a new video player that matter for these tests.
+ */
+interface PlayerSettings {
+  /**
+   * The functions YouTube calls when something happens.
+   */
+  readonly events: Record<string, (event: { data: number }) => void>;
+}
+
+describe('Stage', () => {
+  const video = {
+    loadVideoById: vi.fn(),
+    playVideo: vi.fn(),
+    pauseVideo: vi.fn(),
+    destroy: vi.fn(),
+  };
+  const PlayerState = { ENDED: 0, PLAYING: 1 };
+  let youtubeEvents: PlayerSettings['events'];
+  let quiz: Quiz;
+  let players: PlayerCircle;
+  let element: HTMLElement;
+  let render: () => Promise<void>;
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    vi.stubGlobal('YT', {
+      PlayerState,
+      Player: function (_: HTMLElement, settings: PlayerSettings) {
+        youtubeEvents = settings.events;
+        queueMicrotask(() => youtubeEvents['onReady']({ data: 0 }));
+        return video;
+      },
+    });
+    TestBed.configureTestingModule({
+      providers: [{ provide: YoutubeApi, useValue: { load: () => Promise.resolve() } }],
+    });
+
+    players = new PlayerCircle();
+    players.welcome('1', 'Anna');
+    const song = { artist: 'Artist', youtubeVideoId: 'video-id', startAtSeconds: 12 };
+    const songs = [
+      { ...song, title: 'Same Song' },
+      { ...song, title: 'Same Song' },
+    ];
+    quiz = new Quiz({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players);
+
+    const fixture = TestBed.createComponent(Stage);
+    fixture.componentRef.setInput('quiz', quiz);
+    element = fixture.nativeElement as HTMLElement;
+    render = async () => {
+      await fixture.whenStable();
+      await new Promise((resolve) => setTimeout(resolve));
+    };
+    await render();
+  });
+
+  afterEach(() => {
+    quiz.stop();
+    vi.unstubAllGlobals();
+  });
+
+  it('plays, pauses and resumes the music at the right moments', async () => {
+    quiz.chooseCategory('Rock');
+    await render();
+    expect(video.loadVideoById).toHaveBeenCalledWith({ videoId: 'video-id', startSeconds: 12 });
+    expect(quiz.phase()).toBe('cueing');
+
+    youtubeEvents['onStateChange']({ data: PlayerState.PLAYING });
+    expect(quiz.phase()).toBe('listening');
+
+    video.pauseVideo.mockClear();
+    quiz.buzz(players.find('1')!);
+    await render();
+    expect(video.pauseVideo).toHaveBeenCalledTimes(1);
+    expect(element.textContent).toContain('Anna, what is it?');
+    expect(element.textContent).not.toContain('Same Song');
+
+    quiz.reveal();
+    await render();
+    expect(video.playVideo).toHaveBeenCalledTimes(1);
+    expect(element.querySelector('app-answer-reveal h1')?.textContent).toContain('Same');
+  });
+
+  it('reveals the answer when the song is over', async () => {
+    quiz.chooseCategory('Rock');
+    await render();
+    youtubeEvents['onStateChange']({ data: PlayerState.PLAYING });
+    youtubeEvents['onStateChange']({ data: PlayerState.ENDED });
+    expect(quiz.phase()).toBe('revealed');
+  });
+
+  it('explains why a song was skipped', async () => {
+    quiz.chooseCategory('Rock');
+    await render();
+    youtubeEvents['onError']({ data: 150 });
+    await render();
+    expect(quiz.phase()).toBe('choosing');
+    expect(element.textContent).toContain('does not allow playing it outside of YouTube');
+  });
+
+  it('offers a button if the browser refuses to play music', async () => {
+    quiz.chooseCategory('Rock');
+    await render();
+    youtubeEvents['onAutoplayBlocked']({ data: 0 });
+    await render();
+    const button = Array.from(element.querySelectorAll('button')).find((candidate) =>
+      candidate.textContent?.includes('Start the music'),
+    );
+    button?.click();
+    await render();
+    expect(video.playVideo).toHaveBeenCalledTimes(1);
+  });
+});

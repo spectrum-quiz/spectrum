@@ -1,0 +1,47 @@
+import { Component, computed, input } from '@angular/core';
+import { Song } from '../../songbook/song';
+import { Burst } from '../../ui/burst/burst';
+import { Tag } from '../../ui/tag/tag';
+
+/**
+ * Milliseconds to wait before the first word appears. The curtain in front of the video opens
+ * first.
+ */
+const openingDelay = 700;
+
+/**
+ * Milliseconds between two words of the title, and between the lines below it.
+ */
+const stepDelay = 130;
+
+/**
+ * Announces on the TV which song it was: the title appears word by word, followed by the artist and
+ * further details. The animation starts as soon as this element appears on the screen.
+ */
+@Component({
+  selector: 'app-answer-reveal',
+  imports: [Burst, Tag],
+  templateUrl: './answer-reveal.html',
+  styleUrl: './answer-reveal.scss',
+})
+export class AnswerReveal {
+  /**
+   * The song to announce.
+   */
+  readonly song = input.required<Song>();
+
+  /**
+   * The words of the title. Each of them is animated separately.
+   */
+  protected readonly titleWords = computed(() => this.song().title.split(/\s+/));
+
+  /**
+   * Calculates when a part of the announcement appears.
+   *
+   * @param step Position of the part in the order of appearance, counted from zero.
+   * @returns Number of milliseconds to wait before it appears.
+   */
+  protected delayOf(step: number): number {
+    return openingDelay + step * stepDelay;
+  }
+}

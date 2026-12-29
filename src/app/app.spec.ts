@@ -4,25 +4,33 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-      providers: [provideRouter(routes)],
-    }).compileComponents();
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [App], providers: [provideRouter(routes)] });
   });
 
-  it('should create the app', () => {
+  /**
+   * Opens an address of the app and returns the main heading of the page.
+   */
+  async function readHeading(address: string): Promise<string | null | undefined> {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render the component showcase on the home route', async () => {
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    await TestBed.inject(Router).navigateByUrl('/');
+    await TestBed.inject(Router).navigateByUrl(address);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toMatch(/Component\s*showcase/);
+    return (fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent;
+  }
+
+  it('shows the start page', async () => {
+    expect(await readHeading('/')).toContain('Hit the buzzer');
+  });
+
+  it('shows the join page', async () => {
+    expect(await readHeading('/join')).toContain('Join the game');
+  });
+
+  it('shows the component showcase', async () => {
+    expect(await readHeading('/showcase')).toMatch(/Component\s*showcase/);
+  });
+
+  it('leads unknown addresses to the start page', async () => {
+    expect(await readHeading('/unknown')).toContain('Hit the buzzer');
   });
 });

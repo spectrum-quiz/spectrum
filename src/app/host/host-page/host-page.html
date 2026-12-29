@@ -1,0 +1,21 @@
+<header
+  class="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8 lg:px-12"
+>
+  @if (quizmaster.quiz()) {
+    <sp-logo />
+    <p class="text-sm text-muted">
+      Room code
+      <span class="ms-2 font-mono text-xl font-bold tracking-widest text-foreground">
+        {{ room.code() }}
+      </span>
+    </p>
+  } @else {
+    <a class="rounded-lg" routerLink="/"><sp-logo /></a>
+  }
+</header>
+
+@if (quizmaster.quiz(); as quiz) {
+  <app-stage [quiz]="quiz" (closed)="quizmaster.endQuiz()" />
+} @else {
+  <app-lobby />
+}
