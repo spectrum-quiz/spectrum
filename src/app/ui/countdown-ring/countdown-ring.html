@@ -1,0 +1,21 @@
+<div class="@container relative aspect-square" role="timer">
+  <svg class="size-full -rotate-90" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <circle class="stroke-border" cx="50" cy="50" r="46" stroke-width="7" />
+    <circle
+      class="stroke-primary transition-[stroke-dashoffset] duration-1000 ease-linear starting:[stroke-dashoffset:0]"
+      cx="50"
+      cy="50"
+      r="46"
+      stroke-width="7"
+      stroke-linecap="butt"
+      pathLength="1"
+      stroke-dasharray="1"
+      [attr.stroke-dashoffset]="emptyShare()"
+    />
+  </svg>
+  <span
+    class="absolute inset-0 flex items-center justify-center text-[42cqw] leading-none font-bold tabular-nums"
+  >
+    {{ secondsLeft() }}
+  </span>
+</div>

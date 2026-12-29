@@ -1,0 +1,12 @@
+<div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+  @for (piece of pieces; track piece.angle) {
+    <span class="absolute" [style.rotate.deg]="piece.angle">
+      <span
+        class="block h-5 w-1.5 animate-fly-out rounded-full"
+        [class]="$even ? 'bg-primary' : 'bg-warning'"
+        [style.--fly-distance.rem]="-piece.distance"
+        [style.animation-delay.ms]="delay() + piece.delay"
+      ></span>
+    </span>
+  }
+</div>

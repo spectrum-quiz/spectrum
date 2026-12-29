@@ -18,4 +18,81 @@
   --color-on-primary: #1b1007;
   --color-success: #69d6a5;
   --color-warning: #f7bd65;
+
+  /*
+   * Something appears by floating upwards into its place.
+   */
+  --animate-rise: rise 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  /*
+   * Something appears by growing, slightly too large at first, like a bouncing ball.
+   */
+  --animate-pop: pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  /*
+   * A bar grows and shrinks forever. Every bar sets its own duration.
+   */
+  --animate-equalize: equalize 500ms ease-in-out infinite alternate;
+
+  /*
+   * A piece flies away and disappears. The variable `--fly-distance` says how far.
+   */
+  --animate-fly-out: fly-out 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes equalize {
+    from {
+      transform: scaleY(0.15);
+    }
+  }
+
+  @keyframes fly-out {
+    from {
+      opacity: 1;
+      transform: translateY(-1rem) scaleY(0.2);
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(var(--fly-distance));
+    }
+  }
+}
+
+@layer base {
+  /*
+   * People watch the host screen from the sofa. All sizes are relative to the text size of the page, so
+   * enlarging it on wide screens enlarges everything.
+   */
+  :root:has(app-host-page) {
+    font-size: clamp(1rem, 1.15vw, 3rem);
+  }
+
+  /*
+   * Some people get dizzy from movements and have switched them off in their device settings. All
+   * animations then jump straight to their final state.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
 }

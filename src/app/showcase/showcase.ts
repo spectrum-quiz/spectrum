@@ -1,51 +1,152 @@
 import { Component, computed, effect, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Button } from '../ui/button/button';
+import { Buzzer } from '../ui/buzzer/buzzer';
+import { CountdownRing } from '../ui/countdown-ring/countdown-ring';
+import { Curtain } from '../ui/curtain/curtain';
 import { Dialog } from '../ui/dialog/dialog';
+import { Equalizer } from '../ui/equalizer/equalizer';
 import { Field } from '../ui/field/field';
+import { Logo } from '../ui/logo/logo';
 import { Notice } from '../ui/notice/notice';
 import { Panel } from '../ui/panel/panel';
 import { Progress } from '../ui/progress/progress';
+import { QrCode } from '../ui/qr-code/qr-code';
 import { Select } from '../ui/select/select';
 import { Slider } from '../ui/slider/slider';
 import { Switch } from '../ui/switch/switch';
 import { Tag } from '../ui/tag/tag';
 import { Waveform } from '../ui/waveform/waveform';
 
+/**
+ * Length of the sample clip in seconds when the page is opened.
+ */
 const initialDuration = 30;
+
+/**
+ * Second at which the sample clip starts when the page is opened.
+ */
 const initialPosition = 8;
+
+/**
+ * Text in the box for the session code when the page is opened.
+ */
 const initialSessionCode = 'SP42';
+
+/**
+ * Message that is displayed until somebody tries something out.
+ */
 const ready = {
   heading: 'Buzzer ready',
   message: 'Test the buzzer to see how the host gets notified.',
   tone: 'success',
 } as const;
 
+/**
+ * A page for developers that shows all reusable building blocks of the user interface in one place.
+ * They can be tried out here, but nothing on this page is connected to a real game.
+ */
 @Component({
-  imports: [Button, Dialog, Field, Notice, Panel, Progress, Select, Slider, Switch, Tag, Waveform],
+  imports: [
+    Button,
+    Buzzer,
+    CountdownRing,
+    Curtain,
+    Dialog,
+    Equalizer,
+    Field,
+    Logo,
+    Notice,
+    Panel,
+    Progress,
+    QrCode,
+    RouterLink,
+    Select,
+    Slider,
+    Switch,
+    Tag,
+    Waveform,
+  ],
   templateUrl: './showcase.html',
   styleUrl: './showcase.scss',
 })
 export class Showcase {
+  /**
+   * Length of the sample clip in seconds.
+   */
   protected readonly duration = signal(initialDuration);
+
+  /**
+   * How many seconds of the sample clip have been played.
+   */
   protected readonly position = signal(initialPosition);
+
+  /**
+   * Whether the sample clip is running. There is no sound, only the display moves.
+   */
   protected readonly playing = signal(false);
+
+  /**
+   * Whether the sample clip pauses when the test buzzer is pressed.
+   */
   protected readonly pauseOnBuzz = signal(true);
+
+  /**
+   * The selected difficulty.
+   */
   protected readonly difficulty = signal('Standard');
+
+  /**
+   * The text in the box for the session code.
+   */
   protected readonly sessionCode = signal(initialSessionCode);
+
+  /**
+   * The genres that are switched on.
+   */
   protected readonly selectedGenres = signal<string[]>(['Rock']);
+
+  /**
+   * The message that is currently displayed.
+   */
   protected readonly feedback = signal<{
     heading: string;
     message: string;
     tone: 'success' | 'warning';
   }>(ready);
+
+  /**
+   * How much of the sample clip has been played, in percent.
+   */
   protected readonly played = computed(() => (this.position() / this.duration()) * 100);
 
+  /**
+   * Whether the sample curtain is open.
+   */
+  protected readonly curtainOpen = signal(false);
+
+  /**
+   * All genres that can be switched on.
+   */
   protected readonly genres = ['Rock', 'Pop', 'Hip-hop', 'Electronic'];
+
+  /**
+   * All difficulties that can be selected.
+   */
   protected readonly difficulties = ['Easy', 'Standard', 'Hard'];
+
+  /**
+   * Made-up loudness values for the picture of the sample clip.
+   */
   protected readonly waveform = [
     14, 21, 33, 22, 38, 51, 24, 46, 65, 92, 56, 32, 54, 74, 97, 63, 42, 69, 86, 51, 27, 38, 57, 78,
     51, 33, 19, 34, 65, 91, 71, 41, 66, 85, 93, 52, 33, 57, 72, 36, 24, 41, 55, 33, 25, 16, 25, 14,
   ];
+
+  /**
+   * The most important colors of the app: their name, the CSS variable that contains them and the
+   * CSS class that paints a background with them.
+   */
   protected readonly palette = [
     { name: 'Papaya', token: '--color-primary', className: 'bg-primary' },
     { name: 'Secondary', token: '--color-secondary', className: 'bg-secondary' },
@@ -55,36 +156,67 @@ export class Showcase {
     { name: 'Warning', token: '--color-warning', className: 'bg-warning' },
   ];
 
+  /**
+   * Moves the sample clip forward by one second every second while it is running.
+   */
   constructor() {
     effect((onCleanup) => {
-      if (!this.playing()) return;
+      if (!this.playing()) {
+        return;
+      }
 
       const timer = setInterval(() => this.seek(this.position() + 1), 1000);
       onCleanup(() => clearInterval(timer));
     });
   }
 
+  /**
+   * Writes a time the way music players do.
+   *
+   * @param seconds The time in seconds, for example 75.
+   * @returns Minutes and seconds, for example "1:15".
+   */
   protected timestamp(seconds: number): string {
     const minutes = Math.floor(seconds / 60);
     return `${minutes}:${String(seconds % 60).padStart(2, '0')}`;
   }
 
+  /**
+   * Jumps to another position of the sample clip and stops it at the end.
+   *
+   * @param seconds The position to jump to.
+   */
   protected seek(seconds: number): void {
     const nextPosition = Math.min(seconds, this.duration());
     this.position.set(nextPosition);
-    if (nextPosition === this.duration()) this.playing.set(false);
+    if (nextPosition === this.duration()) {
+      this.playing.set(false);
+    }
   }
 
+  /**
+   * Changes the length of the sample clip.
+   *
+   * @param seconds The new length.
+   */
   protected setDuration(seconds: number): void {
     this.duration.set(seconds);
     this.seek(this.position());
   }
 
+  /**
+   * Starts the sample clip or pauses it. A clip that has reached its end starts from the beginning.
+   */
   protected togglePlayback(): void {
-    if (!this.playing() && this.position() === this.duration()) this.position.set(0);
+    if (!this.playing() && this.position() === this.duration()) {
+      this.position.set(0);
+    }
     this.playing.update((playing) => !playing);
   }
 
+  /**
+   * Starts the sample clip from the beginning and displays the selected settings.
+   */
   protected startPreview(): void {
     this.position.set(0);
     this.playing.set(true);
@@ -95,15 +227,25 @@ export class Showcase {
     });
   }
 
+  /**
+   * Switches a genre on or off.
+   *
+   * @param genre Name of the genre.
+   */
   protected toggleGenre(genre: string): void {
     this.selectedGenres.update((selected) =>
       selected.includes(genre) ? selected.filter((item) => item !== genre) : [...selected, genre],
     );
   }
 
+  /**
+   * Pretends that a player pressed the buzzer.
+   */
   protected testBuzzer(): void {
     const shouldPause = this.playing() && this.pauseOnBuzz();
-    if (shouldPause) this.playing.set(false);
+    if (shouldPause) {
+      this.playing.set(false);
+    }
     this.feedback.set({
       heading: 'Buzz received',
       message: shouldPause ? 'The preview paused.' : 'The sample buzzer reached the host preview.',
@@ -111,6 +253,12 @@ export class Showcase {
     });
   }
 
+  /**
+   * Copies the session code, so that it can be pasted somewhere else. If the browser does not allow
+   * this, the code is marked instead and can be copied by hand.
+   *
+   * @param field The box that contains the session code.
+   */
   protected async copyCode(field: Field): Promise<void> {
     const code = field.value().trim().toUpperCase();
     if (!code) {
@@ -141,6 +289,9 @@ export class Showcase {
     }
   }
 
+  /**
+   * Sets everything on this page back to how it was in the beginning.
+   */
   protected reset(): void {
     this.playing.set(false);
     this.duration.set(initialDuration);
