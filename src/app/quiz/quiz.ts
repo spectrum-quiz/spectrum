@@ -1,6 +1,7 @@
 import { computed, signal } from '@angular/core';
 import { Song } from '../songbook/song';
 import { Songbook } from '../songbook/songbook';
+import { CategorySummary } from './category-summary';
 import { Countdown } from './countdown';
 import { Player } from './player';
 import { PlayerCircle } from './player-circle';
@@ -38,7 +39,7 @@ export class Quiz {
   /**
    * One deck of songs per category of the songbook.
    */
-  readonly decks: readonly SongDeck[];
+  private readonly decks: readonly SongDeck[];
 
   /**
    * Timer that runs while a player is answering.
@@ -98,9 +99,11 @@ export class Quiz {
   readonly currentPlayer = computed(() => this.players.currentPlayer());
 
   /**
-   * Whether at least one song has not been played yet.
+   * All categories of the game, including used-up ones, and how many songs each of them has left.
    */
-  readonly hasSongsLeft = computed(() => this.decks.some((deck) => deck.songsLeft() > 0));
+  readonly categories = computed<readonly CategorySummary[]>(() =>
+    this.decks.map((deck) => ({ name: deck.name, songsLeft: deck.songsLeft() })),
+  );
 
   /**
    * Prepares a new game and gives the turn to the first player.
@@ -197,6 +200,7 @@ export class Quiz {
    * Lets the current player choose a category, or ends the game if there are no songs left.
    */
   private beginRound(): void {
-    this.currentPhase.set(this.hasSongsLeft() ? 'choosing' : 'finished');
+    const hasSongsLeft = this.categories().some((category) => category.songsLeft > 0);
+    this.currentPhase.set(hasSongsLeft ? 'choosing' : 'finished');
   }
 }

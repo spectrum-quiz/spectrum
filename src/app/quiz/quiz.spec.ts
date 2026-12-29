@@ -102,7 +102,7 @@ describe('Quiz', () => {
     quiz.skipSong();
     expect(quiz.phase()).toBe('choosing');
     expect(quiz.currentPlayer()?.name()).toBe('Anna');
-    expect(quiz.decks[0].songsLeft()).toBe(1);
+    expect(quiz.categories()[0].songsLeft).toBe(1);
   });
 
   it('does not reveal anything after the game was stopped', () => {

@@ -1,0 +1,164 @@
+import { TestBed } from '@angular/core/testing';
+import { GameSnapshot } from './game-snapshot';
+import { peerFactory } from './peer-factory';
+import { ReceivedMessage, Room } from './room';
+import { RoomVisit } from './room-visit';
+import { FakePeerNetwork } from './testing/fake-peer-network';
+
+/**
+ * Waits long enough for all pretended network events that are already on their way.
+ */
+async function settle(): Promise<void> {
+  await vi.advanceTimersByTimeAsync(1);
+}
+
+describe('Room and RoomVisit', () => {
+  const lobby: GameSnapshot = {
+    phase: 'lobby',
+    currentPlayer: null,
+    answeringPlayer: null,
+    secondsLeft: 0,
+    categories: [],
+    revealedSong: null,
+  };
+  let network: FakePeerNetwork;
+  let room: Room;
+  let visit: RoomVisit;
+  let messages: ReceivedMessage[];
+  let departures: string[];
+
+  beforeEach(async () => {
+    vi.useFakeTimers();
+    network = new FakePeerNetwork();
+    TestBed.configureTestingModule({
+      providers: [Room, RoomVisit, { provide: peerFactory, useValue: network.createPeer }],
+    });
+    room = TestBed.inject(Room);
+    visit = TestBed.inject(RoomVisit);
+    messages = [];
+    departures = [];
+    room.messages.subscribe((message) => messages.push(message));
+    room.departures.subscribe((playerId) => departures.push(playerId));
+    room.open();
+    room.announce(lobby);
+    await settle();
+  });
+
+  afterEach(() => vi.useRealTimers());
+
+  /**
+   * Sends Anna into the room and waits until she has arrived.
+   */
+  async function enter(): Promise<void> {
+    visit.enter({ roomCode: room.code(), playerId: 'anna', name: 'Anna' });
+    await settle();
+  }
+
+  it('opens under a code of four letters', () => {
+    expect(room.status()).toBe('open');
+    expect(room.code()).toMatch(/^[A-Z]{4}$/);
+  });
+
+  it('lets a player in and shows the current announcement', async () => {
+    await enter();
+    expect(visit.status()).toBe('inside');
+    expect(visit.snapshot()).toEqual(lobby);
+    expect(messages).toEqual([
+      { playerId: 'anna', message: { type: 'join', playerId: 'anna', name: 'Anna' } },
+    ]);
+  });
+
+  it('delivers messages and announcements', async () => {
+    await enter();
+    visit.say({ type: 'buzz' });
+    room.announce({ ...lobby, phase: 'listening' });
+    expect(messages.at(-1)).toEqual({ playerId: 'anna', message: { type: 'buzz' } });
+    expect(visit.snapshot()?.phase).toBe('listening');
+  });
+
+  it('ignores nonsense and strangers who did not introduce themselves', async () => {
+    await enter();
+    const stranger = network.createPeer().connect(network.peers[0].address);
+    await settle();
+    stranger.send({ type: 'buzz' });
+    stranger.send('nonsense');
+    stranger.send({ type: 'join', playerId: 'x', name: '   ' });
+    expect(messages).toHaveLength(1);
+  });
+
+  it('explains that a room does not exist', async () => {
+    visit.enter({ roomCode: 'NONE', playerId: 'anna', name: 'Anna' });
+    await settle();
+    expect(visit.status()).toBe('outside');
+    expect(visit.problem()).toContain('no room with this code');
+  });
+
+  it('gives up when nobody answers', async () => {
+    const silentPeer = { on: vi.fn(), destroy: vi.fn() };
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [RoomVisit, { provide: peerFactory, useValue: () => silentPeer }],
+    });
+    visit = TestBed.inject(RoomVisit);
+    visit.enter({ roomCode: 'KQTB', playerId: 'anna', name: 'Anna' });
+    await vi.advanceTimersByTimeAsync(15_000);
+    expect(visit.status()).toBe('outside');
+    expect(visit.problem()).toContain('could not be reached');
+  });
+
+  it('returns to the room on its own after the connection was lost', async () => {
+    await enter();
+    network.peers[0].lines[0].close();
+    expect(visit.status()).toBe('returning');
+    expect(departures).toEqual(['anna']);
+
+    await vi.advanceTimersByTimeAsync(2001);
+    expect(visit.status()).toBe('inside');
+    expect(messages.filter(({ message }) => message.type === 'join')).toHaveLength(2);
+  });
+
+  it('calls again after the phone was asleep without the player leaving the room', async () => {
+    await enter();
+    // The dying connection of a sleeping phone is not noticed by anybody.
+    network.peers[1].destroy = () => undefined;
+    document.dispatchEvent(new Event('visibilitychange'));
+    await settle();
+    expect(visit.status()).toBe('inside');
+    expect(departures).toEqual([]);
+
+    visit.say({ type: 'buzz' });
+    expect(messages.at(-1)?.message.type).toBe('buzz');
+  });
+
+  it('notices when a player leaves', async () => {
+    await enter();
+    visit.leave();
+    expect(departures).toEqual(['anna']);
+    expect(visit.status()).toBe('outside');
+  });
+
+  it('tries another code if the first one is taken', async () => {
+    const taken = room.code();
+    network.nextFailure = 'unavailable-id';
+    room.open();
+    await settle();
+    await settle();
+    expect(room.status()).toBe('open');
+    expect(room.code()).not.toBe(taken);
+  });
+
+  it('reports that it could not be opened', async () => {
+    network.nextFailure = 'network';
+    room.open();
+    await settle();
+    expect(room.status()).toBe('failed');
+  });
+
+  it('gets back in touch with the PeerJS service', async () => {
+    const [peer] = network.peers;
+    peer.disconnected = true;
+    peer.emit('disconnected');
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(peer.reconnects).toBe(1);
+  });
+});

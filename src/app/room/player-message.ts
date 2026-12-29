@@ -1,0 +1,93 @@
+/**
+ * Longest player name that fits on the screens, counted in characters.
+ */
+export const maximumNameLength = 20;
+
+/**
+ * Sent once by a phone right after it has reached the room, to introduce its owner.
+ */
+export interface JoinMessage {
+  /**
+   * Marks this message as an introduction.
+   */
+  readonly type: 'join';
+
+  /**
+   * Unique text that identifies the player. It stays the same when the phone has to connect again.
+   */
+  readonly playerId: string;
+
+  /**
+   * Name the player typed in.
+   */
+  readonly name: string;
+}
+
+/**
+ * Sent when a player taps on a category to choose it.
+ */
+export interface ChooseCategoryMessage {
+  /**
+   * Marks this message as the choice of a category.
+   */
+  readonly type: 'choose-category';
+
+  /**
+   * Name of the chosen category.
+   */
+  readonly category: string;
+}
+
+/**
+ * Sent when a player presses the buzzer.
+ */
+export interface BuzzMessage {
+  /**
+   * Marks this message as a press of the buzzer.
+   */
+  readonly type: 'buzz';
+}
+
+/**
+ * Sent when a player has seen the revealed answer and wants to start the next round.
+ */
+export interface ContinueMessage {
+  /**
+   * Marks this message as the wish to continue.
+   */
+  readonly type: 'continue';
+}
+
+/**
+ * Everything a phone can say to the TV.
+ */
+export type PlayerMessage = JoinMessage | ChooseCategoryMessage | BuzzMessage | ContinueMessage;
+
+/**
+ * Checks whether something received over the internet is a message this app understands.
+ *
+ * Anybody who knows the room code could send arbitrary data, so nothing is trusted before it was
+ * checked here.
+ *
+ * @param data Whatever was received.
+ * @returns The checked message with a tidied player name, or `null` if the data makes no sense.
+ */
+export function readPlayerMessage(data: unknown): PlayerMessage | null {
+  if (typeof data !== 'object' || data === null) return null;
+
+  const { type, playerId, name, category } = data as Readonly<Record<string, unknown>>;
+  switch (type) {
+    case 'join': {
+      if (typeof playerId !== 'string' || !playerId || typeof name !== 'string') return null;
+      const tidyName = name.trim().slice(0, maximumNameLength);
+      return tidyName ? { type, playerId, name: tidyName } : null;
+    }
+    case 'choose-category':
+      return typeof category === 'string' ? { type, category } : null;
+    case 'buzz':
+    case 'continue':
+      return { type };
+    default:
+      return null;
+  }
+}

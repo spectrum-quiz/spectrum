@@ -1,0 +1,59 @@
+import { CategorySummary } from '../quiz/category-summary';
+import { QuizPhase } from '../quiz/quiz';
+import { Song } from '../songbook/song';
+
+/**
+ * The few facts about a player that other people's phones need to know.
+ */
+export interface PlayerSummary {
+  /**
+   * Unique text that identifies the player. A phone compares it with its own to find out "is this
+   * me?".
+   */
+  readonly id: string;
+
+  /**
+   * Name to show on the screen.
+   */
+  readonly name: string;
+}
+
+/**
+ * A photo of the game at one moment.
+ *
+ * The TV is the only device that really knows the game. Whenever something changes it takes a new
+ * photo and sends it to all phones, which simply display what they see. A phone that joins late or
+ * loses its connection therefore only needs the latest photo to be up to date again.
+ */
+export interface GameSnapshot {
+  /**
+   * What is currently going on. `lobby` means that the game has not started yet.
+   */
+  readonly phase: 'lobby' | QuizPhase;
+
+  /**
+   * The player who chooses the next category, or `null` before the game has started.
+   */
+  readonly currentPlayer: PlayerSummary | null;
+
+  /**
+   * The player who pressed the buzzer first, or `null` if nobody has pressed it in this round.
+   */
+  readonly answeringPlayer: PlayerSummary | null;
+
+  /**
+   * Seconds the answering player has left. Zero while nobody is answering.
+   */
+  readonly secondsLeft: number;
+
+  /**
+   * All categories of the game, including used-up ones.
+   */
+  readonly categories: readonly CategorySummary[];
+
+  /**
+   * The song of the round, but only once the answer has been revealed. Before that it is `null`, so
+   * that nobody can cheat by inspecting the data their phone receives.
+   */
+  readonly revealedSong: Song | null;
+}
