@@ -14,7 +14,6 @@
         [ariaLabel]="'Room code ' + room.code() + '. Show QR code'"
         (activated)="invitationDialog.open()"
       >
-        <span class="hidden font-medium text-muted sm:inline">Room code</span>
         <span class="font-mono text-xl font-bold tracking-widest text-primary">{{
           room.code()
         }}</span>
