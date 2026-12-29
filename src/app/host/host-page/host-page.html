@@ -4,6 +4,7 @@
   @if (quizmaster.quiz() || isPlanningTeams()) {
     <sp-logo />
     <div class="flex items-center gap-3">
+      <app-online-count [count]="quizmaster.players.presentPlayers().length" />
       @if (isPlaying()) {
         <sp-button variant="ghost" (activated)="farewellDialog.open()">End game</sp-button>
       }

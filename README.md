@@ -114,7 +114,9 @@ Do not store payment details with the provider, and create a new credential if t
   stay the same, and all phones return on their own. Then select **Continue the game** on the TV. If this
   happens in the middle of a song, the song starts again.
 - Closing the browser tab on the TV ends the game for good. A new tab always gets a new room.
-- Phones may lose their connection or be reloaded at any time. They get their place in the game back.
+- Phones may lose their connection or be reloaded at any time. They get their place in the game back. During
+  the game, the TV and the phones show how many players are online. It takes a few seconds until a lost phone
+  is noticed.
 - The TV and the phones talk to each other directly. The free PeerJS service only helps them to find each
   other. This works best if all devices are in the same Wi-Fi. There often is no direct way if a phone uses
   mobile data, if the TV is online through the hotspot of a phone, or in the Wi-Fi of a company or hotel.

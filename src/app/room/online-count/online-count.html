@@ -1,0 +1,6 @@
+<sp-tag [tone]="count() > 0 ? 'success' : 'warning'">
+  <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+  <span class="text-sm whitespace-nowrap tabular-nums">
+    {{ count() }} <span class="sr-only">{{ count() === 1 ? 'player' : 'players' }}</span> online
+  </span>
+</sp-tag>

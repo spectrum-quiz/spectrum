@@ -1,6 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ConnectionWarning } from '../../room/connection-warning/connection-warning';
+import { OnlineCount } from '../../room/online-count/online-count';
 import { PlayerMessage } from '../../room/player-message';
 import { tidyRoomCode } from '../../room/room-code';
 import { RoomVisit } from '../../room/room-visit';
@@ -22,7 +23,7 @@ const buzzVibration = 80;
  */
 @Component({
   selector: 'app-player-page',
-  imports: [Button, ConnectionWarning, Handset, JoinForm, Logo, RouterLink],
+  imports: [Button, ConnectionWarning, Handset, JoinForm, Logo, OnlineCount, RouterLink],
   providers: [RoomVisit, ScreenLight],
   templateUrl: './player-page.html',
   styleUrl: './player-page.scss',

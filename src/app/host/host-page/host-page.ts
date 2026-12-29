@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { OnlineCount } from '../../room/online-count/online-count';
 import { Room } from '../../room/room';
 import { Button } from '../../ui/button/button';
 import { Dialog } from '../../ui/dialog/dialog';
@@ -17,7 +18,18 @@ import { TeamPlanner } from '../team-planner/team-planner';
  */
 @Component({
   selector: 'app-host-page',
-  imports: [Button, Dialog, Intermission, Invitation, Lobby, Logo, RouterLink, Stage, TeamPlanner],
+  imports: [
+    Button,
+    Dialog,
+    Intermission,
+    Invitation,
+    Lobby,
+    Logo,
+    OnlineCount,
+    RouterLink,
+    Stage,
+    TeamPlanner,
+  ],
   providers: [Room, Quizmaster],
   templateUrl: './host-page.html',
   styleUrl: './host-page.scss',
