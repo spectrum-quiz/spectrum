@@ -8,6 +8,7 @@ import { ConnectionCheck } from '../connection-check';
  */
 @Component({
   selector: 'app-connection-warning',
+  host: { '[class.hidden]': '!check.isBlocked()' },
   imports: [Notice],
   templateUrl: './connection-warning.html',
   styleUrl: './connection-warning.scss',
