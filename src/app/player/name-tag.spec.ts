@@ -5,6 +5,7 @@ describe('NameTag', () => {
   let reservations: Map<string, Promise<unknown>>;
 
   beforeEach(() => {
+    vi.useFakeTimers();
     reservations = new Map();
     const locks = {
       request: async (id: string, options: LockOptions, callback: () => Promise<unknown>) => {
@@ -25,6 +26,7 @@ describe('NameTag', () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
     Reflect.deleteProperty(navigator, 'locks');
   });
@@ -36,23 +38,33 @@ describe('NameTag', () => {
     return TestBed.runInInjectionContext(() => new NameTag());
   }
 
+  /**
+   * Waits until a tab is certain about its id. The clock is moved forward by hand, so the result
+   * does not depend on how busy the computer is.
+   */
+  async function confirmId(tab: NameTag): Promise<string> {
+    const id = tab.confirmId();
+    await vi.advanceTimersByTimeAsync(100);
+    return id;
+  }
+
   it('gives a duplicated tab its own id', async () => {
     const original = openTab();
-    const originalId = await original.confirmId();
-    const duplicateId = await openTab().confirmId();
+    const originalId = await confirmId(original);
+    const duplicateId = await confirmId(openTab());
     expect(duplicateId).not.toBe(originalId);
-    expect(await original.confirmId()).toBe(originalId);
+    expect(await confirmId(original)).toBe(originalId);
   });
 
   it('keeps the id when the page is reloaded and the old page is cleaned up a bit later', async () => {
-    const id = await openTab().confirmId();
+    const id = await confirmId(openTab());
     setTimeout(() => reservations.clear(), 20);
-    expect(await openTab().confirmId()).toBe(id);
+    expect(await confirmId(openTab())).toBe(id);
   });
 
   it('works in browsers that do not support reservations', async () => {
     Object.defineProperty(navigator, 'locks', { value: undefined, configurable: true });
-    const id = await openTab().confirmId();
-    expect(await openTab().confirmId()).toBe(id);
+    const id = await confirmId(openTab());
+    expect(await confirmId(openTab())).toBe(id);
   });
 });
