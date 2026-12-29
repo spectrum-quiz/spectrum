@@ -9,7 +9,8 @@
           "artist": "a-ha",
           "youtubeUrl": "https://www.youtube.com/watch?v=djV11Xbc914",
           "year": 1985,
-          "album": "Hunting High and Low"
+          "album": "Hunting High and Low",
+          "startAt": "0:12"
         },
         {
           "title": "Billie Jean",

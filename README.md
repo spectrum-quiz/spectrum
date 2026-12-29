@@ -40,7 +40,7 @@ to select **Download it as a template** in the lobby and to change the downloade
           "youtubeUrl": "https://www.youtube.com/watch?v=djV11Xbc914",
           "year": 1985,
           "album": "Hunting High and Low",
-          "startAtSeconds": 12
+          "startAt": "0:12"
         }
       ]
     }
@@ -48,18 +48,21 @@ to select **Download it as a template** in the lobby and to change the downloade
 }
 ```
 
-| Entry                    | Required | Meaning                                                              |
-| ------------------------ | -------- | -------------------------------------------------------------------- |
-| `title`                  | yes      | Name of the game.                                                    |
-| `categories`             | yes      | List of categories. At least one.                                    |
-| `categories[].name`      | yes      | Name of the category. Every name can be used only once.              |
-| `categories[].songs`     | yes      | List of songs. At least one. Each song is played once per game.      |
-| `songs[].title`          | yes      | Name of the song.                                                    |
-| `songs[].artist`         | yes      | Person or band that performs the song.                               |
-| `songs[].youtubeUrl`     | yes      | Link to the video. All common kinds of YouTube links work.           |
-| `songs[].year`           | no       | Year the song came out. It is shown together with the answer.        |
-| `songs[].album`          | no       | Album the song belongs to. It is shown together with the answer.     |
-| `songs[].startAtSeconds` | no       | How many seconds of the video are skipped, for example a long intro. |
+| Entry                | Required | Meaning                                                                        |
+| -------------------- | -------- | ------------------------------------------------------------------------------ |
+| `title`              | yes      | Name of the game.                                                              |
+| `categories`         | yes      | List of categories. At least one.                                              |
+| `categories[].name`  | yes      | Name of the category. Every name can be used only once.                        |
+| `categories[].songs` | yes      | List of songs. At least one. Each song is played once per game.                |
+| `songs[].title`      | yes      | Name of the song.                                                              |
+| `songs[].artist`     | yes      | Person or band that performs the song.                                         |
+| `songs[].youtubeUrl` | yes      | Link to the video. All common kinds of YouTube links work.                     |
+| `songs[].year`       | no       | Year the song came out. It is shown together with the answer.                  |
+| `songs[].album`      | no       | Album the song belongs to. It is shown together with the answer.               |
+| `songs[].startAt`    | no       | Where in the video the song starts, for example `"1:05"` to skip a long intro. |
+
+Write `startAt` the way YouTube shows it: minutes and seconds, or `"1:02:30"` with hours. Without it, the
+video plays from the beginning. If you prefer plain seconds, use `"startAtSeconds": 65` instead.
 
 If the file contains mistakes, the app lists all of them together with the place where they are.
 

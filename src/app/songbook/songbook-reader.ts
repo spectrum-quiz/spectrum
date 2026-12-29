@@ -2,6 +2,7 @@ import { Category } from './category';
 import { Song } from './song';
 import { Songbook } from './songbook';
 import { SongbookError } from './songbook-error';
+import { timestampToSeconds } from './timestamp';
 import { findYoutubeVideoId } from './youtube-link';
 
 /**
@@ -105,7 +106,7 @@ export class SongbookReader {
       title: this.readText(entries, 'title', place),
       artist: this.readText(entries, 'artist', place),
       youtubeVideoId: this.readVideoId(entries, place),
-      startAtSeconds: this.readOptionalWholeNumber(entries, 'startAtSeconds', place) ?? 0,
+      startAtSeconds: this.readStart(entries, place),
       year: this.readOptionalWholeNumber(entries, 'year', place),
       album: this.readOptionalText(entries, 'album', place),
     };
@@ -222,6 +223,29 @@ export class SongbookReader {
       this.problems.push(`${place} has a "youtubeUrl" that is not a link to a YouTube video.`);
     }
     return videoId ?? '';
+  }
+
+  /**
+   * Finds out at which position of the video a song starts. Authors can write it as a timestamp,
+   * such as `"startAt": "1:05"`, or as a number of seconds, such as `"startAtSeconds": 65`. If both
+   * are there, the timestamp counts.
+   *
+   * @param entries The group that describes the song.
+   * @param place Where the song is located. Used in problem descriptions.
+   * @returns The number of seconds to skip. It is zero if the author left the position out or if it
+   *   is wrong.
+   */
+  private readStart(entries: UncheckedEntries, place: string): number {
+    const timestamp = entries['startAt'];
+    if (timestamp === undefined) {
+      return this.readOptionalWholeNumber(entries, 'startAtSeconds', place) ?? 0;
+    }
+
+    const seconds = typeof timestamp === 'string' ? timestampToSeconds(timestamp.trim()) : null;
+    if (seconds === null) {
+      this.problems.push(`${place} has a "startAt" that is not a timestamp like "1:05".`);
+    }
+    return seconds ?? 0;
   }
 
   /**

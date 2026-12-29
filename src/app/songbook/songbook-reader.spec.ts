@@ -47,6 +47,25 @@ describe('SongbookReader', () => {
     });
   });
 
+  it.each([
+    [{ startAt: '1:05' }, 65],
+    [{ startAtSeconds: 30 }, 30],
+    [{ startAt: '1:05', startAtSeconds: 30 }, 65],
+    [{}, 0],
+  ])('reads where a song with %o starts', (start, seconds) => {
+    const songs = [{ ...song, ...start }];
+    const text = JSON.stringify({ title: 'Party', categories: [{ name: '80s', songs }] });
+    const songbook = new SongbookReader().read(text);
+    expect(songbook.categories[0].songs[0].startAtSeconds).toBe(seconds);
+  });
+
+  it.each(['65', '1:75', 65, null])('explains that %o is not a timestamp', (startAt) => {
+    const categories = [{ name: '80s', songs: [{ ...song, startAt }] }];
+    expect(findProblems({ title: 'Party', categories })).toEqual([
+      'Category 1, song 1 has a "startAt" that is not a timestamp like "1:05".',
+    ]);
+  });
+
   it('explains that a file is not JSON', () => {
     expect(findProblems('{ title: ')).toEqual([
       expect.stringContaining('The file is not valid JSON.'),
