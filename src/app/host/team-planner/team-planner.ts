@@ -1,26 +1,18 @@
-import {
-  Component,
-  Injector,
-  afterNextRender,
-  computed,
-  inject,
-  output,
-  signal,
-} from '@angular/core';
-import { Player } from '../../quiz/player';
-import { teamNames } from '../../quiz/team-sheet';
+import { Component, inject, output, signal } from '@angular/core';
+import { maximumNameLength } from '../../room/player-message';
 import { Button } from '../../ui/button/button';
+import { Field } from '../../ui/field/field';
 import { Panel } from '../../ui/panel/panel';
-import { Slider } from '../../ui/slider/slider';
+import { Tag } from '../../ui/tag/tag';
 import { Quizmaster } from '../quizmaster';
 
 /**
- * The screen on the TV where the host arranges the teams while everybody is watching. Teams are
- * formed at random, and the host can move single players afterwards.
+ * The screen on the TV where the host creates the teams and gives them names. The players choose
+ * their team on their phones, and everybody can see here who plays with whom.
  */
 @Component({
   selector: 'app-team-planner',
-  imports: [Button, Panel, Slider],
+  imports: [Button, Field, Panel, Tag],
   templateUrl: './team-planner.html',
   styleUrl: './team-planner.scss',
 })
@@ -36,69 +28,39 @@ export class TeamPlanner {
   protected readonly quizmaster = inject(Quizmaster);
 
   /**
-   * Allows to do something outside of the constructor that needs the help of Angular.
+   * Everybody who takes part.
    */
-  private readonly injector = inject(Injector);
+  protected readonly players = this.quizmaster.players;
 
   /**
-   * All teams with their members.
+   * The list of all teams.
    */
-  protected readonly teams = this.quizmaster.teams.teams;
+  protected readonly teamSheet = this.players.teams;
 
   /**
-   * How often the teams have been shuffled. Every shuffle makes all names pop up again, so that
-   * everybody notices that something has happened.
+   * Longest name a team can have, counted in characters.
    */
-  protected readonly shuffleCount = signal(0);
+  protected readonly maximumNameLength = maximumNameLength;
 
   /**
-   * The largest number of teams the host can select. More teams than players would make no sense.
+   * How often the players have been mixed. Every time, all names pop up again, so that everybody
+   * notices that something has happened.
    */
-  protected readonly largestTeamCount = computed(() => {
-    const playerCount = this.quizmaster.players.presentPlayers().length;
-    return Math.max(this.teams().length, Math.min(playerCount, teamNames.length));
-  });
+  protected readonly mixCount = signal(0);
 
   /**
-   * Forms new, random teams.
-   *
-   * @param teamCount How many teams to form.
+   * Distributes all players to the teams at random.
    */
-  protected shuffle(teamCount: number): void {
-    this.quizmaster.teams.draw(teamCount);
-    this.shuffleCount.update((count) => count + 1);
-  }
-
-  /**
-   * Moves a player to the next team. Their name then appears in another place on the screen, so it
-   * is selected again. This way a player can be moved several times in a row with the keyboard or a
-   * remote control.
-   *
-   * @param player The person to move.
-   */
-  protected moveOn(player: Player): void {
-    this.quizmaster.teams.moveOn(player);
-    afterNextRender(
-      () => document.querySelector<HTMLElement>(`[id="${this.chipId(player)}"] button`)?.focus(),
-      { injector: this.injector },
-    );
+  protected mix(): void {
+    this.teamSheet.mix();
+    this.mixCount.update((count) => count + 1);
   }
 
   /**
    * Throws the teams away and returns to the waiting area.
    */
   protected playWithoutTeams(): void {
-    this.quizmaster.teams.dissolve();
+    this.teamSheet.dissolve();
     this.closed.emit();
-  }
-
-  /**
-   * Names the element that shows a player, so that it can be found again.
-   *
-   * @param player The person who is shown.
-   * @returns Text that is unique on the page.
-   */
-  protected chipId(player: Player): string {
-    return `player-${player.id}`;
   }
 }

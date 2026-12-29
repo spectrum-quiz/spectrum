@@ -3,7 +3,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Player } from '../quiz/player';
 import { PlayerCircle } from '../quiz/player-circle';
 import { Quiz } from '../quiz/quiz';
-import { TeamSheet } from '../quiz/team-sheet';
 import { GameSnapshot, PlayerSummary } from '../room/game-snapshot';
 import { PlayerMessage } from '../room/player-message';
 import { Room } from '../room/room';
@@ -24,14 +23,9 @@ export class Quizmaster {
   private readonly room = inject(Room);
 
   /**
-   * Everybody who takes part. The players stay when a new quiz is started.
+   * Everybody who takes part, and their teams. Both stay when a new quiz is started.
    */
   readonly players = new PlayerCircle();
-
-  /**
-   * Says who plays in which team. The teams stay when a new quiz is started.
-   */
-  readonly teams = new TeamSheet(this.players);
 
   /**
    * The songs the quiz is played with, or `null` if none have been selected yet.
@@ -67,11 +61,28 @@ export class Quizmaster {
   readonly quiz = this.runningQuiz.asReadonly();
 
   /**
-   * Whether everything needed to start is there: some songs and at least one player.
+   * Whether everything needed to start is there: some songs and at least one player who can take
+   * part.
    */
   readonly isReady = computed(
-    () => this.songbook() !== null && this.players.presentPlayers().length > 0,
+    () => this.songbook() !== null && this.players.activePlayers().length > 0,
   );
+
+  /**
+   * Tells the host what is still missing before the game can start.
+   */
+  readonly hint = computed(() => {
+    const undecidedCount = this.players.undecidedPlayers().length;
+    if (!this.songbook()) {
+      return 'Select a songbook to continue.';
+    }
+    if (undecidedCount > 0) {
+      return undecidedCount === 1
+        ? '1 player is still choosing a team.'
+        : `${undecidedCount} players are still choosing a team.`;
+    }
+    return this.isReady() ? 'Everybody here? Then go!' : 'Waiting for the first player.';
+  });
 
   /**
    * The current state of the game in the form in which it is sent to the phones.
@@ -80,6 +91,7 @@ export class Quizmaster {
     const quiz = this.quiz();
     return {
       phase: quiz?.phase() ?? 'lobby',
+      teams: this.players.teams.teams().map(({ id, name }) => ({ id, name: name() })),
       players: this.players.presentPlayers().map((player) => this.summarize(player)),
       currentPlayer: this.summarizeIfPresent(quiz?.currentPlayer()),
       answeringPlayer: this.summarizeIfPresent(quiz?.answeringPlayer()),
@@ -138,16 +150,23 @@ export class Quizmaster {
    */
   private handleMessage(playerId: string, message: PlayerMessage): void {
     if (message.type === 'join') {
-      this.teams.include(this.players.welcome(playerId, message.name));
+      this.players.welcome(playerId, message.name);
       return;
     }
 
     const player = this.players.find(playerId);
-    const quiz = this.quiz();
-    if (!player || !quiz) {
+    if (!player) {
+      return;
+    }
+    if (message.type === 'choose-team') {
+      this.assignTeam(player, message.teamId);
       return;
     }
 
+    const quiz = this.quiz();
+    if (!quiz) {
+      return;
+    }
     if (message.type === 'buzz') {
       quiz.buzz(player);
     } else if (player === quiz.currentPlayer()) {
@@ -160,13 +179,28 @@ export class Quizmaster {
   }
 
   /**
+   * Lets a player join the team they have chosen. While a quiz is running, only those who do not
+   * have a team yet may choose one, so that nobody can change sides in the middle of a game.
+   *
+   * @param player The person who has chosen.
+   * @param teamId Unique text that identifies the team. It is ignored if the team was removed in
+   *   the meantime.
+   */
+  private assignTeam(player: Player, teamId: string): void {
+    const team = this.players.teams.find(teamId);
+    if (team && (!this.quiz() || this.players.isUndecided(player))) {
+      player.team.set(team);
+    }
+  }
+
+  /**
    * Reduces a player to the few facts the phones need to know.
    *
    * @param player The player to describe.
    * @returns The facts about the player.
    */
   private summarize(player: Player): PlayerSummary {
-    return { id: player.id, name: player.name(), team: player.team() };
+    return { id: player.id, name: player.name(), teamId: player.team()?.id ?? null };
   }
 
   /**

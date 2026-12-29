@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { ConnectionWarning } from '../../room/connection-warning/connection-warning';
 import { Room } from '../../room/room';
 import { Button } from '../../ui/button/button';
@@ -33,7 +33,7 @@ import { SongbookPicker } from '../songbook-picker/songbook-picker';
 })
 export class Lobby {
   /**
-   * Reports that the host wants to arrange the players in teams.
+   * Reports that the host wants to create teams or to change them.
    */
   readonly teamsRequested = output<void>();
 
@@ -46,14 +46,4 @@ export class Lobby {
    * The room the players enter. It knows the room code.
    */
   protected readonly room = inject(Room);
-
-  /**
-   * Tells the host what is still missing before the game can start.
-   */
-  protected readonly hint = computed(() => {
-    if (!this.quizmaster.songbook()) {
-      return 'Select a songbook to continue.';
-    }
-    return this.quizmaster.isReady() ? 'Everybody here? Then go!' : 'Waiting for the first player.';
-  });
 }

@@ -1,100 +1,120 @@
-import { computed, signal } from '@angular/core';
+import { Signal, computed, signal } from '@angular/core';
 import { Player } from './player';
-import { PlayerCircle } from './player-circle';
 import { shuffle } from './shuffle';
+import { Team } from './team';
 
 /**
- * Some players who play together against the other teams.
+ * The names teams have until the host types in others. There can be at most as many teams as there
+ * are names.
  */
-export interface Team {
-  /**
-   * Name to show on the screen, for example "Team A". No two teams share a name.
-   */
-  readonly name: string;
-
-  /**
-   * The players of the team whose phones can be reached right now.
-   */
-  readonly members: readonly Player[];
-}
+const defaultNames = ['Team A', 'Team B', 'Team C', 'Team D', 'Team E', 'Team F'];
 
 /**
- * The names teams get, in this order. There can be at most as many teams as there are names.
+ * The smallest number of teams, because a single team would have nobody to play against.
  */
-export const teamNames = ['Team A', 'Team B', 'Team C', 'Team D', 'Team E', 'Team F'];
+const smallestTeamCount = 2;
 
 /**
- * The sheet of paper that says who plays in which team. As long as it is empty, everybody plays
- * alone.
+ * A list on the wall with all teams. The host writes the teams on it, and the players choose one of
+ * them. As long as the list is empty, everybody plays alone.
  */
 export class TeamSheet {
   /**
-   * The names of the teams that take part.
+   * The teams as a changeable list. Only the sheet itself may change it.
    */
-  private readonly names = signal<readonly string[]>([]);
+  private readonly entries = signal<readonly Team[]>([]);
 
   /**
-   * All teams with their members. Empty if everybody plays alone.
+   * How many teams have ever been written on the sheet. It provides every team with an `id` that no
+   * other team had before.
    */
-  readonly teams = computed<readonly Team[]>(() =>
-    this.names().map((name) => ({
-      name,
-      members: this.players.presentPlayers().filter((player) => player.team() === name),
-    })),
-  );
+  private entryCount = 0;
 
   /**
-   * @param players Everybody who can be part of a team.
+   * All teams. Empty if everybody plays alone.
    */
-  constructor(private readonly players: PlayerCircle) {}
+  readonly teams = this.entries.asReadonly();
 
   /**
-   * Forms new, random teams. The players are dealt one by one like cards, so the sizes of the teams
-   * differ by one player at most.
-   *
-   * @param teamCount How many teams to form.
+   * Whether there is room for another team.
    */
-  draw(teamCount: number): void {
-    const names = teamNames.slice(0, teamCount);
-    this.names.set(names);
-    shuffle(this.players.presentPlayers()).forEach((player, index) =>
-      player.team.set(names[index % names.length]),
-    );
-  }
+  readonly canAdd = computed(() => this.teams().length < defaultNames.length);
 
   /**
-   * Moves a player to the next team on the sheet. The first team follows after the last one.
-   *
-   * @param player The person to move.
+   * Whether there are enough teams to do without one of them.
    */
-  moveOn(player: Player): void {
-    const names = this.names();
-    const current = names.findIndex((name) => name === player.team());
-    player.team.set(names[(current + 1) % names.length] ?? null);
-  }
+  readonly canRemove = computed(() => this.teams().length > smallestTeamCount);
 
   /**
-   * Finds a place for somebody who has just arrived. People who come back stay in their team.
-   * Everybody else joins the smallest team, or plays alone if there are no teams.
-   *
-   * @param player The person who has arrived.
+   * @param everybody All players of the game, including those whose phones cannot be reached.
    */
-  include(player: Player): void {
-    if (this.names().some((name) => name === player.team())) {
-      return;
+  constructor(private readonly everybody: Signal<readonly Player[]>) {}
+
+  /**
+   * Makes sure that there are enough teams to choose from. Existing teams stay as they are.
+   */
+  prepare(): void {
+    while (this.teams().length < smallestTeamCount) {
+      this.add();
     }
-
-    const [smallestTeam] = [...this.teams()].sort(
-      (one, other) => one.members.length - other.members.length,
-    );
-    player.team.set(smallestTeam?.name ?? null);
   }
 
   /**
-   * Throws the sheet away, so that everybody plays alone again.
+   * Writes another team without any members on the sheet. Nothing happens if the sheet is full.
+   */
+  add(): void {
+    const takenNames = this.teams().map((team) => team.defaultName);
+    const freeName = defaultNames.find((name) => !takenNames.includes(name));
+    if (freeName) {
+      this.entryCount++;
+      const team = new Team(`team-${this.entryCount}`, freeName, this.everybody);
+      this.entries.update((teams) => [...teams, team]);
+    }
+  }
+
+  /**
+   * Removes a team. Its members have to choose another one. Nothing happens if there would not be
+   * enough teams left.
+   *
+   * @param team The team to remove.
+   */
+  remove(team: Team): void {
+    if (this.canRemove()) {
+      this.entries.update((teams) => teams.filter((candidate) => candidate !== team));
+      this.everybody()
+        .filter((player) => player.team() === team)
+        .forEach((player) => player.team.set(null));
+    }
+  }
+
+  /**
+   * Looks for a team.
+   *
+   * @param id Unique text that identifies the team.
+   * @returns The team, or `undefined` if it is not on the sheet.
+   */
+  find(id: string): Team | undefined {
+    return this.teams().find((team) => team.id === id);
+  }
+
+  /**
+   * Distributes everybody whose phone can be reached at random. The players are dealt one by one
+   * like cards, so the sizes of the teams differ by one player at most.
+   */
+  mix(): void {
+    const teams = this.teams();
+    if (teams.length > 0) {
+      shuffle(this.everybody().filter((player) => player.isConnected())).forEach((player, index) =>
+        player.team.set(teams[index % teams.length]),
+      );
+    }
+  }
+
+  /**
+   * Throws all teams away, so that everybody plays alone again.
    */
   dissolve(): void {
-    this.names.set([]);
-    this.players.presentPlayers().forEach((player) => player.team.set(null));
+    this.entries.set([]);
+    this.everybody().forEach((player) => player.team.set(null));
   }
 }

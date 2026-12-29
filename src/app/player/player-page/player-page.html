@@ -25,6 +25,7 @@
       [snapshot]="snapshot"
       [playerId]="nameTag.id()"
       (buzzed)="buzz()"
+      (teamChosen)="say({ type: 'choose-team', teamId: $event })"
       (categoryChosen)="say({ type: 'choose-category', category: $event })"
       (continued)="say({ type: 'continue' })"
     />

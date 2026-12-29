@@ -13,10 +13,11 @@ rules that all code in this repository follows.
    - **Rounds:** how often somebody chooses a category before the game is over (up to 50).
    - **Songs per category:** how many songs are played in each round (up to 25).
    - **Time to answer:** 5 to 30 seconds.
-3. All players scan the QR code with their phones, or open the app and type in the room code. Everybody
-   enters a name.
-4. If you want to play in teams, select **Make teams**. The app forms random teams. Shuffle them again, or
-   select a player to move them to the next team. Then select **Start game**.
+3. If you want to play in teams, select **Make teams** and type in a name for each of them. You can do this
+   before or after the players have joined.
+4. All players scan the QR code with their phones, or open the app and type in the room code. Everybody
+   enters a name and, if there are teams, chooses one. Select **Mix randomly** on the TV if you prefer random
+   teams. When everybody is ready, select **Start game**.
 5. The first player chooses a category on their phone. The TV plays a random song from it. If somebody cannot
    choose, for example because their battery is empty, select **Let the next player choose** on the TV.
 6. Whoever knows the song presses the buzzer. The music pauses and the player has to say the answer
@@ -25,8 +26,11 @@ rules that all code in this repository follows.
    category.
 
 In a team game, the teams take turns in choosing a category, and so do the members of each team. Everybody
-may press the buzzer at any time. People who arrive late can still join: select the room code in the top
-right corner of the TV to show the QR code. They become part of the smallest team.
+may press the buzzer at any time. Players can switch to another team until the game starts.
+
+People who arrive late can still join: select the room code in the top right corner of the TV to show the QR
+code. If there are teams, they choose one first. Whoever loses the connection and comes back stays in their
+team.
 
 No song is played twice in a game, even if it belongs to several categories. The game ends earlier if there
 are no songs left.
@@ -146,7 +150,7 @@ Open `spectrum/` as a workspace folder in VS Code to use format on save and the 
 | Folder             | Content                                                                       |
 | ------------------ | ----------------------------------------------------------------------------- |
 | `src/app/songbook` | Songs, categories and the reader that checks songbook files.                  |
-| `src/app/quiz`     | The rules of the game: decks of songs, players, turns, countdown and rounds.  |
+| `src/app/quiz`     | The rules of the game: decks of songs, players, teams, turns and rounds.      |
 | `src/app/room`     | The connection between the TV and the phones.                                 |
 | `src/app/host`     | Everything the TV shows, including the jukebox that plays the YouTube videos. |
 | `src/app/player`   | Everything the phones show.                                                   |

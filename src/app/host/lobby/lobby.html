@@ -60,12 +60,12 @@
         <span class="text-muted">{{ quizmaster.players.presentPlayers().length }}</span>
       </h2>
       <div class="mt-4 flex min-h-9 flex-wrap gap-x-8 gap-y-3" aria-live="polite">
-        @for (team of quizmaster.teams.teams(); track team.name) {
+        @for (team of quizmaster.players.teams.teams(); track team.id) {
           <div class="flex flex-wrap items-center gap-2">
-            <span class="font-medium text-muted">{{ team.name }}</span>
+            <span class="font-medium text-muted">{{ team.name() }}</span>
             <ng-container
               [ngTemplateOutlet]="names"
-              [ngTemplateOutletContext]="{ $implicit: team.members }"
+              [ngTemplateOutletContext]="{ $implicit: team.members() }"
             />
           </div>
         } @empty {
@@ -76,18 +76,23 @@
             />
           </div>
         }
+        @if (quizmaster.players.undecidedPlayers().length > 0) {
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-medium text-muted">Still choosing</span>
+            <ng-container
+              [ngTemplateOutlet]="names"
+              [ngTemplateOutletContext]="{ $implicit: quizmaster.players.undecidedPlayers() }"
+            />
+          </div>
+        }
       </div>
       <div
         class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
       >
-        <p class="text-sm text-muted">{{ hint() }}</p>
+        <p class="text-sm text-muted">{{ quizmaster.hint() }}</p>
         <div class="flex gap-3">
-          <sp-button
-            variant="secondary"
-            [disabled]="quizmaster.players.presentPlayers().length < 2"
-            (activated)="teamsRequested.emit()"
-          >
-            {{ quizmaster.teams.teams().length > 0 ? 'Change teams' : 'Make teams' }}
+          <sp-button variant="secondary" (activated)="teamsRequested.emit()">
+            {{ quizmaster.players.teams.teams().length > 0 ? 'Change teams' : 'Make teams' }}
           </sp-button>
           <sp-button [disabled]="!quizmaster.isReady()" (activated)="quizmaster.startQuiz()">
             Start game
@@ -104,6 +109,6 @@
       <span class="text-base">{{ player.name() }}</span>
     </sp-tag>
   } @empty {
-    <p class="text-muted">Nobody is here yet.</p>
+    <p class="text-muted">Nobody yet</p>
   }
 </ng-template>

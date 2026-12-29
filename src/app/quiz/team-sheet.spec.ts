@@ -7,7 +7,7 @@ describe('TeamSheet', () => {
 
   beforeEach(() => {
     players = new PlayerCircle();
-    sheet = new TeamSheet(players);
+    sheet = players.teams;
     ['Anna', 'Ben', 'Cleo', 'Dan', 'Eve'].forEach((name) => players.welcome(name, name));
   });
 
@@ -15,70 +15,113 @@ describe('TeamSheet', () => {
    * Counts the members of every team.
    */
   function countMembers(): number[] {
-    return sheet.teams().map((team) => team.members.length);
+    return sheet.teams().map((team) => team.members().length);
   }
 
-  it('lets everybody play alone at first', () => {
+  /**
+   * Lists the names of all teams.
+   */
+  function listNames(): string[] {
+    return sheet.teams().map((team) => team.name());
+  }
+
+  it('is empty at first, so that everybody plays alone', () => {
     expect(sheet.teams()).toEqual([]);
-    expect(players.find('Anna')?.team()).toBeNull();
+    expect(players.undecidedPlayers()).toEqual([]);
+    expect(players.activePlayers()).toHaveLength(5);
   });
 
-  it('forms teams of nearly the same size', () => {
-    sheet.draw(2);
-    expect(sheet.teams().map((team) => team.name)).toEqual(['Team A', 'Team B']);
+  it('offers two empty teams that the players can join', () => {
+    sheet.prepare();
+    sheet.prepare();
+    expect(listNames()).toEqual(['Team A', 'Team B']);
+    expect(players.undecidedPlayers()).toHaveLength(5);
+
+    players.find('Anna')!.team.set(sheet.teams()[1]);
+    expect(countMembers()).toEqual([0, 1]);
+    expect(players.activePlayers()).toEqual([players.find('Anna')]);
+  });
+
+  it('keeps the members of a team that is renamed', () => {
+    sheet.prepare();
+    const [team] = sheet.teams();
+    players.find('Anna')!.team.set(team);
+    team.customName.set('  The Queens ');
+    expect(listNames()).toEqual(['The Queens', 'Team B']);
+    expect(countMembers()).toEqual([1, 0]);
+
+    team.customName.set(' ');
+    expect(listNames()).toEqual(['Team A', 'Team B']);
+  });
+
+  it('limits the number of teams', () => {
+    sheet.prepare();
+    expect(sheet.canRemove()).toBe(false);
+    sheet.remove(sheet.teams()[0]);
+    expect(sheet.teams()).toHaveLength(2);
+
+    Array.from({ length: 10 }, () => sheet.add());
+    expect(sheet.canAdd()).toBe(false);
+    expect(sheet.teams()).toHaveLength(6);
+  });
+
+  it('lets the members of a removed team choose again, even if they are away', () => {
+    sheet.prepare();
+    sheet.add();
+    const team = sheet.teams()[1];
+    const anna = players.find('Anna')!;
+    anna.team.set(team);
+    anna.leave();
+    sheet.remove(team);
+    players.welcome('Anna', 'Anna');
+    expect(players.isUndecided(anna)).toBe(true);
+
+    sheet.add();
+    expect(listNames()).toEqual(['Team A', 'Team C', 'Team B']);
+    expect(sheet.find(team.id)).toBeUndefined();
+  });
+
+  it('distributes the players evenly', () => {
+    sheet.prepare();
+    sheet.mix();
     expect(countMembers()).toEqual([3, 2]);
-    sheet.draw(3);
+    sheet.add();
+    sheet.mix();
     expect(countMembers()).toEqual([2, 2, 1]);
   });
 
-  it('mixes the players', () => {
+  it('distributes the players at random', () => {
+    sheet.prepare();
     const lineUps = new Set(
       Array.from({ length: 50 }, () => {
-        sheet.draw(2);
+        sheet.mix();
         return sheet
           .teams()[0]
-          .members.map((player) => player.name())
+          .members()
+          .map((player) => player.name())
           .join();
       }),
     );
     expect(lineUps.size).toBeGreaterThan(1);
   });
 
-  it('moves a player from team to team', () => {
-    sheet.draw(3);
-    const anna = players.find('Anna')!;
-    anna.team.set('Team B');
-    sheet.moveOn(anna);
-    expect(anna.team()).toBe('Team C');
-    sheet.moveOn(anna);
-    expect(anna.team()).toBe('Team A');
-  });
-
-  it('puts latecomers into the smallest team', () => {
-    sheet.draw(2);
-    players.welcome('Finn', 'Finn');
-    sheet.include(players.find('Finn')!);
-    expect(countMembers()).toEqual([3, 3]);
-  });
-
   it('lets returning players stay in their team', () => {
-    sheet.draw(2);
+    sheet.prepare();
     const anna = players.find('Anna')!;
-    anna.team.set('Team A');
+    anna.team.set(sheet.teams()[1]);
     anna.leave();
-    players.welcome('Anna', 'Anna');
-    sheet.include(anna);
-    expect(anna.team()).toBe('Team A');
+    expect(countMembers()).toEqual([0, 0]);
+    players.welcome('Anna', 'Annabel');
+    expect(countMembers()).toEqual([0, 1]);
   });
 
   it('forgets the teams, even for players who are away', () => {
-    sheet.draw(2);
+    sheet.prepare();
+    sheet.mix();
     const anna = players.find('Anna')!;
     anna.leave();
     sheet.dissolve();
     expect(sheet.teams()).toEqual([]);
-    players.welcome('Anna', 'Anna');
-    sheet.include(anna);
     expect(anna.team()).toBeNull();
   });
 });

@@ -105,11 +105,11 @@ export class Stage {
    * Describes a player in a way that also tells who they play for.
    *
    * @param player The player, if there is one.
-   * @returns For example "Anna (Team A)", or just "Anna" if she plays alone.
+   * @returns For example "Anna (Team A)", or just "Anna" if there are no teams.
    */
   private describe(player: Player | null): string {
     const team = player?.team();
-    return `${player?.name()}${team ? ` (${team})` : ''}`;
+    return `${player?.name()}${team ? ` (${team.name()})` : ''}`;
   }
 
   /**

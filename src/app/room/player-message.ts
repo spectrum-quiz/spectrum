@@ -1,5 +1,5 @@
 /**
- * Longest player name that fits on the screens, counted in characters.
+ * Longest name of a player or a team that fits on the screens, counted in characters.
  */
 export const maximumNameLength = 20;
 
@@ -21,6 +21,21 @@ export interface JoinMessage {
    * Name the player typed in.
    */
   readonly name: string;
+}
+
+/**
+ * Sent when a player taps on a team to join it.
+ */
+export interface ChooseTeamMessage {
+  /**
+   * Marks this message as the choice of a team.
+   */
+  readonly type: 'choose-team';
+
+  /**
+   * Unique text that identifies the chosen team.
+   */
+  readonly teamId: string;
 }
 
 /**
@@ -61,7 +76,8 @@ export interface ContinueMessage {
 /**
  * Everything a phone can say to the TV.
  */
-export type PlayerMessage = JoinMessage | ChooseCategoryMessage | BuzzMessage | ContinueMessage;
+export type PlayerMessage =
+  JoinMessage | ChooseTeamMessage | ChooseCategoryMessage | BuzzMessage | ContinueMessage;
 
 /**
  * Checks whether something received over the internet is a message this app understands.
@@ -77,7 +93,7 @@ export function readPlayerMessage(data: unknown): PlayerMessage | null {
     return null;
   }
 
-  const { type, playerId, name, category } = data as Readonly<Record<string, unknown>>;
+  const { type, playerId, name, teamId, category } = data as Readonly<Record<string, unknown>>;
   switch (type) {
     case 'join': {
       if (typeof playerId !== 'string' || !playerId || typeof name !== 'string') {
@@ -86,6 +102,8 @@ export function readPlayerMessage(data: unknown): PlayerMessage | null {
       const tidyName = name.trim().slice(0, maximumNameLength);
       return tidyName ? { type, playerId, name: tidyName } : null;
     }
+    case 'choose-team':
+      return typeof teamId === 'string' ? { type, teamId } : null;
     case 'choose-category':
       return typeof category === 'string' ? { type, category } : null;
     case 'buzz':

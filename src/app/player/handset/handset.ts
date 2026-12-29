@@ -1,17 +1,19 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
-import { GameSnapshot } from '../../room/game-snapshot';
+import { GameSnapshot, PlayerSummary } from '../../room/game-snapshot';
 import { Button } from '../../ui/button/button';
 import { Buzzer } from '../../ui/buzzer/buzzer';
+import { Choice, ChoiceList } from '../../ui/choice-list/choice-list';
 import { CountdownRing } from '../../ui/countdown-ring/countdown-ring';
 
 /**
  * The device a player holds in their hand during the game. It always offers exactly what the player
- * can do at the moment: wait, choose a category, press the buzzer or continue.
+ * can do at the moment: choose a team, wait, choose a category, press the buzzer or continue.
  */
 @Component({
   selector: 'app-handset',
-  imports: [Button, Buzzer, CategoryPicker, CountdownRing],
+  imports: [Button, Buzzer, CategoryPicker, ChoiceList, CountdownRing, NgTemplateOutlet],
   templateUrl: './handset.html',
   styleUrl: './handset.scss',
 })
@@ -32,6 +34,11 @@ export class Handset {
   readonly buzzed = output<void>();
 
   /**
+   * Hands over the `id` of the team the player has chosen.
+   */
+  readonly teamChosen = output<string>();
+
+  /**
    * Hands over the name of the category the player has chosen.
    */
   readonly categoryChosen = output<string>();
@@ -49,32 +56,62 @@ export class Handset {
   );
 
   /**
-   * The team of this player, or `null` if they play alone.
+   * What the TV knows about this player. It is `undefined` for a moment after the player has
+   * joined, until the TV has added them to the game.
    */
-  protected readonly team = computed(
-    () => this.snapshot().players.find(({ id }) => id === this.playerId())?.team ?? null,
+  private readonly self = computed(() =>
+    this.snapshot().players.find(({ id }) => id === this.playerId()),
   );
+
+  /**
+   * The team of this player. It is `undefined` if they play alone or have not chosen a team yet.
+   */
+  protected readonly team = computed(() =>
+    this.snapshot().teams.find(({ id }) => id === this.self()?.teamId),
+  );
+
+  /**
+   * Whether the player has to choose a team before they can take part. This can also happen in the
+   * middle of a game, when somebody arrives late.
+   */
+  protected readonly needsTeam = computed(() => {
+    const { phase, teams } = this.snapshot();
+    return phase !== 'finished' && teams.length > 0 && this.self()?.teamId === null;
+  });
+
+  /**
+   * The teams in the form in which they are displayed, together with the names of their members.
+   */
+  protected readonly teamChoices = computed<readonly Choice[]>(() => {
+    const { teams, players } = this.snapshot();
+    return teams.map(({ id, name }) => {
+      const members = players.filter(({ teamId }) => teamId === id);
+      return {
+        id,
+        label: name,
+        detail: this.listNames(members) || 'Nobody yet',
+        isAvailable: true,
+      };
+    });
+  });
 
   /**
    * The names of the other members of the team in one text, for example "Ben and Cleo". Empty if
    * there are none.
    */
   protected readonly teammates = computed(() => {
-    const names = this.snapshot()
-      .players.filter(({ id, team }) => team && team === this.team() && id !== this.playerId())
-      .map(({ name }) => name);
-    return new Intl.ListFormat('en').format(names);
+    const team = this.team();
+    const members = this.snapshot().players.filter(({ teamId }) => team && teamId === team.id);
+    return this.listNames(members.filter(({ id }) => id !== this.playerId()));
   });
 
   /**
    * Whether somebody else from this player's team has the turn, so that this player may help.
    */
-  protected readonly canHelp = computed(
-    () =>
-      !this.hasTurn() &&
-      this.team() !== null &&
-      this.snapshot().currentPlayer?.team === this.team(),
-  );
+  protected readonly canHelp = computed(() => {
+    const team = this.team();
+    return !this.hasTurn() && !!team && this.snapshot().currentPlayer?.teamId === team.id;
+  });
 
   /**
    * Whether this player pressed the buzzer first and has to answer now.
@@ -113,4 +150,14 @@ export class Handset {
         return 'That was the last round.';
     }
   });
+
+  /**
+   * Writes the names of several players in one text.
+   *
+   * @param players The players to list.
+   * @returns For example "Anna, Ben, and Cleo". Empty if there are no players.
+   */
+  private listNames(players: readonly PlayerSummary[]): string {
+    return new Intl.ListFormat('en').format(players.map(({ name }) => name));
+  }
 }

@@ -32,13 +32,23 @@ describe('PlayerCircle', () => {
   it('lets teams take turns, no matter how many members they have', () => {
     const circle = createCircle();
     circle.welcome('4', 'Dan');
-    ['1', '2', '3'].forEach((id) => circle.find(id)?.team.set('Team A'));
-    circle.find('4')?.team.set('Team B');
+    circle.teams.prepare();
+    const [teamA, teamB] = circle.teams.teams();
+    ['1', '2', '3'].forEach((id) => circle.find(id)?.team.set(teamA));
+    circle.find('4')?.team.set(teamB);
     const turns = Array.from({ length: 6 }, () => {
       circle.passTurn();
       return circle.currentPlayer()?.name();
     });
     expect(turns).toEqual(['Anna', 'Dan', 'Ben', 'Dan', 'Cleo', 'Dan']);
+  });
+
+  it('skips players who have not chosen a team yet', () => {
+    const circle = createCircle();
+    circle.teams.prepare();
+    circle.find('3')?.team.set(circle.teams.teams()[0]);
+    circle.passTurn();
+    expect(circle.currentPlayer()?.name()).toBe('Cleo');
   });
 
   it('gives returning players their old seat', () => {

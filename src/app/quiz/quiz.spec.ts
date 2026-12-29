@@ -80,8 +80,10 @@ describe('Quiz', () => {
 
   it('lets everybody press the buzzer, no matter which team has the turn', () => {
     players.welcome('3', 'Cleo');
-    [players.find('1')!, players.find('3')!].forEach((player) => player.team.set('Team A'));
-    players.find('2')!.team.set('Team B');
+    players.teams.prepare();
+    const [teamA, teamB] = players.teams.teams();
+    [players.find('1')!, players.find('3')!].forEach((player) => player.team.set(teamA));
+    players.find('2')!.team.set(teamB);
     for (const id of ['1', '2', '3']) {
       quiz = createQuiz(1);
       quiz.chooseCategory('Rock');
@@ -90,6 +92,18 @@ describe('Quiz', () => {
       expect(quiz.answeringPlayer()?.id).toBe(id);
       quiz.stop();
     }
+  });
+
+  it('ignores the buzzer of players who have not chosen a team yet', () => {
+    players.teams.prepare();
+    players.find('1')!.team.set(players.teams.teams()[0]);
+    expect(quiz.canSkipPlayer()).toBe(false);
+    quiz.chooseCategory('Rock');
+    quiz.startListening();
+    quiz.buzz(players.find('2')!);
+    expect(quiz.phase()).toBe('listening');
+    quiz.buzz(players.find('1')!);
+    expect(quiz.phase()).toBe('answering');
   });
 
   it('ignores the buzzer while no music can be heard', () => {

@@ -1,49 +1,65 @@
 <main
-  class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-8 px-5 pb-8 sm:px-8 lg:px-12"
+  class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-6 px-5 pb-8 sm:px-8 lg:px-12"
 >
-  <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+  <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
     <div>
       <h1 class="text-4xl leading-tight font-bold tracking-tight lg:text-5xl">
         Who plays with whom?
       </h1>
-      <p class="mt-2 text-lg text-muted">Select a player to move them to the next team.</p>
+      <p class="mt-2 text-lg text-muted">Name the teams. Everybody joins one on their phone.</p>
     </div>
-    <div class="flex items-end gap-8">
-      <sp-slider
-        class="w-48"
-        label="Number of teams"
-        [min]="2"
-        [max]="largestTeamCount()"
-        [disabled]="largestTeamCount() === 2"
-        [value]="teams().length"
-        (valueChange)="shuffle($event)"
-      />
-      <sp-button variant="secondary" (activated)="shuffle(teams().length)">Shuffle</sp-button>
+    <div class="flex flex-wrap gap-3">
+      <sp-button
+        variant="secondary"
+        [disabled]="players.presentPlayers().length === 0"
+        (activated)="mix()"
+      >
+        Mix randomly
+      </sp-button>
+      <sp-button variant="secondary" [disabled]="!teamSheet.canAdd()" (activated)="teamSheet.add()">
+        Add a team
+      </sp-button>
     </div>
   </div>
 
-  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4">
-    @for (team of teams(); track team.name; let teamIndex = $index) {
-      <li class="*:h-full">
-        <sp-panel [labelledBy]="'team-' + teamIndex">
-          <h2 class="text-2xl font-semibold tracking-tight" [id]="'team-' + teamIndex">
-            {{ team.name }}
-            <span class="text-muted">{{ team.members.length }}</span>
-          </h2>
-          <ul class="mt-4 flex min-h-11 flex-wrap gap-2">
-            @for (player of team.members; track player.id + '/' + shuffleCount()) {
+  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4">
+    @for (team of teamSheet.teams(); track team.id; let teamIndex = $index) {
+      <li class="animate-rise *:h-full">
+        <sp-panel [labelledBy]="team.id">
+          <h2 class="sr-only" [id]="team.id">{{ team.name() }}</h2>
+          <sp-field
+            autocomplete="off"
+            label="Team name"
+            variant="large"
+            [controlId]="team.id + '-name'"
+            [placeholder]="team.defaultName"
+            [maxLength]="maximumNameLength"
+            [spellcheck]="false"
+            [(value)]="team.customName"
+          >
+            @if (teamSheet.canRemove()) {
+              <sp-button
+                class="-me-2"
+                variant="ghost"
+                size="icon"
+                [ariaLabel]="'Remove ' + team.name()"
+                (activated)="teamSheet.remove(team)"
+              >
+                <svg class="size-5 stroke-current stroke-2" viewBox="0 0 20 20" aria-hidden="true">
+                  <path stroke-linecap="round" d="M5 5l10 10M15 5L5 15" />
+                </svg>
+              </sp-button>
+            }
+          </sp-field>
+          <ul class="mt-4 flex min-h-10 flex-wrap items-center gap-2" aria-live="polite">
+            @for (player of team.members(); track player.id + '/' + mixCount()) {
               <li class="animate-pop" [style.animation-delay.ms]="teamIndex * 80">
-                <sp-button
-                  variant="secondary"
-                  [id]="chipId(player)"
-                  [ariaLabel]="'Move ' + player.name() + ' to the next team'"
-                  (activated)="moveOn(player)"
-                >
+                <sp-tag tone="primary">
                   <span class="text-lg">{{ player.name() }}</span>
-                </sp-button>
+                </sp-tag>
               </li>
             } @empty {
-              <li class="self-center text-muted">Nobody yet</li>
+              <li class="text-lg text-muted">Nobody yet</li>
             }
           </ul>
         </sp-panel>
@@ -51,11 +67,23 @@
     }
   </ul>
 
+  @if (players.undecidedPlayers().length > 0) {
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="me-1 text-muted">Still choosing</span>
+      @for (player of players.undecidedPlayers(); track player.id) {
+        <sp-tag class="animate-pop">
+          <span class="text-base">{{ player.name() }}</span>
+        </sp-tag>
+      }
+    </div>
+  }
+
   <div class="flex flex-wrap items-center justify-between gap-3">
     <sp-button class="-ms-4" variant="ghost" (activated)="playWithoutTeams()">
       Play without teams
     </sp-button>
-    <div class="flex gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <p class="me-2 text-sm text-muted">{{ quizmaster.hint() }}</p>
       <sp-button variant="secondary" (activated)="closed.emit()">Back</sp-button>
       <sp-button [disabled]="!quizmaster.isReady()" (activated)="quizmaster.startQuiz()">
         Start game

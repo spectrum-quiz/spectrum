@@ -1,4 +1,5 @@
 import { signal } from '@angular/core';
+import { Team } from './team';
 
 /**
  * A person who takes part in the game with their own phone.
@@ -16,9 +17,9 @@ export class Player {
   readonly isConnected = signal(true);
 
   /**
-   * Name of the team the person plays for, for example "Team A". It is `null` if they play alone.
+   * The team the person plays for. It is `null` if they play alone or have not chosen a team yet.
    */
-  readonly team = signal<string | null>(null);
+  readonly team = signal<Team | null>(null);
 
   /**
    * @param id Unique text that identifies this person, because two people may share a name.

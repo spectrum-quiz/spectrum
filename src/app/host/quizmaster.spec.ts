@@ -78,7 +78,7 @@ describe('Quizmaster', () => {
     quizmaster.quiz()?.startListening();
 
     const answering = hear('2', { type: 'buzz' });
-    expect(answering.answeringPlayer).toEqual({ id: '2', name: 'Ben', team: null });
+    expect(answering.answeringPlayer).toEqual({ id: '2', name: 'Ben', teamId: null });
     expect(answering.revealedSong).toBeNull();
 
     vi.advanceTimersByTime(10_000);
@@ -111,16 +111,44 @@ describe('Quizmaster', () => {
     expect(hear('1', { type: 'continue' }).phase).toBe('finished');
   });
 
-  it('tells the players their team and finds a place for latecomers', () => {
+  it('lets the players choose their team and switch until the quiz starts', () => {
+    quizmaster.players.teams.prepare();
+    const [teamA, teamB] = quizmaster.players.teams.teams();
+    teamB.customName.set('The Queens');
+    const joined = hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    expect(joined.teams).toEqual([
+      { id: teamA.id, name: 'Team A' },
+      { id: teamB.id, name: 'The Queens' },
+    ]);
+    expect(joined.players[0].teamId).toBeNull();
+    expect(quizmaster.isReady()).toBe(false);
+    expect(quizmaster.hint()).toBe('1 player is still choosing a team.');
+
+    for (const team of [teamA, teamB]) {
+      const { players } = hear('1', { type: 'choose-team', teamId: team.id });
+      expect(players[0].teamId).toBe(team.id);
+    }
+    hear('1', { type: 'choose-team', teamId: 'unknown' });
+    expect(quizmaster.players.find('1')?.team()).toBe(teamB);
+
+    quizmaster.startQuiz();
+    hear('1', { type: 'choose-team', teamId: teamA.id });
+    expect(quizmaster.players.find('1')?.team()).toBe(teamB);
+  });
+
+  it('lets latecomers choose a team during the quiz, and keeps the team of returning players', () => {
+    quizmaster.players.teams.prepare();
+    const [teamA, teamB] = quizmaster.players.teams.teams();
     hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    hear('1', { type: 'choose-team', teamId: teamA.id });
+    quizmaster.startQuiz();
+
     hear('2', { type: 'join', playerId: '2', name: 'Ben' });
-    hear('3', { type: 'join', playerId: '3', name: 'Cleo' });
-    quizmaster.teams.draw(2);
-    expect(hear('4', { type: 'join', playerId: '4', name: 'Dan' }).players[3]).toEqual({
-      id: '4',
-      name: 'Dan',
-      team: 'Team B',
-    });
+    expect(hear('2', { type: 'choose-team', teamId: teamB.id }).players[1].teamId).toBe(teamB.id);
+    departures.next('2');
+    expect(announce().players).toHaveLength(1);
+    const returned = hear('2', { type: 'join', playerId: '2', name: 'Ben' });
+    expect(returned.players[1].teamId).toBe(teamB.id);
   });
 
   it('gives the players as much time to answer as the host wants', () => {

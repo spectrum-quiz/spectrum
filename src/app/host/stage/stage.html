@@ -9,7 +9,7 @@
       <p class="mb-3 text-center text-lg font-semibold text-secondary">
         Round {{ quiz().roundNumber() }} of {{ quiz().roundCount }}
         @if (quiz().currentPlayer()?.team(); as team) {
-          · {{ team }}
+          · {{ team.name() }}
         }
       </p>
       <h1 class="text-center text-4xl leading-tight font-bold tracking-tight lg:text-6xl">
@@ -76,7 +76,7 @@
           @if (phase === 'answering') {
             <div class="flex animate-pop flex-col items-center gap-6">
               @if (quiz().answeringPlayer()?.team(); as team) {
-                <p class="-mb-4 text-xl font-semibold text-secondary">{{ team }}</p>
+                <p class="-mb-4 text-xl font-semibold text-secondary">{{ team.name() }}</p>
               }
               <p class="text-4xl font-bold tracking-tight wrap-break-word lg:text-6xl">
                 <span class="text-primary">{{ quiz().answeringPlayer()?.name() }}</span>, what is

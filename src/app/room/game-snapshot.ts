@@ -3,6 +3,21 @@ import { NextStep, QuizPhase } from '../quiz/quiz';
 import { Song } from '../songbook/song';
 
 /**
+ * The few facts about a team that the phones need to know.
+ */
+export interface TeamSummary {
+  /**
+   * Unique text that identifies the team. It stays the same when the team is renamed.
+   */
+  readonly id: string;
+
+  /**
+   * Name to show on the screen.
+   */
+  readonly name: string;
+}
+
+/**
  * The few facts about a player that other people's phones need to know.
  */
 export interface PlayerSummary {
@@ -18,9 +33,10 @@ export interface PlayerSummary {
   readonly name: string;
 
   /**
-   * Name of the team the player belongs to, or `null` if they play alone.
+   * The `id` of the team the player belongs to. It is `null` if they play alone or have not chosen
+   * a team yet.
    */
-  readonly team: string | null;
+  readonly teamId: string | null;
 }
 
 /**
@@ -35,6 +51,11 @@ export interface GameSnapshot {
    * What is currently going on. `lobby` means that the game has not started yet.
    */
   readonly phase: 'lobby' | QuizPhase;
+
+  /**
+   * The teams the players can choose from. Empty if everybody plays alone.
+   */
+  readonly teams: readonly TeamSummary[];
 
   /**
    * Everybody whose phone can be reached right now.

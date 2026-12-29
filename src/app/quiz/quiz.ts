@@ -147,7 +147,7 @@ export class Quiz {
    * Whether there is anybody else who could choose a category instead of the {@link currentPlayer}.
    */
   readonly canSkipPlayer = computed(() =>
-    this.players.presentPlayers().some((player) => player !== this.currentPlayer()),
+    this.players.activePlayers().some((player) => player !== this.currentPlayer()),
   );
 
   /**
@@ -230,12 +230,12 @@ export class Quiz {
   /**
    * Handles a press of the buzzer. Only the first press while the music plays counts. That player
    * then has as many seconds as the {@link rules} allow before the answer is revealed
-   * automatically.
+   * automatically. Somebody who still has to choose a team cannot take part yet.
    *
    * @param player The person who pressed the buzzer.
    */
   buzz(player: Player): void {
-    if (this.phase() !== 'listening') {
+    if (this.phase() !== 'listening' || this.players.isUndecided(player)) {
       return;
     }
 

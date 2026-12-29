@@ -3,8 +3,12 @@ import { GameSnapshot } from '../../room/game-snapshot';
 import { Handset } from './handset';
 
 describe('Handset', () => {
-  const anna = { id: '1', name: 'Anna', team: null };
-  const ben = { id: '2', name: 'Ben', team: null };
+  const anna = { id: '1', name: 'Anna', teamId: null };
+  const ben = { id: '2', name: 'Ben', teamId: null };
+  const teams = [
+    { id: 'a', name: 'Team A' },
+    { id: 'b', name: 'Team B' },
+  ];
 
   /**
    * Shows the handset of Anna in a certain state of the game.
@@ -12,6 +16,7 @@ describe('Handset', () => {
   function show(changes: Partial<GameSnapshot>): HTMLElement {
     const snapshot: GameSnapshot = {
       phase: 'lobby',
+      teams: [],
       players: [anna, ben],
       currentPlayer: anna,
       answeringPlayer: null,
@@ -51,14 +56,27 @@ describe('Handset', () => {
     expect(findActiveButtons(element)).toEqual([]);
   });
 
+  it('offers the teams to a player who has none, even during the game', () => {
+    const players = [anna, { ...ben, teamId: 'b' }];
+    for (const phase of ['lobby', 'choosing', 'listening'] as const) {
+      const element = show({ phase, teams, players });
+      expect(element.textContent).toContain('Choose your team');
+      expect(findActiveButtons(element)).toEqual(['Team A Nobody yet', 'Team B Ben']);
+    }
+    expect(show({ phase: 'finished', teams, players }).textContent).not.toContain('Choose your');
+  });
+
+  it('does not ask for a team before the TV has added the player to the game', () => {
+    expect(show({ teams, players: [] }).textContent).not.toContain('Choose your team');
+  });
+
   it('tells the player who else is in the team', () => {
-    const team = 'Team A';
-    const players = [anna, ben, { id: '3', name: 'Cleo', team: null }].map((player) => ({
+    const players = [anna, ben, { id: '3', name: 'Cleo', teamId: null }].map((player) => ({
       ...player,
-      team,
+      teamId: 'a',
     }));
     const readText = (changes: Partial<GameSnapshot>) =>
-      show(changes).textContent?.replace(/\s+/g, ' ');
+      show({ teams, ...changes }).textContent?.replace(/\s+/g, ' ');
     expect(readText({ players })).toContain('You play in Team A with Ben and Cleo');
     expect(readText({ players, phase: 'choosing', currentPlayer: players[1] })).toContain(
       'You are in the same team',

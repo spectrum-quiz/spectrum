@@ -1,5 +1,6 @@
 import { computed, signal } from '@angular/core';
 import { Player } from './player';
+import { TeamSheet } from './team-sheet';
 
 /**
  * The players sitting in a circle, one of whom has the turn.
@@ -21,9 +22,29 @@ export class PlayerCircle {
   private readonly turns = signal<readonly Player[]>([]);
 
   /**
+   * The teams the players can choose from. It is empty if everybody plays alone.
+   */
+  readonly teams = new TeamSheet(this.seats);
+
+  /**
    * The players whose phones can be reached right now.
    */
   readonly presentPlayers = computed(() => this.seats().filter((player) => player.isConnected()));
+
+  /**
+   * The players who still have to choose a team before they can take part.
+   */
+  readonly undecidedPlayers = computed(() =>
+    this.presentPlayers().filter((player) => this.isUndecided(player)),
+  );
+
+  /**
+   * The players who can take part right now: their phones can be reached, and they have chosen a
+   * team if there are any.
+   */
+  readonly activePlayers = computed(() =>
+    this.presentPlayers().filter((player) => !this.isUndecided(player)),
+  );
 
   /**
    * The person who has the turn, or `null` before the first turn.
@@ -61,12 +82,22 @@ export class PlayerCircle {
   }
 
   /**
+   * Tells whether a person still has to choose a team.
+   *
+   * @param player The person to check.
+   * @returns `true` if there are teams but the person does not belong to any of them.
+   */
+  isUndecided(player: Player): boolean {
+    return this.teams.teams().length > 0 && player.team() === null;
+  }
+
+  /**
    * Gives the turn to the team that has waited the longest, and within this team to the member who
-   * has waited the longest. A person without a team counts as a team of their own. Everybody whose
-   * phone cannot be reached is skipped.
+   * has waited the longest. If there are no teams, every person counts as a team of their own.
+   * Everybody who cannot take part right now is skipped.
    */
   passTurn(): void {
-    const [nextPlayer] = [...this.presentPlayers()].sort(
+    const [nextPlayer] = [...this.activePlayers()].sort(
       (one, other) =>
         this.findLastTurnOfTeam(one) - this.findLastTurnOfTeam(other) ||
         this.findLastTurn(one) - this.findLastTurn(other),

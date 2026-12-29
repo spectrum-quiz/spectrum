@@ -11,13 +11,8 @@ import { Stage } from '../stage/stage';
 import { TeamPlanner } from '../team-planner/team-planner';
 
 /**
- * How many teams there are when the host starts to arrange them.
- */
-const initialTeamCount = 2;
-
-/**
  * The page that is opened on the TV. It opens a room for the players and shows the waiting area,
- * the screen for arranging teams or, once the game has started, the stage.
+ * the screen for creating teams or, once the game has started, the stage.
  */
 @Component({
   selector: 'app-host-page',
@@ -38,7 +33,7 @@ export class HostPage {
   protected readonly room = inject(Room);
 
   /**
-   * Whether the host is arranging the teams right now.
+   * Whether the host is creating or changing the teams right now.
    */
   protected readonly isPlanningTeams = signal(false);
 
@@ -50,12 +45,10 @@ export class HostPage {
   }
 
   /**
-   * Opens the screen for arranging teams. If there are no teams yet, random ones are formed.
+   * Opens the screen for creating teams. From now on, the players can choose a team.
    */
   protected planTeams(): void {
-    if (this.quizmaster.teams.teams().length === 0) {
-      this.quizmaster.teams.draw(initialTeamCount);
-    }
+    this.quizmaster.players.teams.prepare();
     this.isPlanningTeams.set(true);
   }
 
