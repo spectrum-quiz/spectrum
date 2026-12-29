@@ -1,6 +1,87 @@
 # Spectrum
 
-Spectrum is a music quiz for parties and game nights. See [PROJECT.md](PROJECT.md) for the project brief.
+Spectrum is a music quiz for parties and game nights. The TV plays the songs, your phones are the
+buzzers. There is nothing to install and no account to create.
+
+See [PROJECT.md](PROJECT.md) for the original project brief and [STYLEGUIDE.md](STYLEGUIDE.md) for the
+rules that all code in this repository follows.
+
+## How a game works
+
+1. Open the app on the TV (or on a computer connected to it) and select **Host a game**.
+2. Upload a songbook or use the sample.
+3. All players scan the QR code with their phones, or open the app and type in the room code. Everybody
+   enters a name.
+4. Select **Start game** on the TV.
+5. The first player chooses a category on their phone. The TV plays a random song from it.
+6. Whoever knows the song presses the buzzer. The music pauses and the player has 10 seconds to say the
+   answer out loud.
+7. The TV reveals the song. The next player chooses a category.
+
+Everybody counts their own points. If nobody knows a song, select **Nobody knows? Reveal it** on the TV.
+
+## Write your own songbook
+
+A songbook is a JSON file, which is a plain text file with a fixed structure. The easiest way to start is
+to select **Download it as a template** in the lobby and to change the downloaded file.
+
+```json
+{
+  "title": "Birthday party",
+  "categories": [
+    {
+      "name": "Hits of the 80s",
+      "songs": [
+        {
+          "title": "Take On Me",
+          "artist": "a-ha",
+          "youtubeUrl": "https://www.youtube.com/watch?v=djV11Xbc914",
+          "year": 1985,
+          "album": "Hunting High and Low",
+          "startAtSeconds": 12
+        }
+      ]
+    }
+  ]
+}
+```
+
+| Entry                    | Required | Meaning                                                              |
+| ------------------------ | -------- | -------------------------------------------------------------------- |
+| `title`                  | yes      | Name of the game.                                                    |
+| `categories`             | yes      | List of categories. At least one.                                    |
+| `categories[].name`      | yes      | Name of the category. Every name can be used only once.              |
+| `categories[].songs`     | yes      | List of songs. At least one. Each song is played once per game.      |
+| `songs[].title`          | yes      | Name of the song.                                                    |
+| `songs[].artist`         | yes      | Person or band that performs the song.                               |
+| `songs[].youtubeUrl`     | yes      | Link to the video. All common kinds of YouTube links work.           |
+| `songs[].year`           | no       | Year the song came out. It is shown together with the answer.        |
+| `songs[].album`          | no       | Album the song belongs to. It is shown together with the answer.     |
+| `songs[].startAtSeconds` | no       | How many seconds of the video are skipped, for example a long intro. |
+
+If the file contains mistakes, the app lists all of them together with the place where they are.
+
+Some videos may only be watched on YouTube itself. The app skips them during the game and lets the same
+player choose again.
+
+## Put it on GitHub Pages
+
+1. Push this repository to GitHub. The branch must be called `main`.
+2. Open **Settings → Pages** in the repository and select **GitHub Actions** as the source.
+3. Every push to `main` now checks and publishes the app. The first time, you may have to start the
+   workflow **Check and deploy** again by hand under **Actions**, if it ran before step 2.
+
+The app works under any address, so nothing has to be configured if you rename the repository.
+
+## Good to know
+
+- The TV runs the whole game. Reloading its page ends the game and creates a new room.
+- Phones may lose their connection or be reloaded at any time. They get their place in the game back.
+- The TV and the phones talk to each other directly. The free PeerJS service only helps them to find each
+  other. Some company and guest networks forbid such direct connections. Use another Wi-Fi or mobile data
+  in this case.
+- The app hides the video while the players are guessing. YouTube's terms of service do not allow covering
+  its player, so think about this before you use the app for anything beyond a private game night.
 
 ## Local development
 
@@ -14,6 +95,10 @@ npm start
 Open <http://localhost:4200>. Angular reloads the app when source files change. In Windows PowerShell,
 use `npm.cmd` if the execution policy blocks `npm.ps1`.
 
+To join with a real phone during development, run `npm start -- --host 0.0.0.0` and open the app on the
+computer with its network address (for example `http://192.168.0.10:4200`) instead of `localhost`. The
+phone must be in the same network.
+
 | Command                | Purpose                                               |
 | ---------------------- | ----------------------------------------------------- |
 | `npm run build`        | Create a production build in `dist/spectrum/browser`. |
@@ -22,3 +107,19 @@ use `npm.cmd` if the execution policy blocks `npm.ps1`.
 | `npm run format:check` | Check formatting without modifying files.             |
 
 Open `spectrum/` as a workspace folder in VS Code to use format on save and the recommended extensions.
+
+## Where to find what
+
+| Folder             | Content                                                                       |
+| ------------------ | ----------------------------------------------------------------------------- |
+| `src/app/songbook` | Songs, categories and the reader that checks songbook files.                  |
+| `src/app/quiz`     | The rules of the game: decks of songs, players, turns, countdown and rounds.  |
+| `src/app/room`     | The connection between the TV and the phones.                                 |
+| `src/app/host`     | Everything the TV shows, including the jukebox that plays the YouTube videos. |
+| `src/app/player`   | Everything the phones show.                                                   |
+| `src/app/ui`       | Reusable building blocks that know nothing about the game, such as buttons.   |
+| `src/app/showcase` | A page that shows these building blocks. Open it under `/#/showcase`.         |
+| `public/songbooks` | The sample songbook.                                                          |
+
+The quiz runs only on the TV. Whenever something changes, the TV sends a snapshot of the game to all
+phones. The phones display it and send back what their players do. The `Quizmaster` connects both sides.
