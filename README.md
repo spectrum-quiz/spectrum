@@ -4,7 +4,8 @@ Spectrum is a music quiz for parties and game nights. The TV plays the songs, yo
 buzzers. There is nothing to install and no account to create.
 
 See [PROJECT.md](PROJECT.md) for the original project brief and [STYLEGUIDE.md](STYLEGUIDE.md) for the
-rules that all code in this repository follows.
+rules that all code in this repository follows. Coding agents find their instructions in
+[AGENTS.md](AGENTS.md).
 
 ## How a game works
 

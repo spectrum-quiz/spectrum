@@ -1,0 +1,83 @@
+# AGENTS.md
+
+Guidance for coding agents that work in this repository.
+
+Spectrum is a music quiz. A TV (or computer) opens the host page and plays songs from YouTube. The players
+join on their phones with a room code and use them as buzzers. The app is a static Angular site on GitHub
+Pages. There is no backend: the TV and the phones talk directly to each other through PeerJS (WebRTC).
+
+- [STYLEGUIDE.md](STYLEGUIDE.md) contains binding rules. Read it before you write any code.
+- [README.md](README.md) describes the rules of the game, the songbook format and the deployment. Update it
+  when something changes for the people who play or host.
+- [PROJECT.md](PROJECT.md) is the original brief. It is outdated in places. If it contradicts the README or
+  the code, it loses.
+
+## Commands
+
+| Command                                                         | Purpose                                 |
+| --------------------------------------------------------------- | --------------------------------------- |
+| `npm start`                                                     | Development server on port 4200         |
+| `npm run build`                                                 | Production build, includes type checks  |
+| `npm test -- --watch=false`                                     | All unit tests (vitest), once           |
+| `npx ng test --watch=false --include src/app/quiz/quiz.spec.ts` | One test file                           |
+| `npx ng test --watch=false --filter "accepts only the first"`   | Tests whose name matches the expression |
+| `npm run format`                                                | Format everything, including Markdown   |
+| `npm run format:check`                                          | Check the formatting                    |
+
+There is no linter. GitHub Actions runs `format:check`, the tests and the build. If they pass, every push to
+`main` is published right away.
+
+## Rules that no tool checks
+
+These are the rules from the style guide that are easiest to miss:
+
+- Every class, interface, type, field, method, function and top-level constant has a documentation comment
+  for a reader without any context. In tests, only helper functions and types need one.
+- Block comments always span several lines, never `/** Text. */`.
+- `if` statements and loops always have braces.
+- Classes are modelled on real things, such as `SongDeck`, `Room` or `Logbook`.
+- A folder below `src/app` may only use folders to its left: `ui`, `songbook` → `quiz` → `room` → `host`,
+  `player`. `host` and `player` never use each other. What both need goes into `room`, `quiz` or `ui`.
+- New building blocks in `ui` are also added to the showcase (`/#/showcase`).
+
+## How it works
+
+**The TV owns the game.** `Quizmaster` (`host/quizmaster.ts`) connects `Quiz` (`quiz/quiz.ts`), which knows the
+rules but no phones, with `Room` (`room/room.ts`), which knows the phones but no rules.
+
+- **TV to phones:** whenever a signal changes, the quizmaster builds a complete `GameSnapshot` and sends it to
+  every phone. Phones keep no game state of their own. `Handset` only displays the latest snapshot.
+- **Phones to TV:** phones send a `PlayerMessage`. `readPlayerMessage` checks it, because anybody with the room
+  code could send anything. The quizmaster then decides whether this player may do that right now.
+
+A new player action therefore touches: `room/player-message.ts` (type and check), `Quizmaster.handleMessage`,
+an output of `Handset`, and `player-page.html`, which passes it on with `say`. If phones have to display
+something new, extend `GameSnapshot` and `Quizmaster.snapshot`.
+
+**The quiz is a state machine.** Its steps are explained at `QuizPhase`. Every method ignores calls that do not
+fit the current step, because several people act at the same time. `Stage` follows the quiz and operates the
+`Jukebox`. The buzzers open only after YouTube reports that the music really plays (`cueing` → `listening`).
+
+**Players keep their seat.** The id of a player lives in the `sessionStorage` of their phone (`NameTag`). When a
+phone returns, `PlayerCircle.welcome` finds the old seat with its team and turn. Three lists are easy to
+confuse: `presentPlayers` are connected, `undecidedPlayers` still have to choose a team, and only
+`activePlayers` can buzz or get the turn.
+
+**The TV can be reloaded.** After every change, `Logbook` stores `GameNotes` in the `sessionStorage`.
+`Quizmaster.openRoom` restores them and opens the same room with the same `RoomKey`. If you add state that has
+to survive this, extend `takeNotes` and `restore` (or `resume`) of the class that owns it, and increase
+`notesVersion` in `host/logbook.ts`.
+
+## Pitfalls
+
+- Never send the current song to the phones before the answer is revealed. Players could look it up in the
+  data their phone receives.
+- The jukebox has to stay on the page during the whole game. Hide it instead of removing it.
+- The app must work under any path. Use relative addresses and keep the hash routing (`/#/join`).
+- The code is compiled for ES2022. Newer methods such as `toSorted` do not exist for TypeScript.
+- Everything in `room/relay-servers.ts` is public as soon as it is published.
+- PeerJS is a deliberate choice. If phones cannot connect, the network is usually the reason and a relay server
+  helps, not another library. See "Add a relay server" in the README.
+- Unit tests use `room/testing/fake-peer-network.ts` and fake timers, never the internet. If you try out the app
+  in an automated browser, YouTube refuses songs that start later than about 60 seconds into the video. In a
+  normal browser they work.
