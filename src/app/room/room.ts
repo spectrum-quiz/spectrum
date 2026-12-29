@@ -2,7 +2,7 @@ import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 import type { DataConnection, Peer } from 'peerjs';
 import { Subject } from 'rxjs';
 import { GameSnapshot } from './game-snapshot';
-import { peerFactory } from './peer-factory';
+import { lostContact, peerFactory } from './peer-factory';
 import { PlayerMessage, readPlayerMessage } from './player-message';
 import { createRoomCode, toRoomAddress } from './room-code';
 
@@ -160,6 +160,11 @@ export class Room {
       }
       if (message && playerId) {
         this.inbox.next({ playerId, message });
+      }
+    });
+    line.on('iceStateChanged', (state) => {
+      if (state === lostContact) {
+        line.close();
       }
     });
     line.on('close', () => {

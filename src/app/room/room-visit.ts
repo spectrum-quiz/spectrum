@@ -1,7 +1,7 @@
 import { DOCUMENT, DestroyRef, Injectable, inject, signal } from '@angular/core';
 import type { DataConnection, Peer } from 'peerjs';
 import { GameSnapshot } from './game-snapshot';
-import { peerFactory } from './peer-factory';
+import { lostContact, peerFactory } from './peer-factory';
 import { PlayerMessage } from './player-message';
 import { toRoomAddress } from './room-code';
 
@@ -186,6 +186,11 @@ export class RoomVisit {
         this.say({ type: 'join', playerId: ticket.playerId, name: ticket.name }),
       );
       line.on('data', (snapshot) => this.receive(snapshot as GameSnapshot));
+      line.on('iceStateChanged', (state) => {
+        if (state === lostContact) {
+          this.handleLostCall(peer);
+        }
+      });
       line.on('close', () => this.handleLostCall(peer));
     });
     peer.on('error', (error) => {

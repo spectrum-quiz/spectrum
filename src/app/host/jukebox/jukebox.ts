@@ -3,14 +3,10 @@ import { Song } from '../../songbook/song';
 import { YoutubeApi } from './youtube-api';
 
 /**
- * Explanations for the error numbers YouTube reports. YouTube uses 101 and 150 for the same
- * problem.
+ * The error numbers YouTube reports for videos that were removed, are private or may only be
+ * watched on YouTube itself. The numbers are not reliable enough to tell these reasons apart.
  */
-const errorExplanations: Readonly<Record<number, string>> = {
-  100: 'The video was removed or is private.',
-  101: 'The owner of the video does not allow playing it outside of YouTube.',
-  150: 'The owner of the video does not allow playing it outside of YouTube.',
-};
+const unavailableVideoErrors = [100, 101, 150];
 
 /**
  * A music box that plays songs from YouTube: insert a song, then play or pause it.
@@ -142,7 +138,11 @@ export class Jukebox {
           onReady: () => resolve(player),
           onStateChange: ({ data }) => this.handleStateChange(data),
           onError: ({ data }) =>
-            this.failed.emit(errorExplanations[data] ?? 'YouTube could not play the video.'),
+            this.failed.emit(
+              unavailableVideoErrors.includes(data)
+                ? 'The video no longer exists or may only be watched on YouTube itself.'
+                : 'YouTube could not play the video.',
+            ),
           onAutoplayBlocked: () => this.playbackRefused.set(true),
         },
       });

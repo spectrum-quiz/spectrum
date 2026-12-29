@@ -102,7 +102,7 @@ describe('Stage', () => {
     youtubeEvents['onError']({ data: 150 });
     await render();
     expect(quiz.phase()).toBe('choosing');
-    expect(element.textContent).toContain('does not allow playing it outside of YouTube');
+    expect(element.textContent).toContain('may only be watched on YouTube itself');
   });
 
   it('offers a button if the browser refuses to play music', async () => {

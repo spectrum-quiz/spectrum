@@ -2,6 +2,15 @@ import { InjectionToken } from '@angular/core';
 import { Peer } from 'peerjs';
 
 /**
+ * The state the browser reports a few seconds after the other device has stopped responding, for
+ * example because its page was closed or its Wi-Fi is gone.
+ *
+ * The browser would keep hoping for up to half a minute before it ends the connection by itself.
+ * That is far too long for a game, so the app hangs up right away and the phone calls again.
+ */
+export const lostContact: RTCIceConnectionState = 'disconnected';
+
+/**
  * Creates a "peer", which is this device's telephone: it can call other devices and be called by
  * them. The devices then talk to each other directly, without a server in between.
  *

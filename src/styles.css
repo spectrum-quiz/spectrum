@@ -61,8 +61,12 @@
 
   @keyframes fly-out {
     from {
-      opacity: 1;
+      opacity: 0;
       transform: translateY(-1rem) scaleY(0.2);
+    }
+
+    10% {
+      opacity: 1;
     }
 
     to {

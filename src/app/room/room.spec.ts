@@ -117,6 +117,20 @@ describe('Room and RoomVisit', () => {
     expect(messages.filter(({ message }) => message.type === 'join')).toHaveLength(2);
   });
 
+  it('calls again as soon as the TV stops responding', async () => {
+    await enter();
+    network.peers[1].lines[0].emit('iceStateChanged', 'disconnected');
+    expect(visit.status()).toBe('returning');
+    await vi.advanceTimersByTimeAsync(2001);
+    expect(visit.status()).toBe('inside');
+  });
+
+  it('notices when a phone stops responding', async () => {
+    await enter();
+    network.peers[0].lines[0].emit('iceStateChanged', 'disconnected');
+    expect(departures).toEqual(['anna']);
+  });
+
   it('calls again after the phone was asleep without the player leaving the room', async () => {
     await enter();
     // The dying connection of a sleeping phone is not noticed by anybody.
