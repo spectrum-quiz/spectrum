@@ -25,8 +25,8 @@ rules that all code in this repository follows.
    category.
 
 In a team game, the teams take turns in choosing a category, and so do the members of each team. Everybody
-may press the buzzer at any time. People who arrive late can still join: select **Show QR code** on the TV.
-They become part of the smallest team.
+may press the buzzer at any time. People who arrive late can still join: select the room code in the top
+right corner of the TV to show the QR code. They become part of the smallest team.
 
 No song is played twice in a game, even if it belongs to several categories. The game ends earlier if there
 are no songs left.

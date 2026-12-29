@@ -3,12 +3,23 @@
 >
   @if (quizmaster.quiz() || isPlanningTeams()) {
     <sp-logo />
-    <sp-button class="-me-4" variant="ghost" (activated)="invitationDialog.open()">
-      <span class="text-muted">Room code</span>
-      <span class="font-mono text-xl font-bold tracking-widest text-foreground">
-        {{ room.code() }}
-      </span>
-      <span class="underline underline-offset-4">Show QR code</span>
+    <sp-button
+      variant="secondary"
+      [ariaLabel]="'Room code ' + room.code() + '. Show QR code'"
+      (activated)="invitationDialog.open()"
+    >
+      <span class="hidden font-medium text-muted sm:inline">Room code</span>
+      <span class="font-mono text-xl font-bold tracking-widest text-primary">{{
+        room.code()
+      }}</span>
+      <svg class="ms-1 size-5 text-secondary" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path
+          class="stroke-current stroke-2"
+          stroke-linejoin="round"
+          d="M2 2h5v5H2zM13 2h5v5h-5zM2 13h5v5H2z"
+        />
+        <path class="fill-current" d="M11 11h3v3h-3zM16 11h3v3h-3zM11 16h3v3h-3zM16 16h3v3h-3z" />
+      </svg>
     </sp-button>
   } @else {
     <a class="rounded-lg" routerLink="/"><sp-logo /></a>
