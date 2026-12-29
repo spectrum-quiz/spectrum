@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { ConnectionWarning } from '../../room/connection-warning/connection-warning';
 import { Room } from '../../room/room';
 import { Button } from '../../ui/button/button';
 import { Notice } from '../../ui/notice/notice';
@@ -14,7 +15,7 @@ import { SongbookPicker } from '../songbook-picker/songbook-picker';
  */
 @Component({
   selector: 'app-lobby',
-  imports: [Button, Notice, Panel, QrCode, SongbookPicker, Tag],
+  imports: [Button, ConnectionWarning, Notice, Panel, QrCode, SongbookPicker, Tag],
   templateUrl: './lobby.html',
   styleUrl: './lobby.scss',
 })

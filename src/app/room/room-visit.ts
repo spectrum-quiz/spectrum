@@ -191,6 +191,7 @@ export class RoomVisit {
           this.handleLostCall(peer);
         }
       });
+      line.on('error', () => this.handleLostCall(peer));
       line.on('close', () => this.handleLostCall(peer));
     });
     peer.on('error', (error) => {

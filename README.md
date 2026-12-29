@@ -80,6 +80,8 @@ The app works under any address, so nothing has to be configured if you rename t
 - The TV and the phones talk to each other directly. The free PeerJS service only helps them to find each
   other. Some company and guest networks forbid such direct connections. Use another Wi-Fi or mobile data
   in this case.
+- Some browsers block direct connections completely, for example because of an extension or the settings of a
+  company computer. The app then shows a warning. Use another browser on this device.
 - The app hides the video while the players are guessing. YouTube's terms of service do not allow covering
   its player, so think about this before you use the app for anything beyond a private game night.
 

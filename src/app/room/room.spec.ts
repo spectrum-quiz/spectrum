@@ -93,6 +93,14 @@ describe('Room and RoomVisit', () => {
     expect(visit.problem()).toContain('no room with this code');
   });
 
+  it('gives up at once when the browser cannot connect', async () => {
+    visit.enter({ roomCode: 'NONE', playerId: 'anna', name: 'Anna' });
+    await Promise.resolve();
+    network.peers[1].lines[0].emit('error', { type: 'negotiation-failed' });
+    expect(visit.status()).toBe('outside');
+    expect(visit.problem()).toContain('could not be reached');
+  });
+
   it('gives up when nobody answers', async () => {
     const silentPeer = { on: vi.fn(), destroy: vi.fn() };
     TestBed.resetTestingModule();
