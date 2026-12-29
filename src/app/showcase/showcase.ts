@@ -2,6 +2,7 @@ import { Component, computed, effect, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '../ui/button/button';
 import { Buzzer } from '../ui/buzzer/buzzer';
+import { ChoiceList } from '../ui/choice-list/choice-list';
 import { CountdownRing } from '../ui/countdown-ring/countdown-ring';
 import { Curtain } from '../ui/curtain/curtain';
 import { Dialog } from '../ui/dialog/dialog';
@@ -50,6 +51,7 @@ const ready = {
   imports: [
     Button,
     Buzzer,
+    ChoiceList,
     CountdownRing,
     Curtain,
     Dialog,
@@ -107,6 +109,11 @@ export class Showcase {
   protected readonly selectedGenres = signal<string[]>(['Rock']);
 
   /**
+   * The highlighted box in the sample list of choices.
+   */
+  protected readonly selectedTeam = signal('red');
+
+  /**
    * The message that is currently displayed.
    */
   protected readonly feedback = signal<{
@@ -129,6 +136,16 @@ export class Showcase {
    * All genres that can be switched on.
    */
   protected readonly genres = ['Rock', 'Pop', 'Hip-hop', 'Electronic'];
+
+  /**
+   * The boxes in the sample list of choices. The last one shows how a choice looks that is not
+   * available.
+   */
+  protected readonly teams = [
+    { id: 'red', label: 'Red team', detail: 'Anna and Ben', isAvailable: true },
+    { id: 'blue', label: 'Blue team', detail: 'Cleo', isAvailable: true },
+    { id: 'green', label: 'Green team', detail: 'Full', isAvailable: false },
+  ];
 
   /**
    * All difficulties that can be selected.

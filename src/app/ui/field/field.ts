@@ -1,4 +1,24 @@
-import { Component, ElementRef, booleanAttribute, input, model, viewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  booleanAttribute,
+  computed,
+  input,
+  model,
+  viewChild,
+} from '@angular/core';
+
+/**
+ * CSS classes for the text of each variant.
+ *
+ * `code` shows widely spaced capital letters, which suits short codes. `large` is for names that
+ * have to be readable from a distance, for example on a TV.
+ */
+const fieldVariants = {
+  default: 'text-base sm:text-sm',
+  code: 'font-mono text-base tracking-widest uppercase sm:text-sm',
+  large: 'text-xl font-semibold tracking-tight',
+};
 
 /**
  * A labelled box in which people can type a single line of text. Anything written between the tags,
@@ -46,14 +66,19 @@ export class Field {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   /**
-   * How the text looks. `code` shows widely spaced capital letters, which suits short codes.
+   * How the text looks.
    */
-  readonly variant = input<'default' | 'code'>('default');
+  readonly variant = input<keyof typeof fieldVariants>('default');
 
   /**
    * The typed text. It is updated with every key press.
    */
   readonly value = model('');
+
+  /**
+   * All CSS classes that result from the chosen variant.
+   */
+  protected readonly appearance = computed(() => fieldVariants[this.variant()]);
 
   /**
    * The browser's own text box, which does the actual work.

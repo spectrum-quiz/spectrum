@@ -1,0 +1,50 @@
+<ul class="flex flex-wrap justify-center gap-3 @xl:gap-4">
+  @for (choice of choices(); track choice.id; let index = $index) {
+    <li
+      class="w-full animate-rise @xl:w-[calc(50%-0.5rem)] @4xl:w-[calc(33.333%-0.75rem)]"
+      [style.animation-delay.ms]="index * 60"
+    >
+      @if (displayOnly()) {
+        <div
+          class="flex size-full min-h-18 items-center rounded-2xl border border-border px-5 py-4 @4xl:min-h-28"
+          [class]="choice.isAvailable ? 'bg-raised' : 'bg-surface text-muted'"
+        >
+          <ng-container
+            [ngTemplateOutlet]="description"
+            [ngTemplateOutletContext]="{ $implicit: choice }"
+          />
+        </div>
+      } @else {
+        <button
+          class="flex size-full min-h-18 cursor-pointer items-center rounded-2xl border px-5 py-4 transition-colors hover:border-primary disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-muted @4xl:min-h-28"
+          type="button"
+          [class]="
+            choice.id === selectedId() ? 'border-primary bg-primary/12' : 'border-control bg-raised'
+          "
+          [attr.aria-pressed]="selectedId() === undefined ? null : choice.id === selectedId()"
+          [disabled]="!choice.isAvailable"
+          (click)="chosen.emit(choice.id)"
+        >
+          <ng-container
+            [ngTemplateOutlet]="description"
+            [ngTemplateOutletContext]="{ $implicit: choice }"
+          />
+        </button>
+      }
+    </li>
+  }
+</ul>
+
+<ng-template #description let-choice>
+  <span
+    class="flex w-full min-w-0 text-start"
+    [class]="stacked() ? 'flex-col gap-1' : 'items-center justify-between gap-4'"
+  >
+    <span class="min-w-0 text-lg leading-tight font-semibold wrap-break-word @4xl:text-2xl">
+      {{ choice.label }}
+    </span>
+    <span class="text-sm text-muted" [class]="stacked() ? 'wrap-break-word' : 'shrink-0'">
+      {{ choice.detail }}
+    </span>
+  </span>
+</ng-template>

@@ -2,9 +2,9 @@
 <div class="mt-2 flex gap-2.5">
   <input
     #control
-    class="min-h-11 w-full min-w-0 rounded-lg border border-control bg-canvas px-3 text-base text-foreground placeholder:text-muted disabled:opacity-50 sm:text-sm"
+    class="min-h-11 w-full min-w-0 rounded-lg border border-control bg-canvas px-3 text-foreground placeholder:text-muted disabled:opacity-50"
     type="text"
-    [class]="variant() === 'code' ? 'font-mono tracking-widest uppercase' : ''"
+    [class]="appearance()"
     [id]="controlId()"
     [placeholder]="placeholder()"
     [attr.maxlength]="maxLength()"
