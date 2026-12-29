@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Room } from '../../room/room';
 import { Button } from '../../ui/button/button';
@@ -36,6 +36,14 @@ export class HostPage {
    * Whether the host is creating or changing the teams right now.
    */
   protected readonly isPlanningTeams = signal(false);
+
+  /**
+   * Whether a game is running that is not over yet.
+   */
+  protected readonly isPlaying = computed(() => {
+    const quiz = this.quizmaster.quiz();
+    return quiz !== null && quiz.phase() !== 'finished';
+  });
 
   /**
    * Opens the room right away, so that the players can join as soon as they see the TV.

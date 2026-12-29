@@ -35,7 +35,8 @@ team.
 No song is played twice in a game, even if it belongs to several categories. The game ends earlier if there
 are no songs left.
 
-Everybody counts their own points. If nobody knows a song, select **Nobody knows? Reveal it** on the TV.
+Everybody counts their own points. If nobody knows a song, select **Nobody knows? Reveal it** on the TV. To
+stop early, select **End game** at the top. Everybody then returns to the lobby.
 
 ## Write your own songbook
 

@@ -3,24 +3,29 @@
 >
   @if (quizmaster.quiz() || isPlanningTeams()) {
     <sp-logo />
-    <sp-button
-      variant="secondary"
-      [ariaLabel]="'Room code ' + room.code() + '. Show QR code'"
-      (activated)="invitationDialog.open()"
-    >
-      <span class="hidden font-medium text-muted sm:inline">Room code</span>
-      <span class="font-mono text-xl font-bold tracking-widest text-primary">{{
-        room.code()
-      }}</span>
-      <svg class="ms-1 size-5 text-secondary" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path
-          class="stroke-current stroke-2"
-          stroke-linejoin="round"
-          d="M2 2h5v5H2zM13 2h5v5h-5zM2 13h5v5H2z"
-        />
-        <path class="fill-current" d="M11 11h3v3h-3zM16 11h3v3h-3zM11 16h3v3h-3zM16 16h3v3h-3z" />
-      </svg>
-    </sp-button>
+    <div class="flex items-center gap-3">
+      @if (isPlaying()) {
+        <sp-button variant="ghost" (activated)="farewellDialog.open()">End game</sp-button>
+      }
+      <sp-button
+        variant="secondary"
+        [ariaLabel]="'Room code ' + room.code() + '. Show QR code'"
+        (activated)="invitationDialog.open()"
+      >
+        <span class="hidden font-medium text-muted sm:inline">Room code</span>
+        <span class="font-mono text-xl font-bold tracking-widest text-primary">{{
+          room.code()
+        }}</span>
+        <svg class="ms-1 size-5 text-secondary" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            class="stroke-current stroke-2"
+            stroke-linejoin="round"
+            d="M2 2h5v5H2zM13 2h5v5h-5zM2 13h5v5H2z"
+          />
+          <path class="fill-current" d="M11 11h3v3h-3zM16 11h3v3h-3zM11 16h3v3h-3zM16 16h3v3h-3z" />
+        </svg>
+      </sp-button>
+    </div>
   } @else {
     <a class="rounded-lg" routerLink="/"><sp-logo /></a>
   }
@@ -41,5 +46,17 @@
   <app-invitation />
   <div class="mt-6 text-center">
     <sp-button variant="secondary" (activated)="invitationDialog.close()">Close</sp-button>
+  </div>
+</sp-dialog>
+
+<sp-dialog #farewellDialog labelledBy="farewell-heading">
+  <h2 id="farewell-heading" class="text-2xl font-semibold tracking-tight">End this game?</h2>
+  <p class="mt-3 text-muted">
+    Everybody returns to the lobby. The players, teams and rules stay, but this game cannot be
+    continued.
+  </p>
+  <div class="mt-6 flex flex-wrap justify-end gap-3">
+    <sp-button variant="secondary" (activated)="farewellDialog.close()">Keep playing</sp-button>
+    <sp-button (activated)="farewellDialog.close(); returnToLobby()">End game</sp-button>
   </div>
 </sp-dialog>
