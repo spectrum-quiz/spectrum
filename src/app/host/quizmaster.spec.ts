@@ -23,10 +23,14 @@ describe('Quizmaster', () => {
       providers: [Quizmaster, { provide: Room, useValue: room }],
     });
     quizmaster = TestBed.inject(Quizmaster);
-    const song = { title: 'Song', artist: 'Artist', youtubeVideoId: 'x', startAtSeconds: 0 };
+    const song = { artist: 'Artist', startAtSeconds: 0 };
+    const songs = [
+      { ...song, title: 'Song One', youtubeVideoId: 'video-1' },
+      { ...song, title: 'Song Two', youtubeVideoId: 'video-2' },
+    ];
     quizmaster.songbook.set({
       title: 'Party',
-      categories: [{ name: 'Rock', songs: [song, song] }],
+      categories: [{ name: 'Rock', songs }],
     });
   });
 
@@ -71,7 +75,7 @@ describe('Quizmaster', () => {
 
     vi.advanceTimersByTime(10_000);
     const revealed = announce();
-    expect(revealed.revealedSong?.title).toBe('Song');
+    expect(revealed.revealedSong?.title).toContain('Song');
     expect(revealed.currentPlayer?.name).toBe('Ben');
 
     expect(hear('1', { type: 'continue' }).phase).toBe('revealed');

@@ -272,12 +272,17 @@ export class Quiz {
   }
 
   /**
-   * Draws the next song and gets everything ready for it.
+   * Draws the next song and gets everything ready for it. If the same song is also part of other
+   * categories, it is removed from them, so that nobody hears a song twice.
    *
    * @param deck The deck of the chosen category. It must not be empty.
    */
   private cueSong(deck: SongDeck): void {
-    this.drawnSong.set(deck.draw());
+    const song = deck.draw();
+    if (song) {
+      this.decks.forEach((otherDeck) => otherDeck.remove(song));
+    }
+    this.drawnSong.set(song);
     this.fastestPlayer.set(null);
     this.currentPhase.set('cueing');
   }

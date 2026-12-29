@@ -44,10 +44,10 @@ describe('Stage', () => {
 
     players = new PlayerCircle();
     players.welcome('1', 'Anna');
-    const song = { artist: 'Artist', youtubeVideoId: 'video-id', startAtSeconds: 12 };
+    const song = { artist: 'Artist', startAtSeconds: 12 };
     const songs = [
-      { ...song, title: 'Same Song' },
-      { ...song, title: 'Same Song' },
+      { ...song, title: 'Song One', youtubeVideoId: 'video-1' },
+      { ...song, title: 'Song Two', youtubeVideoId: 'video-2' },
     ];
     quiz = new Quiz({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players, {
       songsPerCategory: 1,
@@ -72,7 +72,10 @@ describe('Stage', () => {
   it('plays, pauses and resumes the music at the right moments', async () => {
     quiz.chooseCategory('Rock');
     await render();
-    expect(video.loadVideoById).toHaveBeenCalledWith({ videoId: 'video-id', startSeconds: 12 });
+    expect(video.loadVideoById).toHaveBeenCalledWith({
+      videoId: quiz.song()?.youtubeVideoId,
+      startSeconds: 12,
+    });
     expect(quiz.phase()).toBe('cueing');
 
     youtubeEvents['onStateChange']({ data: PlayerState.PLAYING });
@@ -83,12 +86,12 @@ describe('Stage', () => {
     await render();
     expect(video.pauseVideo).toHaveBeenCalledTimes(1);
     expect(element.textContent).toContain('Anna, what is it?');
-    expect(element.textContent).not.toContain('Same Song');
+    expect(element.textContent).not.toContain(quiz.song()?.title);
 
     quiz.reveal();
     await render();
     expect(video.playVideo).toHaveBeenCalledTimes(1);
-    expect(element.querySelector('app-answer-reveal h1')?.textContent).toContain('Same');
+    expect(element.querySelector('app-answer-reveal h1')?.textContent).toContain('Song');
   });
 
   it('reveals the answer when the song is over', async () => {

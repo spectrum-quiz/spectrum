@@ -1,6 +1,6 @@
 import { computed, signal } from '@angular/core';
 import { Category } from '../songbook/category';
-import { Song } from '../songbook/song';
+import { Song, isSameSong } from '../songbook/song';
 import { shuffle } from './shuffle';
 
 /**
@@ -26,13 +26,16 @@ export class SongDeck {
   readonly songsLeft = computed(() => this.cards().length);
 
   /**
-   * Builds a freshly shuffled deck.
+   * Builds a freshly shuffled deck. A song that is listed several times becomes only one card.
    *
    * @param category The category whose songs become the cards.
    */
   constructor(category: Category) {
     this.name = category.name;
-    this.cards.set(shuffle(category.songs));
+    const songs = category.songs.filter(
+      (song, index, all) => all.findIndex((candidate) => isSameSong(candidate, song)) === index,
+    );
+    this.cards.set(shuffle(songs));
   }
 
   /**
@@ -44,5 +47,15 @@ export class SongDeck {
     const song = this.cards().at(-1) ?? null;
     this.cards.update((cards) => cards.slice(0, -1));
     return song;
+  }
+
+  /**
+   * Takes a song out of the deck, no matter where it is. Nothing happens if the deck does not
+   * contain it.
+   *
+   * @param song The song that must not be drawn anymore.
+   */
+  remove(song: Song): void {
+    this.cards.update((cards) => cards.filter((card) => !isSameSong(card, song)));
   }
 }

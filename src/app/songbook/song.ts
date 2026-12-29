@@ -36,3 +36,17 @@ export interface Song {
    */
   readonly album?: string;
 }
+
+/**
+ * Tells whether two entries of a songbook are the same song. Authors may list a song in several
+ * categories, sometimes even with different videos.
+ *
+ * @param one The first song.
+ * @param other The second song.
+ * @returns `true` if both have the same video, or the same title and artist. Capital letters make
+ *   no difference.
+ */
+export function isSameSong(one: Song, other: Song): boolean {
+  const describe = ({ title, artist }: Song) => `${title}\n${artist}`.toLowerCase();
+  return one.youtubeVideoId === other.youtubeVideoId || describe(one) === describe(other);
+}

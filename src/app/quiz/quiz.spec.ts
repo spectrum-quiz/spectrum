@@ -28,7 +28,7 @@ describe('Quiz', () => {
    * Creates a song that differs from others only by its title.
    */
   function createSong(title: string): Song {
-    return { title, artist: 'Artist', youtubeVideoId: 'djV11Xbc914', startAtSeconds: 0 };
+    return { title, artist: 'Artist', youtubeVideoId: `video-${title}`, startAtSeconds: 0 };
   }
 
   beforeEach(() => {
@@ -97,6 +97,18 @@ describe('Quiz', () => {
   it('plays every song once and then finishes', () => {
     const titles = [playRound('Rock'), playRound('Rock'), playRound('Pop')];
     expect(titles.sort()).toEqual(['A', 'B', 'C']);
+    expect(quiz.phase()).toBe('finished');
+  });
+
+  it('never plays a song twice, even if it belongs to several categories', () => {
+    const [a, b] = [createSong('A'), createSong('B')];
+    const categories = [
+      { name: 'Rock', songs: [a] },
+      { name: 'Party', songs: [a, b] },
+    ];
+    const rules = { songsPerCategory: 1, answerSeconds };
+    quiz = new Quiz({ title: 'Party', categories }, players, rules);
+    expect([playRound('Rock'), playRound('Party')]).toEqual(['A', 'B']);
     expect(quiz.phase()).toBe('finished');
   });
 
