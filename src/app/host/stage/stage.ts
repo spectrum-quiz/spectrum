@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
-import { Quiz, answerSeconds } from '../../quiz/quiz';
+import { Quiz } from '../../quiz/quiz';
 import { Button } from '../../ui/button/button';
 import { CountdownRing } from '../../ui/countdown-ring/countdown-ring';
 import { Curtain } from '../../ui/curtain/curtain';
@@ -84,12 +84,6 @@ export class Stage {
         return 'There are no songs left';
     }
   });
-
-  /**
-   * Number of seconds a player has to answer. The countdown ring is completely filled at this
-   * value.
-   */
-  protected readonly answerSeconds = answerSeconds;
 
   /**
    * Makes the jukebox follow the quiz. A new song has to be inserted even if the step stays the

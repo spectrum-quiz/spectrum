@@ -45,16 +45,6 @@ export class Lobby {
   );
 
   /**
-   * Explains what the selected number of songs per category means for the game.
-   */
-  protected readonly songsPerCategoryHint = computed(() => {
-    const songs = this.quizmaster.songsPerCategory();
-    return songs === 1
-      ? 'The next player chooses a category after every song.'
-      : `The next player chooses a category after ${songs} songs, or earlier if the category runs out.`;
-  });
-
-  /**
    * Tells the host what is still missing before the game can start.
    */
   protected readonly hint = computed(() => {

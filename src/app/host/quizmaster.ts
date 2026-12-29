@@ -1,4 +1,4 @@
-import { Injectable, computed, effect, inject, linkedSignal, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Player } from '../quiz/player';
 import { PlayerCircle } from '../quiz/player-circle';
@@ -33,22 +33,16 @@ export class Quizmaster {
   readonly songbook = signal<Songbook | null>(null);
 
   /**
-   * Number of songs in the largest category of the songbook. It makes no sense to play more songs
-   * in a row.
+   * How many songs are played in a row before the next player chooses a category. The host can
+   * change it before the quiz starts.
    */
-  readonly largestCategorySize = computed(() =>
-    Math.max(1, ...(this.songbook()?.categories.map(({ songs }) => songs.length) ?? [])),
-  );
+  readonly songsPerCategory = signal(1);
 
   /**
-   * How many songs are played in a row before the next player chooses a category. The host can
-   * change it before the quiz starts. It is lowered automatically if the songbook does not have
-   * enough songs.
+   * Number of seconds a player has to say the answer after pressing the buzzer. The host can change
+   * it before the quiz starts.
    */
-  readonly songsPerCategory = linkedSignal<number, number>({
-    source: this.largestCategorySize,
-    computation: (largestSize, previous) => Math.min(previous?.value ?? 1, largestSize),
-  });
+  readonly answerSeconds = signal(10);
 
   /**
    * The running quiz as a changeable value. Only the quizmaster may change it.
@@ -77,6 +71,7 @@ export class Quizmaster {
       currentPlayer: this.summarize(quiz?.currentPlayer()),
       answeringPlayer: this.summarize(quiz?.answeringPlayer()),
       secondsLeft: quiz?.secondsLeft() ?? 0,
+      answerSeconds: quiz?.rules.answerSeconds ?? 0,
       categories: quiz?.categories() ?? [],
       nextStep: quiz?.nextStep() ?? 'category',
       revealedSong: quiz?.phase() === 'revealed' ? quiz.song() : null,
@@ -102,7 +97,11 @@ export class Quizmaster {
   startQuiz(): void {
     const songbook = this.songbook();
     if (songbook && this.isReady()) {
-      this.runningQuiz.set(new Quiz(songbook, this.players, this.songsPerCategory()));
+      const rules = {
+        songsPerCategory: this.songsPerCategory(),
+        answerSeconds: this.answerSeconds(),
+      };
+      this.runningQuiz.set(new Quiz(songbook, this.players, rules));
     }
   }
 

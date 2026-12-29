@@ -1,8 +1,9 @@
 import { Song } from '../songbook/song';
 import { PlayerCircle } from './player-circle';
-import { Quiz, answerSeconds } from './quiz';
+import { Quiz } from './quiz';
 
 describe('Quiz', () => {
+  const answerSeconds = 15;
   let players: PlayerCircle;
   let quiz: Quiz;
 
@@ -19,7 +20,7 @@ describe('Quiz', () => {
         ],
       },
       players,
-      songsPerCategory,
+      { songsPerCategory, answerSeconds },
     );
   }
 

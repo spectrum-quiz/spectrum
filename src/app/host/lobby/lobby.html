@@ -38,22 +38,41 @@
     </div>
   </sp-panel>
 
-  <div class="flex min-w-0 flex-col gap-5">
+  <div class="flex min-w-0 flex-col gap-4">
     <sp-panel labelledBy="songbook-heading">
-      <h2 id="songbook-heading" class="mb-4 text-xl font-semibold tracking-tight">Songbook</h2>
+      <h2 id="songbook-heading" class="mb-3 text-xl font-semibold tracking-tight">Songbook</h2>
       <app-songbook-picker [(songbook)]="quizmaster.songbook" />
-      @if (quizmaster.largestCategorySize() > 1) {
-        <div class="mt-5 border-t border-border pt-5">
-          <sp-slider
-            label="Songs per category"
-            [min]="1"
-            [max]="quizmaster.largestCategorySize()"
-            [(value)]="quizmaster.songsPerCategory"
-          />
-          <p class="mt-1 text-sm text-muted">{{ songsPerCategoryHint() }}</p>
-        </div>
-      }
     </sp-panel>
+
+    @if (quizmaster.songbook()) {
+      <sp-panel labelledBy="rules-heading">
+        <h2 id="rules-heading" class="mb-3 text-xl font-semibold tracking-tight">Rules</h2>
+        <div class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          <div>
+            <sp-slider
+              label="Songs per category"
+              [min]="1"
+              [max]="25"
+              [(value)]="quizmaster.songsPerCategory"
+            />
+            <p class="mt-1 text-sm text-muted">
+              Then the next player chooses. Small categories end earlier.
+            </p>
+          </div>
+          <div>
+            <sp-slider
+              label="Time to answer"
+              unit=" s"
+              [min]="5"
+              [max]="30"
+              [step]="5"
+              [(value)]="quizmaster.answerSeconds"
+            />
+            <p class="mt-1 text-sm text-muted">Then the TV shows the answer.</p>
+          </div>
+        </div>
+      </sp-panel>
+    }
 
     <sp-panel class="flex-1" labelledBy="players-heading">
       <h2 id="players-heading" class="text-xl font-semibold tracking-tight">
@@ -70,7 +89,7 @@
         }
       </div>
       <div
-        class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5"
+        class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
       >
         <p class="text-sm text-muted">{{ hint() }}</p>
         <sp-button [disabled]="!quizmaster.isReady()" (activated)="quizmaster.startQuiz()">

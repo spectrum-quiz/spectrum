@@ -47,6 +47,12 @@ export interface GameSnapshot {
   readonly secondsLeft: number;
 
   /**
+   * Seconds a player gets for the answer in total. The countdown on the phone is completely filled
+   * at this value. Zero before the game has started.
+   */
+  readonly answerSeconds: number;
+
+  /**
    * All categories of the game, including used-up ones.
    */
   readonly categories: readonly CategorySummary[];

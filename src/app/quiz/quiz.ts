@@ -3,14 +3,10 @@ import { Song } from '../songbook/song';
 import { Songbook } from '../songbook/songbook';
 import { CategorySummary } from './category-summary';
 import { Countdown } from './countdown';
+import { HouseRules } from './house-rules';
 import { Player } from './player';
 import { PlayerCircle } from './player-circle';
 import { SongDeck } from './song-deck';
-
-/**
- * Number of seconds a player has to say the answer after pressing the buzzer.
- */
-export const answerSeconds = 10;
 
 /**
  * The steps of the game. A player chooses a category, and then one or more songs from it are
@@ -111,7 +107,7 @@ export class Quiz {
    * the host has asked for if the category does not have enough songs left.
    */
   readonly songCount = computed(() =>
-    Math.min(this.songsPerCategory, this.songNumber() + (this.drawnFrom()?.songsLeft() ?? 0)),
+    Math.min(this.rules.songsPerCategory, this.songNumber() + (this.drawnFrom()?.songsLeft() ?? 0)),
   );
 
   /**
@@ -152,13 +148,12 @@ export class Quiz {
    *
    * @param songbook The categories and songs to play with.
    * @param players The people who take part.
-   * @param songsPerCategory How many songs are played in a row before the next player chooses a
-   *   category.
+   * @param rules What the group has agreed on for this game.
    */
   constructor(
     songbook: Songbook,
     private readonly players: PlayerCircle,
-    private readonly songsPerCategory: number,
+    readonly rules: HouseRules,
   ) {
     this.decks = songbook.categories.map((category) => new SongDeck(category));
     this.players.passTurn();
@@ -196,7 +191,8 @@ export class Quiz {
 
   /**
    * Handles a press of the buzzer. Only the first press while the music plays counts. That player
-   * then has {@link answerSeconds} seconds before the answer is revealed automatically.
+   * then has as many seconds as the {@link rules} allow before the answer is revealed
+   * automatically.
    *
    * @param player The person who pressed the buzzer.
    */
@@ -207,7 +203,7 @@ export class Quiz {
 
     this.fastestPlayer.set(player);
     this.currentPhase.set('answering');
-    this.answerTimer.start(answerSeconds, () => this.reveal());
+    this.answerTimer.start(this.rules.answerSeconds, () => this.reveal());
   }
 
   /**

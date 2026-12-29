@@ -15,6 +15,7 @@ describe('Handset', () => {
       currentPlayer: anna,
       answeringPlayer: null,
       secondsLeft: 0,
+      answerSeconds: 10,
       categories: [
         { name: 'Rock', songsLeft: 2 },
         { name: 'Pop', songsLeft: 0 },

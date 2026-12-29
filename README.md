@@ -9,14 +9,14 @@ rules that all code in this repository follows.
 ## How a game works
 
 1. Open the app on the TV (or on a computer connected to it) and select **Host a game**.
-2. Upload a songbook or use the sample. Then choose how many songs are played per category before the next
-   player chooses a new one.
+2. Upload a songbook or use the sample. Then set the rules: how many songs are played before the next player
+   chooses a new category (up to 25), and how much time there is to answer (5 to 30 seconds).
 3. All players scan the QR code with their phones, or open the app and type in the room code. Everybody
    enters a name.
 4. Select **Start game** on the TV.
 5. The first player chooses a category on their phone. The TV plays a random song from it.
-6. Whoever knows the song presses the buzzer. The music pauses and the player has 10 seconds to say the
-   answer out loud.
+6. Whoever knows the song presses the buzzer. The music pauses and the player has to say the answer
+   out loud before the time is up.
 7. The TV reveals the song. Either another song from the same category follows, or the next player chooses a
    category.
 

@@ -49,7 +49,10 @@ describe('Stage', () => {
       { ...song, title: 'Same Song' },
       { ...song, title: 'Same Song' },
     ];
-    quiz = new Quiz({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players, 1);
+    quiz = new Quiz({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players, {
+      songsPerCategory: 1,
+      answerSeconds: 10,
+    });
 
     const fixture = TestBed.createComponent(Stage);
     fixture.componentRef.setInput('quiz', quiz);

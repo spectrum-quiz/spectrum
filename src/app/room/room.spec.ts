@@ -18,6 +18,7 @@ describe('Room and RoomVisit', () => {
     currentPlayer: null,
     answeringPlayer: null,
     secondsLeft: 0,
+    answerSeconds: 0,
     categories: [],
     nextStep: 'category',
     revealedSong: null,

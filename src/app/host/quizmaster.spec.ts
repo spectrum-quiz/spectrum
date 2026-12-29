@@ -88,12 +88,18 @@ describe('Quizmaster', () => {
     expect(quizmaster.isReady()).toBe(false);
   });
 
-  it('lowers the number of songs per category if the songbook is too small', () => {
-    const [{ songs }] = quizmaster.songbook()!.categories;
-    expect(quizmaster.songsPerCategory()).toBe(1);
-    quizmaster.songsPerCategory.set(2);
-    quizmaster.songbook.set({ title: 'Small', categories: [{ name: 'Pop', songs: [songs[0]] }] });
-    expect(quizmaster.songsPerCategory()).toBe(1);
+  it('gives the players as much time to answer as the host wants', () => {
+    hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    quizmaster.answerSeconds.set(20);
+    quizmaster.startQuiz();
+    hear('1', { type: 'choose-category', category: 'Rock' });
+    quizmaster.quiz()?.startListening();
+    expect(hear('1', { type: 'buzz' })).toMatchObject({ secondsLeft: 20, answerSeconds: 20 });
+
+    vi.advanceTimersByTime(19_000);
+    expect(announce().phase).toBe('answering');
+    vi.advanceTimersByTime(1000);
+    expect(announce().phase).toBe('revealed');
   });
 
   it('plays as many songs per category as the host wants', () => {

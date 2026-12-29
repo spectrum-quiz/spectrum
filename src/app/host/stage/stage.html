@@ -67,7 +67,7 @@
               <sp-countdown-ring
                 class="w-36 lg:w-52"
                 [secondsLeft]="quiz().secondsLeft()"
-                [totalSeconds]="answerSeconds"
+                [totalSeconds]="quiz().rules.answerSeconds"
               />
             </div>
           } @else {

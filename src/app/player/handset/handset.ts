@@ -1,6 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
-import { answerSeconds } from '../../quiz/quiz';
 import { GameSnapshot } from '../../room/game-snapshot';
 import { Button } from '../../ui/button/button';
 import { Buzzer } from '../../ui/buzzer/buzzer';
@@ -86,10 +85,4 @@ export class Handset {
         return 'There are no songs left.';
     }
   });
-
-  /**
-   * Number of seconds a player has to answer. The countdown ring is completely filled at this
-   * value.
-   */
-  protected readonly answerSeconds = answerSeconds;
 }
