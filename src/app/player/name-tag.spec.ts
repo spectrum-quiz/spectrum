@@ -23,6 +23,7 @@ describe('NameTag', () => {
       return controller.signal;
     });
     sessionStorage.clear();
+    localStorage.clear();
   });
 
   afterEach(() => {
@@ -60,6 +61,22 @@ describe('NameTag', () => {
     const id = await confirmId(openTab());
     setTimeout(() => reservations.clear(), 20);
     expect(await confirmId(openTab())).toBe(id);
+  });
+
+  it('keeps its own name when somebody else joins in another tab', () => {
+    const annasTab = openTab();
+    annasTab.writeName('Anna');
+    sessionStorage.clear();
+    const bensTab = openTab();
+    expect(bensTab.name()).toBe('Anna');
+    bensTab.writeName('Ben');
+    expect([annasTab.name(), bensTab.name()]).toEqual(['Anna', 'Ben']);
+  });
+
+  it('remembers the name of the tab when the page is reloaded', () => {
+    openTab().writeName('Anna');
+    localStorage.setItem('spectrum-player-name', 'Ben');
+    expect(openTab().name()).toBe('Anna');
   });
 
   it('works in browsers that do not support reservations', async () => {

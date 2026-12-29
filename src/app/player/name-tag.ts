@@ -51,6 +51,17 @@ export class NameTag {
   readonly id = this.currentId.asReadonly();
 
   /**
+   * The name as a changeable value. Only the name tag itself may change it.
+   */
+  private readonly currentName = signal(this.recallName());
+
+  /**
+   * Name of the player. Before the player has entered one, it is the name that was used the last
+   * time on this device, or an empty text if there is none.
+   */
+  readonly name = this.currentName.asReadonly();
+
+  /**
    * The search for an id that no other browser tab uses. It starts as soon as the page is opened,
    * so that it is usually over before the player has filled in the form.
    */
@@ -68,21 +79,29 @@ export class NameTag {
   }
 
   /**
-   * Reads the name the player used the last time.
+   * Writes a name on the tag and remembers it, so that the player does not have to type it again
+   * next time.
    *
-   * @returns The name, or an empty text if the player is here for the first time.
+   * All browser tabs share one memory, the `localStorage`. If several people play in different tabs
+   * of the same browser, it only contains the name of the last one. The name is therefore also kept
+   * in the memory of this tab.
+   *
+   * @param name The name of the player.
    */
-  readName(): string {
-    return this.window.localStorage.getItem(nameEntry) ?? '';
+  writeName(name: string): void {
+    this.currentName.set(name);
+    this.window.sessionStorage.setItem(nameEntry, name);
+    this.window.localStorage.setItem(nameEntry, name);
   }
 
   /**
-   * Remembers the name of the player, so that they do not have to type it again next time.
+   * Looks up which name was used in this tab, or else on this device.
    *
-   * @param name The name to remember.
+   * @returns The name, or an empty text if nobody has entered one yet.
    */
-  writeName(name: string): void {
-    this.window.localStorage.setItem(nameEntry, name);
+  private recallName(): string {
+    const { sessionStorage, localStorage } = this.window;
+    return sessionStorage.getItem(nameEntry) ?? localStorage.getItem(nameEntry) ?? '';
   }
 
   /**

@@ -1,6 +1,6 @@
 <header class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-4">
   @if (visit.snapshot()) {
-    <p class="min-w-0 truncate font-semibold">{{ nameTag.readName() }}</p>
+    <p class="min-w-0 truncate font-semibold">{{ nameTag.name() }}</p>
     <sp-button class="-me-3" variant="ghost" size="compact" (activated)="leave()">
       Leave
     </sp-button>
@@ -34,7 +34,7 @@
       <app-connection-warning class="mb-5" />
       <app-join-form
         [initialRoomCode]="room()"
-        [initialName]="nameTag.readName()"
+        [initialName]="nameTag.name()"
         [busy]="visit.status() === 'entering'"
         [problem]="visit.problem()"
         (submitted)="join($event)"
