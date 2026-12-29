@@ -75,13 +75,28 @@ from the same category instead.
 
 The app works under any address, so nothing has to be configured if you rename the repository.
 
+## Add a relay server
+
+A relay server passes messages on if the TV and a phone cannot reach each other directly. Without one,
+players in such networks see the message "This phone cannot connect to the TV". You need an account with a
+provider, for example [Metered](https://www.metered.ca/stun-turn), which has a free plan.
+
+1. Create an account and let the provider generate a TURN credential. Choose one that does not expire.
+2. Copy the list of servers, which is often called "ICE servers", into
+   [`src/app/room/relay-servers.ts`](src/app/room/relay-servers.ts).
+3. Push the change to `main`.
+
+Everybody who opens the app can read this user name and password and could use up your free allowance.
+Do not store payment details with the provider, and create a new credential if that ever happens.
+
 ## Good to know
 
 - The TV runs the whole game. Reloading its page ends the game and creates a new room.
 - Phones may lose their connection or be reloaded at any time. They get their place in the game back.
 - The TV and the phones talk to each other directly. The free PeerJS service only helps them to find each
-  other. Some company and guest networks forbid such direct connections. Use another Wi-Fi or mobile data
-  in this case.
+  other. This works best if all devices are in the same Wi-Fi. There often is no direct way if a phone uses
+  mobile data, if the TV is online through the hotspot of a phone, or in the Wi-Fi of a company or hotel.
+  [Add a relay server](#add-a-relay-server) if you want to play there.
 - Some browsers block direct connections completely, for example because of an extension or the settings of a
   company computer. The app then shows a warning. Use another browser on this device.
 - The app hides the video while the players are guessing. YouTube's terms of service do not allow covering

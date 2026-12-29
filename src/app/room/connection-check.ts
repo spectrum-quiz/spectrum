@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { util } from 'peerjs';
+import { connectionSettings } from './connection-settings';
 
 /**
  * Finds out whether this browser is able to talk directly to other devices.
@@ -39,7 +39,7 @@ export class ConnectionCheck {
       return;
     }
 
-    const connection = new RTCPeerConnection(util.defaultConfig);
+    const connection = new RTCPeerConnection(connectionSettings);
     connection.addEventListener('icecandidate', ({ candidate }) => {
       // The browser reports one address after the other, and `null` once there are no more. Firefox also
       // reports an empty address shortly before the end, which does not count.

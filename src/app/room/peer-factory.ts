@@ -1,12 +1,15 @@
 import { InjectionToken } from '@angular/core';
 import { Peer } from 'peerjs';
+import { connectionSettings } from './connection-settings';
 
 /**
  * The state the browser reports a few seconds after the other device has stopped responding, for
  * example because its page was closed or its Wi-Fi is gone.
  *
  * The browser would keep hoping for up to half a minute before it ends the connection by itself.
- * That is far too long for a game, so the app hangs up right away and the phone calls again.
+ * That is far too long for a game, so the app hangs up right away and the phone calls again. This
+ * only makes sense once both devices have been connected. Before that, the browser may still find a
+ * way.
  */
 export const lostContact: RTCIceConnectionState = 'disconnected';
 
@@ -25,5 +28,8 @@ export type PeerFactory = (address?: string) => Peer;
  */
 export const peerFactory = new InjectionToken<PeerFactory>('peerFactory', {
   providedIn: 'root',
-  factory: () => (address) => (address ? new Peer(address) : new Peer()),
+  factory: () => (address) => {
+    const options = { config: connectionSettings };
+    return address ? new Peer(address, options) : new Peer(options);
+  },
 });
