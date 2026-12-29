@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { createRandomText } from '../room/random-text';
 
 /**
@@ -11,6 +11,12 @@ const idCharacters = 'abcdefghijklmnopqrstuvwxyz0123456789';
  * same.
  */
 const idLength = 20;
+
+/**
+ * Milliseconds to wait until an id becomes free. After a page was reloaded, it takes a moment until
+ * the browser has cleaned up the old page and cancelled its reservation.
+ */
+const reservationTimeout = 2000;
 
 /**
  * Name of the entry in the browser's memory that contains the id of the player.
@@ -34,10 +40,32 @@ export class NameTag {
   private readonly window = inject(DOCUMENT).defaultView!;
 
   /**
+   * The id as a changeable value. Only the name tag itself may change it.
+   */
+  private readonly currentId = signal(this.readOrCreateId());
+
+  /**
    * Unique text that identifies the player. It stays the same until the browser tab is closed, so a
    * player who reloads the page during a game gets their seat back.
    */
-  readonly id = this.readOrCreateId();
+  readonly id = this.currentId.asReadonly();
+
+  /**
+   * The search for an id that no other browser tab uses. It starts as soon as the page is opened,
+   * so that it is usually over before the player has filled in the form.
+   */
+  private readonly reservation = this.reserveId();
+
+  /**
+   * Waits until it is certain that no other browser tab uses the same id. The {@link id} may change
+   * until then, so call this before the player enters a room.
+   *
+   * @returns The final id of the player.
+   */
+  async confirmId(): Promise<string> {
+    await this.reservation;
+    return this.id();
+  }
 
   /**
    * Reads the name the player used the last time.
@@ -63,9 +91,56 @@ export class NameTag {
    * @returns The id.
    */
   private readOrCreateId(): string {
-    const memory = this.window.sessionStorage;
-    const id = memory.getItem(idEntry) ?? createRandomText(idCharacters, idLength);
-    memory.setItem(idEntry, id);
+    return this.window.sessionStorage.getItem(idEntry) ?? this.createId();
+  }
+
+  /**
+   * Makes up a new id and remembers it.
+   *
+   * @returns The new id.
+   */
+  private createId(): string {
+    const id = createRandomText(idCharacters, idLength);
+    this.window.sessionStorage.setItem(idEntry, id);
     return id;
+  }
+
+  /**
+   * Reserves the id of the player and replaces it if another browser tab already uses it.
+   *
+   * When somebody duplicates a tab, the browser copies its memory including the id. Both tabs would
+   * then claim to be the same player and push each other out of the room again and again. The tab
+   * that comes second therefore gets a new id.
+   */
+  private async reserveId(): Promise<void> {
+    while (!(await this.tryToReserve(this.id()))) {
+      this.currentId.set(this.createId());
+    }
+  }
+
+  /**
+   * Reserves an id for this browser tab. The browser cancels the reservation when the tab is
+   * closed.
+   *
+   * @param id The id to reserve.
+   * @returns Whether it worked. It fails if another tab keeps the same id reserved. Browsers that
+   *   do not support reservations always agree.
+   */
+  private tryToReserve(id: string): Promise<boolean> {
+    const locks: LockManager | undefined = this.window.navigator.locks;
+    if (!locks) {
+      return Promise.resolve(true);
+    }
+
+    return new Promise((resolve) => {
+      const signal = AbortSignal.timeout(reservationTimeout);
+      locks
+        .request(id, { signal }, () => {
+          resolve(true);
+          // The browser keeps the reservation until this promise is fulfilled, which never happens.
+          return new Promise<void>(() => undefined);
+        })
+        .catch(() => resolve(false));
+    });
   }
 }

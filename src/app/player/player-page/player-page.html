@@ -21,7 +21,7 @@
       [class.opacity-40]="isReturning()"
       [inert]="isReturning()"
       [snapshot]="snapshot"
-      [playerId]="nameTag.id"
+      [playerId]="nameTag.id()"
       (buzzed)="buzz()"
       (categoryChosen)="say({ type: 'choose-category', category: $event })"
       (continued)="say({ type: 'continue' })"
@@ -29,6 +29,7 @@
   } @else {
     <div class="my-auto">
       <h1 class="mb-7 text-4xl font-bold tracking-tight">Join the game</h1>
+      <app-connection-warning class="mb-5" />
       <app-join-form
         [initialRoomCode]="room()"
         [initialName]="nameTag.readName()"

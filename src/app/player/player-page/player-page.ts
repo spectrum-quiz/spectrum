@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { ConnectionWarning } from '../../room/connection-warning/connection-warning';
 import { PlayerMessage } from '../../room/player-message';
 import { tidyRoomCode } from '../../room/room-code';
 import { RoomVisit } from '../../room/room-visit';
@@ -21,7 +22,7 @@ const buzzVibration = 80;
  */
 @Component({
   selector: 'app-player-page',
-  imports: [Button, Handset, JoinForm, Logo, RouterLink],
+  imports: [Button, ConnectionWarning, Handset, JoinForm, Logo, RouterLink],
   providers: [RoomVisit, ScreenLight],
   templateUrl: './player-page.html',
   styleUrl: './player-page.scss',
@@ -64,10 +65,10 @@ export class PlayerPage {
    *
    * @param request What the player has filled in.
    */
-  protected join({ roomCode, name }: JoinRequest): void {
+  protected async join({ roomCode, name }: JoinRequest): Promise<void> {
     this.nameTag.writeName(name);
     this.screenLight.keepOn();
-    this.visit.enter({ roomCode, playerId: this.nameTag.id, name });
+    this.visit.enter({ roomCode, playerId: await this.nameTag.confirmId(), name });
     void this.router.navigate([], { queryParams: { room: roomCode }, replaceUrl: true });
   }
 
