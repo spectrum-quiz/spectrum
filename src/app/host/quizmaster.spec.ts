@@ -60,6 +60,14 @@ describe('Quizmaster', () => {
     expect(announce().phase).toBe('choosing');
   });
 
+  it('starts only once after a double click, so that the first player keeps the turn', () => {
+    hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    hear('2', { type: 'join', playerId: '2', name: 'Ben' });
+    quizmaster.startQuiz();
+    quizmaster.startQuiz();
+    expect(announce().currentPlayer?.name).toBe('Anna');
+  });
+
   it('leads the players through a round without giving away the answer', () => {
     hear('1', { type: 'join', playerId: '1', name: 'Anna' });
     hear('2', { type: 'join', playerId: '2', name: 'Ben' });

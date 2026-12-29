@@ -105,11 +105,12 @@ export class Quizmaster {
   }
 
   /**
-   * Starts a new quiz with the selected songbook. Nothing happens if something is still missing.
+   * Starts a new quiz with the selected songbook. Nothing happens if something is still missing or
+   * if a quiz is already running, for example because somebody has double-clicked the button.
    */
   startQuiz(): void {
     const songbook = this.songbook();
-    if (songbook && this.isReady()) {
+    if (songbook && this.isReady() && !this.quiz()) {
       const rules = {
         rounds: this.rounds(),
         songsPerCategory: this.songsPerCategory(),
