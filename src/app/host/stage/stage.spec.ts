@@ -95,6 +95,17 @@ describe('Stage', () => {
     expect(element.querySelector('app-answer-reveal h1')?.textContent).toContain('Song');
   });
 
+  it('shows the categories, but leaves the choice to the player', async () => {
+    const buttons = Array.from(element.querySelectorAll('button'), (button) => button.textContent);
+    expect(element.textContent).toContain('Rock');
+    expect(buttons.join()).not.toContain('Rock');
+    expect(element.textContent).toContain('Tap it on your phone.');
+
+    players.find('1')?.leave();
+    await render();
+    expect(element.textContent).toContain('Your phone is not connected');
+  });
+
   it('reveals the answer when the song is over', async () => {
     quiz.chooseCategory('Rock');
     await render();

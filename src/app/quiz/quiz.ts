@@ -144,6 +144,13 @@ export class Quiz {
   readonly currentPlayer = computed(() => this.players.currentPlayer());
 
   /**
+   * Whether there is anybody else who could choose a category instead of the {@link currentPlayer}.
+   */
+  readonly canSkipPlayer = computed(() =>
+    this.players.presentPlayers().some((player) => player !== this.currentPlayer()),
+  );
+
+  /**
    * All categories of the game, including used-up ones, and how many songs each of them has left.
    */
   readonly categories = computed<readonly CategorySummary[]>(() =>
@@ -199,6 +206,16 @@ export class Quiz {
     this.drawnFrom.set(deck);
     this.currentSongNumber.set(1);
     this.cueSong(deck);
+  }
+
+  /**
+   * Lets the next player choose a category instead of the current one, for example because the
+   * battery of a phone is empty. Works only while a category is being chosen.
+   */
+  skipPlayer(): void {
+    if (this.phase() === 'choosing') {
+      this.players.passTurn();
+    }
   }
 
   /**

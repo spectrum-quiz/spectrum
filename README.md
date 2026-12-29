@@ -17,7 +17,8 @@ rules that all code in this repository follows.
    enters a name.
 4. If you want to play in teams, select **Make teams**. The app forms random teams. Shuffle them again, or
    select a player to move them to the next team. Then select **Start game**.
-5. The first player chooses a category on their phone. The TV plays a random song from it.
+5. The first player chooses a category on their phone. The TV plays a random song from it. If somebody cannot
+   choose, for example because their battery is empty, select **Let the next player choose** on the TV.
 6. Whoever knows the song presses the buzzer. The music pauses and the player has to say the answer
    out loud before the time is up.
 7. The TV reveals the song. Either another song from the same category follows, or the next player chooses a

@@ -108,6 +108,18 @@ describe('Quiz', () => {
     expect(quiz.currentPlayer()?.name()).toBe('Anna');
   });
 
+  it('lets the next player choose if somebody cannot', () => {
+    expect(quiz.canSkipPlayer()).toBe(true);
+    quiz.skipPlayer();
+    expect(quiz.currentPlayer()?.name()).toBe('Ben');
+    quiz.chooseCategory('Rock');
+    quiz.skipPlayer();
+    expect(quiz.currentPlayer()?.name()).toBe('Ben');
+
+    players.find('1')?.leave();
+    expect(quiz.canSkipPlayer()).toBe(false);
+  });
+
   it('plays every song once and then finishes', () => {
     const titles = [playRound('Rock'), playRound('Rock'), playRound('Pop')];
     expect(titles.sort()).toEqual(['A', 'B', 'C']);

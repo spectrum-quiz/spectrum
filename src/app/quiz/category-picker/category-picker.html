@@ -1,32 +1,51 @@
-<ul class="flex flex-wrap justify-center gap-3 sm:gap-4">
+<ul class="flex flex-wrap justify-center gap-3 @xl:gap-4">
   @for (category of categories(); track category.name; let index = $index) {
     <li
-      class="w-full animate-rise sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)]"
+      class="w-full animate-rise @xl:w-[calc(50%-0.5rem)] @4xl:w-[calc(33.333%-0.75rem)]"
       [style.animation-delay.ms]="index * 60"
     >
-      <button
-        class="flex size-full min-h-18 cursor-pointer items-center justify-between gap-4 rounded-2xl border border-control bg-raised px-5 py-4 text-start transition-colors hover:border-primary hover:bg-primary/12 disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-muted lg:min-h-28"
-        type="button"
-        [disabled]="category.songsLeft === 0"
-        (click)="chosen.emit(category.name)"
-      >
-        <span class="min-w-0 text-lg leading-tight font-semibold wrap-break-word lg:text-2xl">
-          {{ category.name }}
-        </span>
-        <span class="shrink-0 text-sm text-muted">
-          @switch (category.songsLeft) {
-            @case (0) {
-              Used up
-            }
-            @case (1) {
-              1 song
-            }
-            @default {
-              {{ category.songsLeft }} songs
-            }
-          }
-        </span>
-      </button>
+      @if (displayOnly()) {
+        <div
+          class="flex size-full min-h-18 items-center justify-between gap-4 rounded-2xl border border-border px-5 py-4 text-start @4xl:min-h-28"
+          [class]="category.songsLeft > 0 ? 'bg-raised' : 'bg-surface text-muted'"
+        >
+          <ng-container
+            [ngTemplateOutlet]="description"
+            [ngTemplateOutletContext]="{ $implicit: category }"
+          />
+        </div>
+      } @else {
+        <button
+          class="flex size-full min-h-18 cursor-pointer items-center justify-between gap-4 rounded-2xl border border-control bg-raised px-5 py-4 text-start transition-colors hover:border-primary hover:bg-primary/12 disabled:cursor-not-allowed disabled:border-border disabled:bg-surface disabled:text-muted @4xl:min-h-28"
+          type="button"
+          [disabled]="category.songsLeft === 0"
+          (click)="chosen.emit(category.name)"
+        >
+          <ng-container
+            [ngTemplateOutlet]="description"
+            [ngTemplateOutletContext]="{ $implicit: category }"
+          />
+        </button>
+      }
     </li>
   }
 </ul>
+
+<ng-template #description let-category>
+  <span class="min-w-0 text-lg leading-tight font-semibold wrap-break-word @4xl:text-2xl">
+    {{ category.name }}
+  </span>
+  <span class="shrink-0 text-sm text-muted">
+    @switch (category.songsLeft) {
+      @case (0) {
+        Used up
+      }
+      @case (1) {
+        1 song
+      }
+      @default {
+        {{ category.songsLeft }} songs
+      }
+    }
+  </span>
+</ng-template>

@@ -113,15 +113,6 @@ export class Stage {
   }
 
   /**
-   * Starts the round with a category that was chosen directly on the TV instead of on a phone.
-   *
-   * @param name Name of the category.
-   */
-  protected chooseCategory(name: string): void {
-    this.quiz().chooseCategory(name);
-  }
-
-  /**
    * Moves on when a song cannot be played and explains what happened.
    *
    * @param explanation One sentence that describes the problem.
