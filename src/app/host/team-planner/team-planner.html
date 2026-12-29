@@ -1,0 +1,65 @@
+<main
+  class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-8 px-5 pb-8 sm:px-8 lg:px-12"
+>
+  <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+    <div>
+      <h1 class="text-4xl leading-tight font-bold tracking-tight lg:text-5xl">
+        Who plays with whom?
+      </h1>
+      <p class="mt-2 text-lg text-muted">Select a player to move them to the next team.</p>
+    </div>
+    <div class="flex items-end gap-8">
+      <sp-slider
+        class="w-48"
+        label="Number of teams"
+        [min]="2"
+        [max]="largestTeamCount()"
+        [disabled]="largestTeamCount() === 2"
+        [value]="teams().length"
+        (valueChange)="shuffle($event)"
+      />
+      <sp-button variant="secondary" (activated)="shuffle(teams().length)">Shuffle</sp-button>
+    </div>
+  </div>
+
+  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4">
+    @for (team of teams(); track team.name; let teamIndex = $index) {
+      <li class="*:h-full">
+        <sp-panel [labelledBy]="'team-' + teamIndex">
+          <h2 class="text-2xl font-semibold tracking-tight" [id]="'team-' + teamIndex">
+            {{ team.name }}
+            <span class="text-muted">{{ team.members.length }}</span>
+          </h2>
+          <ul class="mt-4 flex min-h-11 flex-wrap gap-2">
+            @for (player of team.members; track player.id + '/' + shuffleCount()) {
+              <li class="animate-pop" [style.animation-delay.ms]="teamIndex * 80">
+                <sp-button
+                  variant="secondary"
+                  [id]="chipId(player)"
+                  [ariaLabel]="'Move ' + player.name() + ' to the next team'"
+                  (activated)="moveOn(player)"
+                >
+                  <span class="text-lg">{{ player.name() }}</span>
+                </sp-button>
+              </li>
+            } @empty {
+              <li class="self-center text-muted">Nobody yet</li>
+            }
+          </ul>
+        </sp-panel>
+      </li>
+    }
+  </ul>
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <sp-button class="-ms-4" variant="ghost" (activated)="playWithoutTeams()">
+      Play without teams
+    </sp-button>
+    <div class="flex gap-3">
+      <sp-button variant="secondary" (activated)="closed.emit()">Back</sp-button>
+      <sp-button [disabled]="!quizmaster.isReady()" (activated)="quizmaster.startQuiz()">
+        Start game
+      </sp-button>
+    </div>
+  </div>
+</main>

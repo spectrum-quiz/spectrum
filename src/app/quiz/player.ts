@@ -16,6 +16,11 @@ export class Player {
   readonly isConnected = signal(true);
 
   /**
+   * Name of the team the person plays for, for example "Team A". It is `null` if they play alone.
+   */
+  readonly team = signal<string | null>(null);
+
+  /**
    * @param id Unique text that identifies this person, because two people may share a name.
    * @param name Name the person typed in on their phone.
    */
@@ -24,6 +29,16 @@ export class Player {
     name: string,
   ) {
     this.name.set(name);
+  }
+
+  /**
+   * Tells whether two people play together.
+   *
+   * @param other The other person.
+   * @returns `true` if both are in the same team or if both are the same person.
+   */
+  isTeammateOf(other: Player): boolean {
+    return this === other || (this.team() !== null && this.team() === other.team());
   }
 
   /**

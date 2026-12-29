@@ -5,6 +5,14 @@
     @case ('lobby') {
       <div class="animate-rise">
         <h1 class="text-4xl font-bold tracking-tight">You're in!</h1>
+        @if (team()) {
+          <p class="mt-3 text-xl wrap-break-word">
+            You play in <span class="font-semibold text-primary">{{ team() }}</span>
+            @if (teammates()) {
+              with {{ teammates() }}
+            }
+          </p>
+        }
         <p class="mt-3 text-lg text-muted">Look at the TV. The game starts soon.</p>
       </div>
     }
@@ -25,7 +33,9 @@
           <h1 class="text-3xl font-bold tracking-tight wrap-break-word">
             <span class="text-primary">{{ game.currentPlayer?.name }}</span> is choosing
           </h1>
-          <p class="mt-3 text-lg text-muted">Keep your finger ready.</p>
+          <p class="mt-3 text-lg text-muted">
+            {{ canHelp() ? 'You are in the same team, so help out.' : 'Keep your finger ready.' }}
+          </p>
         </div>
       }
     }

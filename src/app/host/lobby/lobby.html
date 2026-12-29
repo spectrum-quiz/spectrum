@@ -7,23 +7,7 @@
       <app-connection-warning />
       @switch (room.status()) {
         @case ('open') {
-          <sp-qr-code
-            class="w-52 max-w-full animate-pop"
-            label="QR code that opens the join page"
-            [text]="joinAddress()"
-          />
-          <p class="text-muted">
-            Scan the code or open
-            <span class="font-medium break-all text-foreground">{{ appAddress }}</span>
-          </p>
-          <div>
-            <p class="text-sm font-medium text-muted">Room code</p>
-            <p
-              class="ps-[0.18em] font-mono text-7xl leading-tight font-bold tracking-[0.18em] text-primary"
-            >
-              {{ room.code() }}
-            </p>
-          </div>
+          <app-invitation />
         }
         @case ('opening') {
           <p class="text-muted" role="status">Opening the room…</p>
@@ -47,30 +31,26 @@
     @if (quizmaster.songbook()) {
       <sp-panel labelledBy="rules-heading">
         <h2 id="rules-heading" class="mb-3 text-xl font-semibold tracking-tight">Rules</h2>
-        <div class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-          <div>
-            <sp-slider
-              label="Songs per category"
-              [min]="1"
-              [max]="25"
-              [(value)]="quizmaster.songsPerCategory"
-            />
-            <p class="mt-1 text-sm text-muted">
-              Then the next player chooses. Small categories end earlier.
-            </p>
-          </div>
-          <div>
-            <sp-slider
-              label="Time to answer"
-              unit=" s"
-              [min]="5"
-              [max]="30"
-              [step]="5"
-              [(value)]="quizmaster.answerSeconds"
-            />
-            <p class="mt-1 text-sm text-muted">Then the TV shows the answer.</p>
-          </div>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-x-6 gap-y-4">
+          <sp-slider label="Rounds" [min]="1" [max]="50" [(value)]="quizmaster.rounds" />
+          <sp-slider
+            label="Songs per category"
+            [min]="1"
+            [max]="25"
+            [(value)]="quizmaster.songsPerCategory"
+          />
+          <sp-slider
+            label="Time to answer"
+            unit=" s"
+            [min]="5"
+            [max]="30"
+            [step]="5"
+            [(value)]="quizmaster.answerSeconds"
+          />
         </div>
+        <p class="mt-2 text-sm text-muted">
+          One player chooses a category in each round. The game ends earlier if the songs run out.
+        </p>
       </sp-panel>
     }
 
@@ -79,23 +59,51 @@
         Players
         <span class="text-muted">{{ quizmaster.players.presentPlayers().length }}</span>
       </h2>
-      <div class="mt-4 flex min-h-9 flex-wrap gap-2" aria-live="polite">
-        @for (player of quizmaster.players.presentPlayers(); track player.id) {
-          <sp-tag class="animate-pop" tone="primary">
-            <span class="text-base">{{ player.name() }}</span>
-          </sp-tag>
+      <div class="mt-4 flex min-h-9 flex-wrap gap-x-8 gap-y-3" aria-live="polite">
+        @for (team of quizmaster.teams.teams(); track team.name) {
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-medium text-muted">{{ team.name }}</span>
+            <ng-container
+              [ngTemplateOutlet]="names"
+              [ngTemplateOutletContext]="{ $implicit: team.members }"
+            />
+          </div>
         } @empty {
-          <p class="text-muted">Nobody is here yet.</p>
+          <div class="flex flex-wrap gap-2">
+            <ng-container
+              [ngTemplateOutlet]="names"
+              [ngTemplateOutletContext]="{ $implicit: quizmaster.players.presentPlayers() }"
+            />
+          </div>
         }
       </div>
       <div
         class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
       >
         <p class="text-sm text-muted">{{ hint() }}</p>
-        <sp-button [disabled]="!quizmaster.isReady()" (activated)="quizmaster.startQuiz()">
-          Start game
-        </sp-button>
+        <div class="flex gap-3">
+          <sp-button
+            variant="secondary"
+            [disabled]="quizmaster.players.presentPlayers().length < 2"
+            (activated)="teamsRequested.emit()"
+          >
+            {{ quizmaster.teams.teams().length > 0 ? 'Change teams' : 'Make teams' }}
+          </sp-button>
+          <sp-button [disabled]="!quizmaster.isReady()" (activated)="quizmaster.startQuiz()">
+            Start game
+          </sp-button>
+        </div>
       </div>
     </sp-panel>
   </div>
 </main>
+
+<ng-template #names let-players>
+  @for (player of players; track player.id) {
+    <sp-tag class="animate-pop" tone="primary">
+      <span class="text-base">{{ player.name() }}</span>
+    </sp-tag>
+  } @empty {
+    <p class="text-muted">Nobody is here yet.</p>
+  }
+</ng-template>

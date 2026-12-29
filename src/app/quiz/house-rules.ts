@@ -3,6 +3,12 @@
  */
 export interface HouseRules {
   /**
+   * How many rounds are played at most. In every round, one player chooses a category. The game
+   * ends earlier if there are no songs left.
+   */
+  readonly rounds: number;
+
+  /**
    * How many songs are played in a row before the next player chooses a category. The next player
    * gets to choose earlier if the category does not have that many songs left.
    */

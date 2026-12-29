@@ -50,6 +50,7 @@ describe('Stage', () => {
       { ...song, title: 'Song Two', youtubeVideoId: 'video-2' },
     ];
     quiz = new Quiz({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players, {
+      rounds: 5,
       songsPerCategory: 1,
       answerSeconds: 10,
     });

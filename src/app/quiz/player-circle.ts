@@ -4,8 +4,9 @@ import { Player } from './player';
 /**
  * The players sitting in a circle, one of whom has the turn.
  *
- * The person with the turn chooses the next category. Afterwards the turn is passed on to the next
- * person in the circle, so everybody gets to choose equally often.
+ * The person with the turn chooses the next category. Afterwards the turn is passed on to whoever
+ * has waited the longest, so everybody gets to choose equally often. If the players have formed
+ * teams, the teams take turns, and so do the members of each team.
  */
 export class PlayerCircle {
   /**
@@ -14,9 +15,10 @@ export class PlayerCircle {
   private readonly seats = signal<readonly Player[]>([]);
 
   /**
-   * Position of the person who has the turn, counted from zero. It is -1 before the first turn.
+   * Everybody who has had the turn so far, each person once. The person whose turn was the most
+   * recent comes last.
    */
-  private readonly currentSeat = signal(-1);
+  private readonly turns = signal<readonly Player[]>([]);
 
   /**
    * The players whose phones can be reached right now.
@@ -26,7 +28,7 @@ export class PlayerCircle {
   /**
    * The person who has the turn, or `null` before the first turn.
    */
-  readonly currentPlayer = computed<Player | null>(() => this.seats()[this.currentSeat()] ?? null);
+  readonly currentPlayer = computed<Player | null>(() => this.turns().at(-1) ?? null);
 
   /**
    * Gives a person a seat. Somebody who already has one (for example because their phone lost the
@@ -34,14 +36,18 @@ export class PlayerCircle {
    *
    * @param id Unique text that identifies the person.
    * @param name Name to show to the other players.
+   * @returns The person who has arrived.
    */
-  welcome(id: string, name: string): void {
+  welcome(id: string, name: string): Player {
     const knownPlayer = this.find(id);
     if (knownPlayer) {
       knownPlayer.comeBack(name);
-    } else {
-      this.seats.update((seats) => [...seats, new Player(id, name)]);
+      return knownPlayer;
     }
+
+    const newPlayer = new Player(id, name);
+    this.seats.update((seats) => [...seats, newPlayer]);
+    return newPlayer;
   }
 
   /**
@@ -55,17 +61,44 @@ export class PlayerCircle {
   }
 
   /**
-   * Gives the turn to the next person in the circle and skips everybody whose phone cannot be
-   * reached.
+   * Gives the turn to the team that has waited the longest, and within this team to the member who
+   * has waited the longest. A person without a team counts as a team of their own. Everybody whose
+   * phone cannot be reached is skipped.
    */
   passTurn(): void {
-    const seats = this.seats();
-    for (let step = 1; step <= seats.length; step++) {
-      const candidate = (this.currentSeat() + step) % seats.length;
-      if (seats[candidate].isConnected()) {
-        this.currentSeat.set(candidate);
-        return;
-      }
+    const [nextPlayer] = [...this.presentPlayers()].sort(
+      (one, other) =>
+        this.findLastTurnOfTeam(one) - this.findLastTurnOfTeam(other) ||
+        this.findLastTurn(one) - this.findLastTurn(other),
+    );
+    if (nextPlayer) {
+      this.turns.update((turns) => [
+        ...turns.filter((player) => player !== nextPlayer),
+        nextPlayer,
+      ]);
     }
+  }
+
+  /**
+   * Finds out how recently a person had the turn.
+   *
+   * @param player The person to look for.
+   * @returns A number that is higher the more recent the turn was. It is -1 if the person has never
+   *   had the turn.
+   */
+  private findLastTurn(player: Player): number {
+    return this.turns().indexOf(player);
+  }
+
+  /**
+   * Finds out how recently anybody from a person's team had the turn.
+   *
+   * @param player A member of the team.
+   * @returns A number that is higher the more recent the turn was. It is -1 if the team has never
+   *   had the turn.
+   */
+  private findLastTurnOfTeam(player: Player): number {
+    const team = this.seats().filter((candidate) => candidate.isTeammateOf(player));
+    return Math.max(...team.map((member) => this.findLastTurn(member)));
   }
 }

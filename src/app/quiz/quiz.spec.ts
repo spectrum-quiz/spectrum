@@ -10,7 +10,7 @@ describe('Quiz', () => {
   /**
    * Starts a game with three songs in two categories.
    */
-  function createQuiz(songsPerCategory: number): Quiz {
+  function createQuiz(songsPerCategory: number, rounds = 50): Quiz {
     return new Quiz(
       {
         title: 'Party',
@@ -20,7 +20,7 @@ describe('Quiz', () => {
         ],
       },
       players,
-      { songsPerCategory, answerSeconds },
+      { rounds, songsPerCategory, answerSeconds },
     );
   }
 
@@ -78,6 +78,20 @@ describe('Quiz', () => {
     expect(quiz.secondsLeft()).toBe(answerSeconds - 3);
   });
 
+  it('lets everybody press the buzzer, no matter which team has the turn', () => {
+    players.welcome('3', 'Cleo');
+    [players.find('1')!, players.find('3')!].forEach((player) => player.team.set('Team A'));
+    players.find('2')!.team.set('Team B');
+    for (const id of ['1', '2', '3']) {
+      quiz = createQuiz(1);
+      quiz.chooseCategory('Rock');
+      quiz.startListening();
+      quiz.buzz(players.find(id)!);
+      expect(quiz.answeringPlayer()?.id).toBe(id);
+      quiz.stop();
+    }
+  });
+
   it('ignores the buzzer while no music can be heard', () => {
     quiz.buzz(players.find('1')!);
     expect(quiz.phase()).toBe('choosing');
@@ -100,16 +114,43 @@ describe('Quiz', () => {
     expect(quiz.phase()).toBe('finished');
   });
 
+  it('ends after the last round, even if there are songs left', () => {
+    quiz = createQuiz(1, 2);
+    expect([quiz.roundNumber(), quiz.roundCount]).toEqual([1, 2]);
+    playRound('Rock');
+    expect([quiz.phase(), quiz.roundNumber()]).toEqual(['choosing', 2]);
+
+    quiz.chooseCategory('Rock');
+    quiz.startListening();
+    quiz.reveal();
+    expect(quiz.nextStep()).toBe('end');
+    quiz.continue();
+    expect(quiz.phase()).toBe('finished');
+  });
+
+  it('knows how many rounds are possible with the songbook', () => {
+    expect(createQuiz(1).roundCount).toBe(3);
+    expect(createQuiz(2).roundCount).toBe(2);
+  });
+
   it('never plays a song twice, even if it belongs to several categories', () => {
+    const rules = { rounds: 50, songsPerCategory: 1, answerSeconds };
     const [a, b] = [createSong('A'), createSong('B')];
     const categories = [
       { name: 'Rock', songs: [a] },
       { name: 'Party', songs: [a, b] },
     ];
-    const rules = { songsPerCategory: 1, answerSeconds };
     quiz = new Quiz({ title: 'Party', categories }, players, rules);
     expect([playRound('Rock'), playRound('Party')]).toEqual(['A', 'B']);
     expect(quiz.phase()).toBe('finished');
+  });
+
+  it('does not skip anybody between two games', () => {
+    quiz = createQuiz(1, 1);
+    const lastPlayer = quiz.currentPlayer();
+    playRound('Rock');
+    quiz = createQuiz(1, 1);
+    expect(quiz.currentPlayer()).not.toBe(lastPlayer);
   });
 
   it('does not start a round with a used-up category', () => {
@@ -132,6 +173,7 @@ describe('Quiz', () => {
     quiz.skipSong();
     expect(quiz.phase()).toBe('choosing');
     expect(quiz.currentPlayer()?.name()).toBe('Anna');
+    expect(quiz.roundNumber()).toBe(1);
   });
 
   describe('with several songs per category', () => {

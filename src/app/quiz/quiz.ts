@@ -20,8 +20,7 @@ import { SongDeck } from './song-deck';
  * - `revealed`: everybody sees which song it was.
  *
  * After `revealed`, the game continues with `cueing` if another song from the same category
- * follows, with `choosing` if it is time for a new category, or with `finished` if all songs have
- * been played.
+ * follows, with `choosing` if it is time for a new round, or with `finished` after the last round.
  */
 export type QuizPhase = 'choosing' | 'cueing' | 'listening' | 'answering' | 'revealed' | 'finished';
 
@@ -29,8 +28,8 @@ export type QuizPhase = 'choosing' | 'cueing' | 'listening' | 'answering' | 'rev
  * What happens after the current song:
  *
  * - `song`: another song from the same category follows.
- * - `category`: the next player chooses a new category.
- * - `end`: the game is over, because there are no songs left.
+ * - `category`: a new round begins, in which the next player chooses a category.
+ * - `end`: the game is over, because all rounds have been played or there are no songs left.
  */
 export type NextStep = 'song' | 'category' | 'end';
 
@@ -79,6 +78,24 @@ export class Quiz {
    * The player who pressed the buzzer as a changeable value. Only the quiz itself may change it.
    */
   private readonly fastestPlayer = signal<Player | null>(null);
+
+  /**
+   * The number of completed rounds as a changeable value. Only the quiz itself may change it.
+   */
+  private readonly completedRounds = signal(0);
+
+  /**
+   * The number of rounds in this game. This is less than the host has asked for if the songbook
+   * does not have enough songs. The game can still end earlier if videos are broken or if the same
+   * song belongs to several categories.
+   */
+  readonly roundCount: number;
+
+  /**
+   * The number of the current round. The first round has the number one. A round begins as soon as
+   * a player may choose a category.
+   */
+  readonly roundNumber = computed(() => this.completedRounds() + 1);
 
   /**
    * The step the current round is in.
@@ -140,7 +157,7 @@ export class Quiz {
     if (this.songNumber() < this.songCount()) {
       return 'song';
     }
-    return this.categories().some((category) => category.songsLeft > 0) ? 'category' : 'end';
+    return this.roundNumber() < this.rules.rounds && this.hasSongsLeft() ? 'category' : 'end';
   });
 
   /**
@@ -156,6 +173,10 @@ export class Quiz {
     readonly rules: HouseRules,
   ) {
     this.decks = songbook.categories.map((category) => new SongDeck(category));
+    const possibleRounds = this.decks
+      .map((deck) => Math.ceil(deck.songsLeft() / rules.songsPerCategory))
+      .reduce((sum, rounds) => sum + rounds, 0);
+    this.roundCount = Math.min(rules.rounds, possibleRounds);
     this.players.passTurn();
   }
 
@@ -208,8 +229,8 @@ export class Quiz {
 
   /**
    * Shows everybody which song it was. Usually this happens automatically, but it can also be
-   * triggered early, for example when nobody knows the song. If it was the last song of the
-   * category, the turn is passed on to the next player.
+   * triggered early, for example when nobody knows the song. If another round follows, the turn is
+   * passed on to the next player.
    */
   reveal(): void {
     if (this.phase() !== 'listening' && this.phase() !== 'answering') {
@@ -217,7 +238,7 @@ export class Quiz {
     }
 
     this.answerTimer.stop();
-    if (this.nextStep() !== 'song') {
+    if (this.nextStep() === 'category') {
       this.players.passTurn();
     }
     this.currentPhase.set('revealed');
@@ -227,8 +248,8 @@ export class Quiz {
    * Throws the current song away without revealing it, for example because its video cannot be
    * played. Another song from the same category takes its place, so the broken one does not count.
    *
-   * If the category has no songs left, a new one is chosen. The same player may do this if they
-   * have not heard a single song from their category yet.
+   * If the category has no songs left, the round is over. It does not count if not a single song
+   * from the category could be heard, so the same player chooses again.
    */
   skipSong(): void {
     if (this.phase() !== 'cueing' && this.phase() !== 'listening') {
@@ -240,10 +261,14 @@ export class Quiz {
       this.cueSong(deck);
       return;
     }
-    if (this.songNumber() > 1) {
+    if (this.songNumber() === 1) {
+      this.startRound();
+      return;
+    }
+    if (this.nextStep() === 'category') {
       this.players.passTurn();
     }
-    this.finishCategory();
+    this.finishRound();
   }
 
   /**
@@ -259,7 +284,7 @@ export class Quiz {
       this.currentSongNumber.update((songNumber) => songNumber + 1);
       this.cueSong(deck);
     } else {
-      this.finishCategory();
+      this.finishRound();
     }
   }
 
@@ -288,11 +313,28 @@ export class Quiz {
   }
 
   /**
-   * Lets the player who has the turn choose a new category, or ends the game if there are no songs
-   * left.
+   * Counts the current round as completed and goes on with the next one.
    */
-  private finishCategory(): void {
-    const hasSongsLeft = this.categories().some((category) => category.songsLeft > 0);
-    this.currentPhase.set(hasSongsLeft ? 'choosing' : 'finished');
+  private finishRound(): void {
+    this.completedRounds.update((rounds) => rounds + 1);
+    this.startRound();
+  }
+
+  /**
+   * Lets the player who has the turn choose a category, or ends the game if all rounds have been
+   * played or there are no songs left.
+   */
+  private startRound(): void {
+    const isPossible = this.completedRounds() < this.rules.rounds && this.hasSongsLeft();
+    this.currentPhase.set(isPossible ? 'choosing' : 'finished');
+  }
+
+  /**
+   * Checks whether there is anything left to play.
+   *
+   * @returns `true` if at least one category still has songs.
+   */
+  private hasSongsLeft(): boolean {
+    return this.decks.some((deck) => deck.songsLeft() > 0);
   }
 }

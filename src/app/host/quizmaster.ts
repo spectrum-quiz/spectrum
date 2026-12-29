@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Player } from '../quiz/player';
 import { PlayerCircle } from '../quiz/player-circle';
 import { Quiz } from '../quiz/quiz';
+import { TeamSheet } from '../quiz/team-sheet';
 import { GameSnapshot, PlayerSummary } from '../room/game-snapshot';
 import { PlayerMessage } from '../room/player-message';
 import { Room } from '../room/room';
@@ -28,9 +29,20 @@ export class Quizmaster {
   readonly players = new PlayerCircle();
 
   /**
+   * Says who plays in which team. The teams stay when a new quiz is started.
+   */
+  readonly teams = new TeamSheet(this.players);
+
+  /**
    * The songs the quiz is played with, or `null` if none have been selected yet.
    */
   readonly songbook = signal<Songbook | null>(null);
+
+  /**
+   * How many rounds are played at most. In every round, one player chooses a category. The host can
+   * change it before the quiz starts.
+   */
+  readonly rounds = signal(10);
 
   /**
    * How many songs are played in a row before the next player chooses a category. The host can
@@ -68,8 +80,9 @@ export class Quizmaster {
     const quiz = this.quiz();
     return {
       phase: quiz?.phase() ?? 'lobby',
-      currentPlayer: this.summarize(quiz?.currentPlayer()),
-      answeringPlayer: this.summarize(quiz?.answeringPlayer()),
+      players: this.players.presentPlayers().map((player) => this.summarize(player)),
+      currentPlayer: this.summarizeIfPresent(quiz?.currentPlayer()),
+      answeringPlayer: this.summarizeIfPresent(quiz?.answeringPlayer()),
       secondsLeft: quiz?.secondsLeft() ?? 0,
       answerSeconds: quiz?.rules.answerSeconds ?? 0,
       categories: quiz?.categories() ?? [],
@@ -98,6 +111,7 @@ export class Quizmaster {
     const songbook = this.songbook();
     if (songbook && this.isReady()) {
       const rules = {
+        rounds: this.rounds(),
         songsPerCategory: this.songsPerCategory(),
         answerSeconds: this.answerSeconds(),
       };
@@ -123,7 +137,7 @@ export class Quizmaster {
    */
   private handleMessage(playerId: string, message: PlayerMessage): void {
     if (message.type === 'join') {
-      this.players.welcome(playerId, message.name);
+      this.teams.include(this.players.welcome(playerId, message.name));
       return;
     }
 
@@ -147,10 +161,20 @@ export class Quizmaster {
   /**
    * Reduces a player to the few facts the phones need to know.
    *
+   * @param player The player to describe.
+   * @returns The facts about the player.
+   */
+  private summarize(player: Player): PlayerSummary {
+    return { id: player.id, name: player.name(), team: player.team() };
+  }
+
+  /**
+   * Does the same as {@link summarize} for a role that may not be taken by anybody at the moment.
+   *
    * @param player The player, if there is one.
    * @returns The facts, or `null` if there is no player.
    */
-  private summarize(player: Player | null | undefined): PlayerSummary | null {
-    return player ? { id: player.id, name: player.name() } : null;
+  private summarizeIfPresent(player: Player | null | undefined): PlayerSummary | null {
+    return player ? this.summarize(player) : null;
   }
 }

@@ -40,14 +40,15 @@ Before you write a class, imagine it as an object or a person in the real world.
 
 If a member would surprise somebody who knows the real thing, it belongs somewhere else.
 
-| Class          | Real-world idea                 | It can                          | It does not                       |
-| -------------- | ------------------------------- | ------------------------------- | --------------------------------- |
-| `SongDeck`     | A shuffled deck of cards        | draw the top card               | know whose turn it is             |
-| `PlayerCircle` | Players sitting in a circle     | welcome a player, pass the turn | know anything about songs         |
-| `Countdown`    | A kitchen timer                 | start, stop, ring               | know why somebody needs a timer   |
-| `Jukebox`      | A music box                     | insert a song, play, pause      | decide when the music has to stop |
-| `Room`         | A room that opens with a code   | let people in, announce things  | know the rules of the game        |
-| `Quizmaster`   | The person who runs the evening | listen, start and end a quiz    | draw anything on the screen       |
+| Class          | Real-world idea                   | It can                          | It does not                       |
+| -------------- | --------------------------------- | ------------------------------- | --------------------------------- |
+| `SongDeck`     | A shuffled deck of cards          | draw the top card               | know whose turn it is             |
+| `PlayerCircle` | Players sitting in a circle       | welcome a player, pass the turn | know anything about songs         |
+| `TeamSheet`    | A list on the wall with all teams | form teams, move a player       | know whose turn it is             |
+| `Countdown`    | A kitchen timer                   | start, stop, ring               | know why somebody needs a timer   |
+| `Jukebox`      | A music box                       | insert a song, play, pause      | decide when the music has to stop |
+| `Room`         | A room that opens with a code     | let people in, announce things  | know the rules of the game        |
+| `Quizmaster`   | The person who runs the evening   | listen, start and end a quiz    | draw anything on the screen       |
 
 Further rules for classes:
 

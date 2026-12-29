@@ -49,6 +49,34 @@ export class Handset {
   );
 
   /**
+   * The team of this player, or `null` if they play alone.
+   */
+  protected readonly team = computed(
+    () => this.snapshot().players.find(({ id }) => id === this.playerId())?.team ?? null,
+  );
+
+  /**
+   * The names of the other members of the team in one text, for example "Ben and Cleo". Empty if
+   * there are none.
+   */
+  protected readonly teammates = computed(() => {
+    const names = this.snapshot()
+      .players.filter(({ id, team }) => team && team === this.team() && id !== this.playerId())
+      .map(({ name }) => name);
+    return new Intl.ListFormat('en').format(names);
+  });
+
+  /**
+   * Whether somebody else from this player's team has the turn, so that this player may help.
+   */
+  protected readonly canHelp = computed(
+    () =>
+      !this.hasTurn() &&
+      this.team() !== null &&
+      this.snapshot().currentPlayer?.team === this.team(),
+  );
+
+  /**
    * Whether this player pressed the buzzer first and has to answer now.
    */
   protected readonly isAnswering = computed(
@@ -82,7 +110,7 @@ export class Handset {
           ? 'You choose the next category.'
           : `${currentPlayer?.name} chooses the next category.`;
       case 'end':
-        return 'There are no songs left.';
+        return 'That was the last round.';
     }
   });
 }

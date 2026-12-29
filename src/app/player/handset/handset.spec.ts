@@ -3,8 +3,8 @@ import { GameSnapshot } from '../../room/game-snapshot';
 import { Handset } from './handset';
 
 describe('Handset', () => {
-  const anna = { id: '1', name: 'Anna' };
-  const ben = { id: '2', name: 'Ben' };
+  const anna = { id: '1', name: 'Anna', team: null };
+  const ben = { id: '2', name: 'Ben', team: null };
 
   /**
    * Shows the handset of Anna in a certain state of the game.
@@ -12,6 +12,7 @@ describe('Handset', () => {
   function show(changes: Partial<GameSnapshot>): HTMLElement {
     const snapshot: GameSnapshot = {
       phase: 'lobby',
+      players: [anna, ben],
       currentPlayer: anna,
       answeringPlayer: null,
       secondsLeft: 0,
@@ -48,6 +49,20 @@ describe('Handset', () => {
     const element = show({ phase: 'choosing', currentPlayer: ben });
     expect(element.textContent).toContain('Ben is choosing');
     expect(findActiveButtons(element)).toEqual([]);
+  });
+
+  it('tells the player who else is in the team', () => {
+    const team = 'Team A';
+    const players = [anna, ben, { id: '3', name: 'Cleo', team: null }].map((player) => ({
+      ...player,
+      team,
+    }));
+    const readText = (changes: Partial<GameSnapshot>) =>
+      show(changes).textContent?.replace(/\s+/g, ' ');
+    expect(readText({ players })).toContain('You play in Team A with Ben and Cleo');
+    expect(readText({ players, phase: 'choosing', currentPlayer: players[1] })).toContain(
+      'You are in the same team',
+    );
   });
 
   it('activates the buzzer only while the music plays', () => {

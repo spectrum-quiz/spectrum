@@ -15,6 +15,7 @@ async function settle(): Promise<void> {
 describe('Room and RoomVisit', () => {
   const lobby: GameSnapshot = {
     phase: 'lobby',
+    players: [],
     currentPlayer: null,
     answeringPlayer: null,
     secondsLeft: 0,

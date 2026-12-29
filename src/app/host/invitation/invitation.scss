@@ -1,0 +1,7 @@
+@reference 'tailwindcss';
+
+@layer components {
+  :host {
+    @apply flex flex-col items-center gap-6 text-center;
+  }
+}

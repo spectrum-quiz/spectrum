@@ -1,12 +1,13 @@
-import { Component, computed, inject } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, output } from '@angular/core';
 import { ConnectionWarning } from '../../room/connection-warning/connection-warning';
 import { Room } from '../../room/room';
 import { Button } from '../../ui/button/button';
 import { Notice } from '../../ui/notice/notice';
 import { Panel } from '../../ui/panel/panel';
-import { QrCode } from '../../ui/qr-code/qr-code';
 import { Slider } from '../../ui/slider/slider';
 import { Tag } from '../../ui/tag/tag';
+import { Invitation } from '../invitation/invitation';
 import { Quizmaster } from '../quizmaster';
 import { SongbookPicker } from '../songbook-picker/songbook-picker';
 
@@ -16,11 +17,26 @@ import { SongbookPicker } from '../songbook-picker/songbook-picker';
  */
 @Component({
   selector: 'app-lobby',
-  imports: [Button, ConnectionWarning, Notice, Panel, QrCode, Slider, SongbookPicker, Tag],
+  imports: [
+    Button,
+    ConnectionWarning,
+    Invitation,
+    NgTemplateOutlet,
+    Notice,
+    Panel,
+    Slider,
+    SongbookPicker,
+    Tag,
+  ],
   templateUrl: './lobby.html',
   styleUrl: './lobby.scss',
 })
 export class Lobby {
+  /**
+   * Reports that the host wants to arrange the players in teams.
+   */
+  readonly teamsRequested = output<void>();
+
   /**
    * Knows the players and the selected songs, and starts the game.
    */
@@ -30,19 +46,6 @@ export class Lobby {
    * The room the players enter. It knows the room code.
    */
   protected readonly room = inject(Room);
-
-  /**
-   * Address of this app without the technical details, short enough to be typed on a phone.
-   */
-  protected readonly appAddress = location.host + location.pathname.replace(/\/$/, '');
-
-  /**
-   * Complete address of the join page with the room code already filled in. It is hidden in the QR
-   * code.
-   */
-  protected readonly joinAddress = computed(
-    () => new URL(`#/join?room=${this.room.code()}`, document.baseURI).href,
-  );
 
   /**
    * Tells the host what is still missing before the game can start.

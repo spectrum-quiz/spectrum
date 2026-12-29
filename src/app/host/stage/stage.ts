@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
+import { Player } from '../../quiz/player';
 import { Quiz } from '../../quiz/quiz';
 import { Button } from '../../ui/button/button';
 import { CountdownRing } from '../../ui/countdown-ring/countdown-ring';
@@ -79,9 +80,9 @@ export class Stage {
       case 'song':
         return `Next: song ${quiz.songNumber() + 1} of ${quiz.songCount()}`;
       case 'category':
-        return `${quiz.currentPlayer()?.name()} chooses the next category`;
+        return `${this.describe(quiz.currentPlayer())} chooses the next category`;
       case 'end':
-        return 'There are no songs left';
+        return 'That was the last round';
     }
   });
 
@@ -98,6 +99,17 @@ export class Stage {
       quiz.song();
       untracked(() => this.operateJukebox(quiz, jukebox));
     });
+  }
+
+  /**
+   * Describes a player in a way that also tells who they play for.
+   *
+   * @param player The player, if there is one.
+   * @returns For example "Anna (Team A)", or just "Anna" if she plays alone.
+   */
+  private describe(player: Player | null): string {
+    const team = player?.team();
+    return `${player?.name()}${team ? ` (${team})` : ''}`;
   }
 
   /**

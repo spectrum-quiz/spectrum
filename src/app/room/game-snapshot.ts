@@ -16,6 +16,11 @@ export interface PlayerSummary {
    * Name to show on the screen.
    */
   readonly name: string;
+
+  /**
+   * Name of the team the player belongs to, or `null` if they play alone.
+   */
+  readonly team: string | null;
 }
 
 /**
@@ -30,6 +35,11 @@ export interface GameSnapshot {
    * What is currently going on. `lobby` means that the game has not started yet.
    */
   readonly phase: 'lobby' | QuizPhase;
+
+  /**
+   * Everybody whose phone can be reached right now.
+   */
+  readonly players: readonly PlayerSummary[];
 
   /**
    * The player who chooses the next category, or `null` before the game has started.

@@ -9,16 +9,26 @@ rules that all code in this repository follows.
 ## How a game works
 
 1. Open the app on the TV (or on a computer connected to it) and select **Host a game**.
-2. Upload a songbook or use the sample. Then set the rules: how many songs are played before the next player
-   chooses a new category (up to 25), and how much time there is to answer (5 to 30 seconds).
+2. Upload a songbook or use the sample. Then set the rules:
+   - **Rounds:** how often somebody chooses a category before the game is over (up to 50).
+   - **Songs per category:** how many songs are played in each round (up to 25).
+   - **Time to answer:** 5 to 30 seconds.
 3. All players scan the QR code with their phones, or open the app and type in the room code. Everybody
    enters a name.
-4. Select **Start game** on the TV.
+4. If you want to play in teams, select **Make teams**. The app forms random teams. Shuffle them again, or
+   select a player to move them to the next team. Then select **Start game**.
 5. The first player chooses a category on their phone. The TV plays a random song from it.
 6. Whoever knows the song presses the buzzer. The music pauses and the player has to say the answer
    out loud before the time is up.
 7. The TV reveals the song. Either another song from the same category follows, or the next player chooses a
    category.
+
+In a team game, the teams take turns in choosing a category, and so do the members of each team. Everybody
+may press the buzzer at any time. People who arrive late can still join: select **Show QR code** on the TV.
+They become part of the smallest team.
+
+No song is played twice in a game, even if it belongs to several categories. The game ends earlier if there
+are no songs left.
 
 Everybody counts their own points. If nobody knows a song, select **Nobody knows? Reveal it** on the TV.
 
