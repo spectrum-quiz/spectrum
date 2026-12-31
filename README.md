@@ -18,13 +18,33 @@ rules that all code in this repository follows. Coding agents find their instruc
    before or after the players have joined.
 4. All players scan the QR code with their phones, or open the app and type in the room code. Everybody
    enters a name and, if there are teams, chooses one. Select **Mix randomly** on the TV if you prefer random
-   teams. When everybody is ready, select **Start game**.
-5. The first player chooses a category on their phone. The TV plays a random song from it. If somebody cannot
+   teams.
+5. One player is the **game leader**. At first, this is whoever joined first. Select the name next to
+   **Game leader** on the TV to appoint somebody else. When everybody is ready, select **Start game**.
+6. The first player chooses a category on their phone. The TV plays a random song from it. If somebody cannot
    choose, for example because their battery is empty, select **Let the next player choose** on the TV.
-6. Whoever knows the song presses the buzzer. The music pauses and the player has to say the answer
+7. Whoever knows the song presses the buzzer. The music pauses and the player has to say the answer
    out loud before the time is up.
-7. The TV reveals the song. Either another song from the same category follows, or the next player chooses a
+8. The TV reveals the song, and the game leader decides on their phone what the player got right:
+
+   | Right           | Points |
+   | --------------- | ------ |
+   | Artist and song | 2      |
+   | Only one        | 1      |
+   | Nothing         | 0      |
+
+9. The game leader starts the next song. Either it comes from the same category, or the next player chooses a
    category.
+
+The TV shows the points of all players during the whole game, the best player first. In a team game, it also
+shows the points of the teams, which are the points of all members taken together. Whoever has the most points
+in the end wins. Every game starts at zero.
+
+The game leader plays along like everybody else and only has a few additional buttons on their phone. A
+decision about points can be changed until the next song starts. If nobody knows a song, the game leader
+selects **Nobody knows? Reveal it**. While the phone of the game leader cannot be reached, the player who
+joined first stands in for them. The answer can also be revealed and the next song started on the TV, but only
+the game leader can give points.
 
 In a team game, the teams take turns in choosing a category, and so do the members of each team. Everybody
 may press the buzzer at any time. Players can switch to another team until the game starts.
@@ -36,8 +56,7 @@ team.
 No song is played twice in a game, even if it belongs to several categories. The game ends earlier if there
 are no songs left.
 
-Everybody counts their own points. If nobody knows a song, select **Nobody knows? Reveal it** on the TV. To
-stop early, select **End game** at the top. Everybody then returns to the lobby.
+To stop early, select **End game** at the top of the TV. Everybody then returns to the lobby.
 
 ## Write your own songbook
 
@@ -111,9 +130,9 @@ Do not store payment details with the provider, and create a new credential if t
 
 ## Good to know
 
-- The TV runs the whole game. Its page may be reloaded at any time: the room code, players, teams and songs
-  stay the same, and all phones return on their own. Then select **Continue the game** on the TV. If this
-  happens in the middle of a song, the song starts again.
+- The TV runs the whole game. Its page may be reloaded at any time: the room code, players, teams, points and
+  songs stay the same, and all phones return on their own. Then select **Continue the game** on the TV. If this
+  happens while the players are guessing, the song starts again.
 - Closing the browser tab on the TV ends the game for good. A new tab always gets a new room.
 - Phones may lose their connection or be reloaded at any time. They get their place in the game back. During
   the game, the TV and the phones show how many players are online. It takes a few seconds until a lost phone
@@ -157,7 +176,7 @@ Open `spectrum/` as a workspace folder in VS Code to use format on save and the 
 | Folder             | Content                                                                       |
 | ------------------ | ----------------------------------------------------------------------------- |
 | `src/app/songbook` | Songs, categories and the reader that checks songbook files.                  |
-| `src/app/quiz`     | The rules of the game: decks of songs, players, teams, turns and rounds.      |
+| `src/app/quiz`     | The rules of the game: decks of songs, players, teams, turns and points.      |
 | `src/app/room`     | The connection between the TV and the phones.                                 |
 | `src/app/host`     | Everything the TV shows, including the jukebox that plays the YouTube videos. |
 | `src/app/player`   | Everything the phones show.                                                   |

@@ -4,7 +4,7 @@
   @case ('lobby') {
     <p class="text-muted">
       <span class="font-semibold text-foreground">You are the game leader.</span> During the game,
-      you reveal the answers and start the next song on this phone.
+      you decide here how many points an answer is worth and when the next song starts.
     </p>
   }
   @case ('listening') {
@@ -16,7 +16,16 @@
     <sp-button variant="secondary" (activated)="revealRequested.emit()">Reveal now</sp-button>
   }
   @case ('revealed') {
-    <sp-button (activated)="continued.emit()">
+    @if (question()) {
+      <h2 class="mb-4 text-xl font-semibold wrap-break-word">{{ question() }}</h2>
+      <sp-choice-list
+        class="mb-6"
+        [choices]="verdictChoices"
+        [selectedId]="game.verdict"
+        (chosen)="judge($event)"
+      />
+    }
+    <sp-button [disabled]="isAwaitingVerdict()" (activated)="continued.emit()">
       {{ game.nextStep === 'song' ? 'Next song' : 'Continue' }}
     </sp-button>
   }

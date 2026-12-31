@@ -247,6 +247,14 @@
     />
   </section>
 
+  <section class="mt-8 sm:mt-10" aria-labelledby="ranking-heading">
+    <h2 id="ranking-heading" class="text-xl font-semibold tracking-tight">Ranking</h2>
+    <sp-ranking class="mt-3 max-w-md" [entries]="ranking()" />
+    <sp-button class="mt-4" variant="secondary" size="compact" (activated)="helpLast()">
+      Give 2 points to the last one
+    </sp-button>
+  </section>
+
   <section id="theme" class="mt-8 scroll-mt-5 sm:mt-10" aria-labelledby="theme-heading">
     <h2 id="theme-heading" class="text-xl font-semibold tracking-tight">Theme colors</h2>
     <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">

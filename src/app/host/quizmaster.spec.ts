@@ -102,7 +102,7 @@ describe('Quizmaster', () => {
     quizmaster.quiz()?.startListening();
 
     const answering = hear('2', { type: 'buzz' });
-    expect(answering.answeringPlayer).toEqual({ id: '2', name: 'Ben', teamId: null });
+    expect(answering.answeringPlayer).toMatchObject({ id: '2', name: 'Ben' });
     expect(answering.revealedSong).toBeNull();
 
     vi.advanceTimersByTime(10_000);
@@ -124,6 +124,26 @@ describe('Quizmaster', () => {
     quizmaster.quiz()?.startListening();
     expect(hear('1', { type: 'reveal' }).phase).toBe('listening');
     expect(hear('2', { type: 'reveal' }).phase).toBe('revealed');
+  });
+
+  it('gives points only if the game leader says so, and starts at zero in the next quiz', () => {
+    hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    hear('2', { type: 'join', playerId: '2', name: 'Ben' });
+    quizmaster.startQuiz();
+    hear('1', { type: 'choose-category', category: 'Rock' });
+    quizmaster.quiz()?.startListening();
+    hear('2', { type: 'buzz' });
+    hear('1', { type: 'reveal' });
+
+    const readPoints = ({ players }: GameSnapshot) => players.map(({ points }) => points);
+    expect(readPoints(hear('2', { type: 'judge', verdict: 'right' }))).toEqual([0, 0]);
+    const judged = hear('1', { type: 'judge', verdict: 'right' });
+    expect(judged.verdict).toBe('right');
+    expect(readPoints(judged)).toEqual([0, 2]);
+
+    quizmaster.endQuiz();
+    quizmaster.startQuiz();
+    expect(readPoints(announce())).toEqual([0, 0]);
   });
 
   it('returns to the lobby with the same players', () => {
@@ -233,7 +253,7 @@ describe('Quizmaster', () => {
     expect(quizmaster.quiz()?.song()).toEqual(song);
 
     const { players, currentPlayer } = hear('1', { type: 'join', playerId: '1', name: 'Anna' });
-    expect(players).toEqual([{ id: '1', name: 'Anna', teamId: team.id }]);
+    expect(players).toMatchObject([{ id: '1', name: 'Anna', teamId: team.id }]);
     expect(currentPlayer?.name).toBe('Anna');
     quizmaster.resumeQuiz();
     expect(quizmaster.isInterrupted()).toBe(false);

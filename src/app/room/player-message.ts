@@ -1,3 +1,5 @@
+import { Verdict, isVerdict } from '../quiz/verdict';
+
 /**
  * Longest name of a player or a team that fits on the screens, counted in characters.
  */
@@ -75,6 +77,21 @@ export interface RevealMessage {
 }
 
 /**
+ * Sent when the game leader has decided how good the answer of a player was.
+ */
+export interface JudgeMessage {
+  /**
+   * Marks this message as a decision about an answer.
+   */
+  readonly type: 'judge';
+
+  /**
+   * How good the answer was.
+   */
+  readonly verdict: Verdict;
+}
+
+/**
  * Sent when everybody has seen the revealed answer and the game leader wants to go on.
  */
 export interface ContinueMessage {
@@ -87,7 +104,7 @@ export interface ContinueMessage {
 /**
  * Everything that only the phone of the game leader may say.
  */
-export type LeaderMessage = RevealMessage | ContinueMessage;
+export type LeaderMessage = RevealMessage | JudgeMessage | ContinueMessage;
 
 /**
  * Everything a phone can say to the TV.
@@ -109,7 +126,9 @@ export function readPlayerMessage(data: unknown): PlayerMessage | null {
     return null;
   }
 
-  const { type, playerId, name, teamId, category } = data as Readonly<Record<string, unknown>>;
+  const { type, playerId, name, teamId, category, verdict } = data as Readonly<
+    Record<string, unknown>
+  >;
   switch (type) {
     case 'join': {
       if (typeof playerId !== 'string' || !playerId || typeof name !== 'string') {
@@ -122,6 +141,8 @@ export function readPlayerMessage(data: unknown): PlayerMessage | null {
       return typeof teamId === 'string' ? { type, teamId } : null;
     case 'choose-category':
       return typeof category === 'string' ? { type, category } : null;
+    case 'judge':
+      return isVerdict(verdict) ? { type, verdict } : null;
     case 'buzz':
     case 'reveal':
     case 'continue':

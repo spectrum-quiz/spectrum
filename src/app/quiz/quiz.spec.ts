@@ -106,6 +106,52 @@ describe('Quiz', () => {
     expect(quiz.phase()).toBe('answering');
   });
 
+  it('gives the player who has answered as many points as the answer is worth', () => {
+    const ben = players.find('2')!;
+    for (const [verdict, points] of [
+      ['right', 2],
+      ['half-right', 3],
+      ['wrong', 3],
+    ] as const) {
+      quiz.chooseCategory(quiz.categories()[0].songsLeft ? 'Rock' : 'Pop');
+      quiz.startListening();
+      quiz.buzz(ben);
+      quiz.judge(verdict);
+      expect(quiz.verdict()).toBeNull();
+      quiz.reveal();
+      expect(quiz.isAwaitingVerdict()).toBe(true);
+      quiz.judge(verdict);
+      expect(quiz.isAwaitingVerdict()).toBe(false);
+      expect(quiz.scoreboard.pointsOf(ben)).toBe(points);
+      quiz.continue();
+    }
+    expect(quiz.phase()).toBe('finished');
+    expect(quiz.scoreboard.winners().map(({ name }) => name)).toEqual(['Ben']);
+  });
+
+  it('replaces the points if the game leader decides differently', () => {
+    const ben = players.find('2')!;
+    quiz.chooseCategory('Rock');
+    quiz.startListening();
+    quiz.buzz(ben);
+    quiz.reveal();
+    const points = (['right', 'half-right', 'wrong', 'right', 'right'] as const).map((verdict) => {
+      quiz.judge(verdict);
+      return quiz.scoreboard.pointsOf(ben);
+    });
+    expect(points).toEqual([2, 1, 0, 2, 2]);
+  });
+
+  it('does not wait for a decision if nobody has answered', () => {
+    quiz.chooseCategory('Rock');
+    quiz.startListening();
+    quiz.reveal();
+    expect(quiz.isAwaitingVerdict()).toBe(false);
+    quiz.judge('right');
+    expect(quiz.verdict()).toBeNull();
+    expect(quiz.scoreboard.winners()).toEqual([]);
+  });
+
   it('ignores the buzzer while no music can be heard', () => {
     quiz.buzz(players.find('1')!);
     expect(quiz.phase()).toBe('choosing');
@@ -319,15 +365,23 @@ describe('Quiz', () => {
       expect([song?.title, playRound('Rock')].sort()).toEqual(['A', 'B']);
     });
 
-    it('still shows the answer if it was already revealed', () => {
+    it('still shows the answer if it was already revealed, and keeps all points', () => {
+      const ben = players.find('2')!;
       quiz.chooseCategory('Rock');
       quiz.startListening();
-      quiz.buzz(players.find('2')!);
+      quiz.buzz(ben);
       quiz.reveal();
       const song = interrupt();
       expect(quiz.phase()).toBe('revealed');
       expect(quiz.song()).toEqual(song);
-      expect(quiz.answeringPlayer()?.name()).toBe('Ben');
+      expect(quiz.answeringPlayer()).toBe(ben);
+      expect(quiz.isAwaitingVerdict()).toBe(true);
+
+      quiz.judge('right');
+      interrupt();
+      expect(quiz.verdict()).toBe('right');
+      quiz.judge('half-right');
+      expect(quiz.scoreboard.pointsOf(ben)).toBe(1);
 
       quiz.continue();
       expect(quiz.phase()).toBe('choosing');

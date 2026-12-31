@@ -9,8 +9,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
+import { describePoints } from '../../quiz/describe-points';
 import { Player } from '../../quiz/player';
 import { Quiz } from '../../quiz/quiz';
+import { pointsPerVerdict } from '../../quiz/verdict';
+import { Burst } from '../../ui/burst/burst';
 import { Button } from '../../ui/button/button';
 import { CountdownRing } from '../../ui/countdown-ring/countdown-ring';
 import { Curtain } from '../../ui/curtain/curtain';
@@ -21,7 +24,7 @@ import { Jukebox } from '../jukebox/jukebox';
 
 /**
  * Everything that happens on the TV while a game is running: choosing a category, listening to the
- * music, answering and revealing the song.
+ * music, answering, revealing the song and, in the end, announcing the winner.
  *
  * The stage shows what the quiz says and operates the jukebox accordingly. It does not know any
  * rules.
@@ -30,6 +33,7 @@ import { Jukebox } from '../jukebox/jukebox';
   selector: 'app-stage',
   imports: [
     AnswerReveal,
+    Burst,
     Button,
     CategoryPicker,
     CountdownRing,
@@ -70,6 +74,36 @@ export class Stage {
     const phase = this.quiz().phase();
     return phase !== 'choosing' && phase !== 'finished';
   });
+
+  /**
+   * Tells everybody how many points the answer was worth. Empty if nobody has answered.
+   */
+  protected readonly verdictHint = computed(() => {
+    const player = this.quiz().answeringPlayer();
+    const verdict = this.quiz().verdict();
+    if (!player) {
+      return '';
+    }
+    return verdict
+      ? `${player.name()} gets ${describePoints(pointsPerVerdict[verdict])}`
+      : `The game leader decides how many points ${player.name()} gets`;
+  });
+
+  /**
+   * The names of everybody who has won, for example "Anna and Ben". Empty if nobody has any points.
+   */
+  protected readonly winnerNames = computed(() =>
+    new Intl.ListFormat('en').format(
+      this.quiz()
+        .scoreboard.winners()
+        .map(({ name }) => name),
+    ),
+  );
+
+  /**
+   * Puts a number of points into words.
+   */
+  protected readonly describePoints = describePoints;
 
   /**
    * Tells everybody what happens after the revealed song.

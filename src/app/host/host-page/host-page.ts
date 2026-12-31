@@ -9,12 +9,13 @@ import { Intermission } from '../intermission/intermission';
 import { Invitation } from '../invitation/invitation';
 import { Lobby } from '../lobby/lobby';
 import { Quizmaster } from '../quizmaster';
+import { ScorePanel } from '../score-panel/score-panel';
 import { Stage } from '../stage/stage';
 import { TeamPlanner } from '../team-planner/team-planner';
 
 /**
  * The page that is opened on the TV. It opens a room for the players and shows the waiting area,
- * the screen for creating teams or, once the game has started, the stage.
+ * the screen for creating teams or, once the game has started, the stage together with the points.
  */
 @Component({
   selector: 'app-host-page',
@@ -27,6 +28,7 @@ import { TeamPlanner } from '../team-planner/team-planner';
     Logo,
     OnlineCount,
     RouterLink,
+    ScorePanel,
     Stage,
     TeamPlanner,
   ],

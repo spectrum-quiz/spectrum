@@ -1,5 +1,6 @@
 import { CategorySummary } from '../quiz/category-summary';
 import { NextStep, QuizPhase } from '../quiz/quiz';
+import { Verdict } from '../quiz/verdict';
 import { Song } from '../songbook/song';
 
 /**
@@ -37,6 +38,11 @@ export interface PlayerSummary {
    * a team yet.
    */
   readonly teamId: string | null;
+
+  /**
+   * All points the player has collected in this game. Zero before the game has started.
+   */
+  readonly points: number;
 }
 
 /**
@@ -63,8 +69,8 @@ export interface GameSnapshot {
   readonly players: readonly PlayerSummary[];
 
   /**
-   * The player who leads the game: they reveal the answer and start the next song. It is `null` if
-   * there are no players.
+   * The player who leads the game: they reveal the answer, give points and start the next song. It
+   * is `null` if there are no players.
    */
   readonly leader: PlayerSummary | null;
 
@@ -77,6 +83,11 @@ export interface GameSnapshot {
    * The player who pressed the buzzer first, or `null` if nobody has pressed it in this round.
    */
   readonly answeringPlayer: PlayerSummary | null;
+
+  /**
+   * What the game leader has decided about the answer, or `null` if there is no decision yet.
+   */
+  readonly verdict: Verdict | null;
 
   /**
    * Seconds the answering player has left. Zero while nobody is answering.

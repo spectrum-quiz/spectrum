@@ -3,8 +3,8 @@ import { GameSnapshot } from '../../room/game-snapshot';
 import { Handset } from './handset';
 
 describe('Handset', () => {
-  const anna = { id: '1', name: 'Anna', teamId: null };
-  const ben = { id: '2', name: 'Ben', teamId: null };
+  const anna = { id: '1', name: 'Anna', teamId: null, points: 5 };
+  const ben = { id: '2', name: 'Ben', teamId: null, points: 0 };
   const teams = [
     { id: 'a', name: 'Team A' },
     { id: 'b', name: 'Team B' },
@@ -21,6 +21,7 @@ describe('Handset', () => {
       leader: ben,
       currentPlayer: anna,
       answeringPlayer: null,
+      verdict: null,
       secondsLeft: 0,
       answerSeconds: 10,
       categories: [
@@ -72,7 +73,7 @@ describe('Handset', () => {
   });
 
   it('tells the player who else is in the team', () => {
-    const players = [anna, ben, { id: '3', name: 'Cleo', teamId: null }].map((player) => ({
+    const players = [anna, ben, { ...ben, id: '3', name: 'Cleo' }].map((player) => ({
       ...player,
       teamId: 'a',
     }));
@@ -103,7 +104,29 @@ describe('Handset', () => {
       findActiveButtons(show({ phase, leader: anna, answeringPlayer: ben }));
     expect(findLeaderButtons('listening')).toEqual(['BUZZ', 'Nobody knows? Reveal it']);
     expect(findLeaderButtons('answering')).toEqual(['Reveal now']);
-    expect(findLeaderButtons('revealed')).toEqual(['Continue']);
+    expect(findActiveButtons(show({ phase: 'revealed', leader: anna }))).toEqual(['Continue']);
+  });
+
+  it('lets the game leader continue only after they have judged the answer', () => {
+    const verdicts = ['Artist and song 2 points', 'Only one of them 1 point', 'Nothing 0 points'];
+    const revealed = { phase: 'revealed', leader: anna, answeringPlayer: ben } as const;
+    const element = show(revealed);
+    expect(element.textContent).toContain('What did Ben get right?');
+    expect(findActiveButtons(element)).toEqual(verdicts);
+
+    const judged = show({ ...revealed, verdict: 'half-right' });
+    expect(findActiveButtons(judged)).toEqual([...verdicts, 'Continue']);
+    expect(judged.querySelector('[aria-pressed="true"]')?.textContent).toContain('1 point');
+  });
+
+  it('tells everybody else how many points the answer was worth', () => {
+    const readText = (changes: Partial<GameSnapshot>) =>
+      show({ phase: 'revealed', ...changes }).textContent;
+    expect(readText({ answeringPlayer: anna })).toContain('Ben decides how many points you get.');
+    expect(readText({ answeringPlayer: anna, verdict: 'right' })).toContain('You get 2 points.');
+    const cleo = { ...anna, id: '3', name: 'Cleo' };
+    expect(readText({ answeringPlayer: cleo, verdict: 'wrong' })).toContain('Cleo gets 0 points.');
+    expect(readText({ phase: 'finished' })).toContain('You have 5 points.');
   });
 
   it('tells the game leader about their role before the game starts', () => {

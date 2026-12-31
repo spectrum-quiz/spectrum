@@ -44,6 +44,7 @@ If a member would surprise somebody who knows the real thing, it belongs somewhe
 | -------------- | --------------------------------- | ------------------------------- | --------------------------------- |
 | `SongDeck`     | A shuffled deck of cards          | draw the top card               | know whose turn it is             |
 | `PlayerCircle` | Players sitting in a circle       | welcome a player, pass the turn | know anything about songs         |
+| `Scoreboard`   | A board on the wall with points   | add points, rank the players    | decide who deserves points        |
 | `TeamSheet`    | A list on the wall with all teams | add, remove and mix teams       | know whose turn it is             |
 | `Countdown`    | A kitchen timer                   | start, stop, ring               | know why somebody needs a timer   |
 | `Jukebox`      | A music box                       | insert a song, play, pause      | decide when the music has to stop |

@@ -20,6 +20,7 @@ describe('Room and RoomVisit', () => {
     leader: null,
     currentPlayer: null,
     answeringPlayer: null,
+    verdict: null,
     secondsLeft: 0,
     answerSeconds: 0,
     categories: [],

@@ -36,6 +36,12 @@ export class PlayerCircle {
   readonly teams = new TeamSheet(this.seats);
 
   /**
+   * Everybody who ever joined, in the order in which they sat down, no matter whether their phones
+   * can be reached.
+   */
+  readonly allPlayers = this.seats.asReadonly();
+
+  /**
    * The players whose phones can be reached right now.
    */
   readonly presentPlayers = computed(() => this.seats().filter((player) => player.isConnected()));

@@ -13,6 +13,7 @@ import { Notice } from '../ui/notice/notice';
 import { Panel } from '../ui/panel/panel';
 import { Progress } from '../ui/progress/progress';
 import { QrCode } from '../ui/qr-code/qr-code';
+import { Ranking } from '../ui/ranking/ranking';
 import { Select } from '../ui/select/select';
 import { Slider } from '../ui/slider/slider';
 import { Switch } from '../ui/switch/switch';
@@ -62,6 +63,7 @@ const ready = {
     Panel,
     Progress,
     QrCode,
+    Ranking,
     RouterLink,
     Select,
     Slider,
@@ -112,6 +114,26 @@ export class Showcase {
    * The highlighted box in the sample list of choices.
    */
   protected readonly selectedTeam = signal('red');
+
+  /**
+   * The points of everybody in the sample ranking.
+   */
+  private readonly scores = signal([
+    { id: 'anna', name: 'Anna', points: 4 },
+    { id: 'ben', name: 'Ben', points: 3 },
+    { id: 'cleo', name: 'Cleo', points: 1 },
+  ]);
+
+  /**
+   * The sample ranking, the best one first.
+   */
+  protected readonly ranking = computed(() => {
+    const sorted = [...this.scores()].sort((one, other) => other.points - one.points);
+    return sorted.map((entry) => ({
+      ...entry,
+      place: sorted.findIndex(({ points }) => points === entry.points) + 1,
+    }));
+  });
 
   /**
    * The message that is currently displayed.
@@ -252,6 +274,18 @@ export class Showcase {
   protected toggleGenre(genre: string): void {
     this.selectedGenres.update((selected) =>
       selected.includes(genre) ? selected.filter((item) => item !== genre) : [...selected, genre],
+    );
+  }
+
+  /**
+   * Gives two points to whoever is last in the sample ranking.
+   */
+  protected helpLast(): void {
+    const last = this.ranking().at(-1);
+    this.scores.update((scores) =>
+      scores.map((entry) =>
+        entry.id === last?.id ? { ...entry, points: entry.points + 2 } : entry,
+      ),
     );
   }
 

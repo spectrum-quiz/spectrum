@@ -1,6 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
+import { describePoints } from '../../quiz/describe-points';
+import { Verdict, pointsPerVerdict } from '../../quiz/verdict';
 import { GameSnapshot, PlayerSummary } from '../../room/game-snapshot';
 import { Buzzer } from '../../ui/buzzer/buzzer';
 import { Choice, ChoiceList } from '../../ui/choice-list/choice-list';
@@ -48,6 +50,11 @@ export class Handset {
    * Reports that the game leader wants everybody to see the answer now.
    */
   readonly revealRequested = output<void>();
+
+  /**
+   * Hands over what the game leader has decided about the answer.
+   */
+  readonly judged = output<Verdict>();
 
   /**
    * Reports that the game leader wants to go on after the answer was revealed.
@@ -143,6 +150,27 @@ export class Handset {
       return `${answeringPlayer?.name} is answering`;
     }
     return 'Do you know the song?';
+  });
+
+  /**
+   * All points of this player in words, for example "5 points".
+   */
+  protected readonly points = computed(() => describePoints(this.self()?.points ?? 0));
+
+  /**
+   * Tells the player how many points the answer was worth. Empty if nobody has answered.
+   */
+  protected readonly verdictHint = computed(() => {
+    const { answeringPlayer, verdict, leader } = this.snapshot();
+    if (!answeringPlayer) {
+      return '';
+    }
+    const subject = this.isAnswering() ? 'you get' : `${answeringPlayer.name} gets`;
+    if (!verdict) {
+      return `${leader?.name} decides how many points ${subject}.`;
+    }
+    const points = describePoints(pointsPerVerdict[verdict]);
+    return `${this.isAnswering() ? 'You get' : subject} ${points}.`;
   });
 
   /**

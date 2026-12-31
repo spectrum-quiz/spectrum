@@ -6,13 +6,24 @@ describe('readPlayerMessage', () => {
       type: 'choose-team',
       teamId: 'team-1',
     });
+    expect(readPlayerMessage({ type: 'judge', verdict: 'half-right' })).toEqual({
+      type: 'judge',
+      verdict: 'half-right',
+    });
     for (const type of ['buzz', 'reveal', 'continue']) {
       expect(readPlayerMessage({ type })).toEqual({ type });
     }
   });
 
   it('rejects everything else', () => {
-    const nonsense = [null, 'buzz', {}, { type: 'win' }, { type: 'choose-team', teamId: 1 }];
+    const nonsense = [
+      null,
+      'buzz',
+      {},
+      { type: 'win' },
+      { type: 'choose-team', teamId: 1 },
+      { type: 'judge', verdict: 'toString' },
+    ];
     expect(nonsense.map(readPlayerMessage)).toEqual(nonsense.map(() => null));
   });
 

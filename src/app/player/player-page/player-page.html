@@ -33,6 +33,7 @@
       (teamChosen)="say({ type: 'choose-team', teamId: $event })"
       (categoryChosen)="say({ type: 'choose-category', category: $event })"
       (revealRequested)="say({ type: 'reveal' })"
+      (judged)="say({ type: 'judge', verdict: $event })"
       (continued)="say({ type: 'continue' })"
     />
   } @else {

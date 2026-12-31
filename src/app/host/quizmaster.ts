@@ -133,6 +133,7 @@ export class Quizmaster {
       leader: this.summarizeIfPresent(this.players.leader()),
       currentPlayer: this.summarizeIfPresent(quiz?.currentPlayer()),
       answeringPlayer: this.summarizeIfPresent(quiz?.answeringPlayer()),
+      verdict: quiz?.verdict() ?? null,
       secondsLeft: quiz?.secondsLeft() ?? 0,
       answerSeconds: quiz?.rules.answerSeconds ?? 0,
       categories: quiz?.categories() ?? [],
@@ -243,7 +244,8 @@ export class Quizmaster {
 
   /**
    * Reacts to something a player said. Only the player who has the turn may choose a category, and
-   * only the game leader may move the game on. The same message from anybody else is ignored.
+   * only the game leader may give points and move the game on. The same message from anybody else
+   * is ignored.
    *
    * @param playerId Unique text that identifies the player.
    * @param message What the player said.
@@ -289,6 +291,9 @@ export class Quizmaster {
       case 'reveal':
         quiz.reveal();
         break;
+      case 'judge':
+        quiz.judge(message.verdict);
+        break;
       case 'continue':
         quiz.continue();
         break;
@@ -317,7 +322,12 @@ export class Quizmaster {
    * @returns The facts about the player.
    */
   private summarize(player: Player): PlayerSummary {
-    return { id: player.id, name: player.name(), teamId: player.team()?.id ?? null };
+    return {
+      id: player.id,
+      name: player.name(),
+      teamId: player.team()?.id ?? null,
+      points: this.quiz()?.scoreboard.pointsOf(player) ?? 0,
+    };
   }
 
   /**

@@ -120,6 +120,29 @@ describe('Stage', () => {
     expect(quiz.phase()).toBe('revealed');
   });
 
+  it('tells everybody how many points the answer was worth and announces the winner', async () => {
+    quiz.chooseCategory('Rock');
+    quiz.startListening();
+    quiz.buzz(players.find('1')!);
+    quiz.reveal();
+    await render();
+    expect(element.textContent).toContain('decides how many points Anna gets');
+    expect(element.textContent).toContain('Continue without points');
+
+    quiz.judge('right');
+    await render();
+    expect(element.textContent).toContain('Anna gets 2 points');
+    expect(element.textContent).not.toContain('Continue without points');
+
+    quiz.continue();
+    quiz.chooseCategory('Rock');
+    quiz.startListening();
+    quiz.reveal();
+    quiz.continue();
+    await render();
+    expect(element.textContent).toMatch(/The winner is\s+Anna\s+2 points/);
+  });
+
   it('shows and plays the revealed song again after a reload', async () => {
     quiz.chooseCategory('Rock');
     quiz.startListening();

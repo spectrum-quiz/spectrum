@@ -63,6 +63,12 @@ phone returns, `PlayerCircle.welcome` finds the old seat with its team and turn.
 confuse: `presentPlayers` are connected, `undecidedPlayers` still have to choose a team, and only
 `activePlayers` can buzz or get the turn.
 
+**Two players have a special role.** `PlayerCircle.currentPlayer` has the turn and chooses the category.
+`PlayerCircle.leader` is the game leader, who reveals the answer, judges it and moves the game on with the
+`RemoteControl` on their phone. The leader sees the answer only when everybody does, because they play along.
+The app cannot hear answers: `Quiz.judge` turns the `Verdict` of the leader into points on the `Scoreboard`.
+Every quiz has its own scoreboard, but the leader stays the same in the next quiz.
+
 **The TV can be reloaded.** After every change, `Logbook` stores `GameNotes` in the `sessionStorage`.
 `Quizmaster.openRoom` restores them and opens the same room with the same `RoomKey`. If you add state that has
 to survive this, extend `takeNotes` and `restore` (or `resume`) of the class that owns it, and increase

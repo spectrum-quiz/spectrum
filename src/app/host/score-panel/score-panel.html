@@ -1,0 +1,9 @@
+<section class="flex flex-col gap-3" aria-labelledby="score-heading">
+  <h2 id="score-heading" class="text-xl font-semibold tracking-tight">Points</h2>
+  @if (scoreboard().teamRanking().length > 0) {
+    <sp-ranking [entries]="scoreboard().teamRanking()" [size]="size()" />
+    <h3 class="mt-2 font-medium text-muted">Players</h3>
+  }
+  <sp-ranking [entries]="scoreboard().playerRanking()" [size]="size()" />
+  <app-leader-picker class="mt-1" />
+</section>

@@ -7,7 +7,9 @@ import { HouseRules } from './house-rules';
 import { Player } from './player';
 import { PlayerCircle } from './player-circle';
 import { QuizNotes } from './quiz-notes';
+import { Scoreboard } from './scoreboard';
 import { SongDeck } from './song-deck';
+import { Verdict, pointsPerVerdict } from './verdict';
 
 /**
  * The steps of the game. A player chooses a category, and then one or more songs from it are
@@ -18,7 +20,8 @@ import { SongDeck } from './song-deck';
  * - `listening`: the music plays and every player may press the buzzer.
  * - `answering`: somebody pressed the buzzer. The music is paused while that player says the
  *   answer.
- * - `revealed`: everybody sees which song it was.
+ * - `revealed`: everybody sees which song it was. The game leader decides how many points the
+ *   answer is worth.
  *
  * After `revealed`, the game continues with `cueing` if another song from the same category
  * follows, with `choosing` if it is time for a new round, or with `finished` after the last round.
@@ -41,7 +44,7 @@ export type NextStep = 'song' | 'category' | 'end';
  * because several people act at the same time: when two players press the buzzer almost
  * simultaneously, the first one wins and the second press has no effect.
  *
- * The quiz does not keep any score. The players count their points themselves.
+ * The quiz cannot hear whether an answer is right. The game leader has to {@link judge} it.
  */
 export class Quiz {
   /**
@@ -74,6 +77,11 @@ export class Quiz {
    * The player who pressed the buzzer as a changeable value. Only the quiz itself may change it.
    */
   private readonly fastestPlayer = signal<Player | null>(null);
+
+  /**
+   * The decision about the answer as a changeable value. Only the quiz itself may change it.
+   */
+  private readonly givenVerdict = signal<Verdict | null>(null);
 
   /**
    * The number of completed rounds as a changeable value. Only the quiz itself may change it.
@@ -120,6 +128,24 @@ export class Quiz {
    * The player who pressed the buzzer first in this round, or `null` if nobody has pressed it yet.
    */
   readonly answeringPlayer = this.fastestPlayer.asReadonly();
+
+  /**
+   * What the game leader has decided about the answer of the {@link answeringPlayer}, or `null` if
+   * there is no decision yet.
+   */
+  readonly verdict = this.givenVerdict.asReadonly();
+
+  /**
+   * Whether somebody has answered and the game leader still has to decide how good the answer was.
+   */
+  readonly isAwaitingVerdict = computed(
+    () => this.phase() === 'revealed' && this.answeringPlayer() !== null && this.verdict() === null,
+  );
+
+  /**
+   * The points everybody has collected in this game.
+   */
+  readonly scoreboard: Scoreboard;
 
   /**
    * Seconds the answering player has left. Zero while nobody is answering.
@@ -171,7 +197,9 @@ export class Quiz {
     private readonly players: PlayerCircle,
     readonly rules: HouseRules,
     readonly roundCount: number,
-  ) {}
+  ) {
+    this.scoreboard = new Scoreboard(players);
+  }
 
   /**
    * Starts a new game and gives the turn to the first player.
@@ -210,7 +238,9 @@ export class Quiz {
     quiz.currentPhase.set(wasGuessing ? 'cueing' : notes.phase);
     if (!wasGuessing && notes.answeringPlayerId) {
       quiz.fastestPlayer.set(players.find(notes.answeringPlayerId) ?? null);
+      quiz.givenVerdict.set(notes.verdict);
     }
+    quiz.scoreboard.restore(notes.scores);
     return quiz;
   }
 
@@ -230,6 +260,8 @@ export class Quiz {
       categoryName: this.categoryName(),
       songNumber: this.songNumber(),
       answeringPlayerId: this.answeringPlayer()?.id ?? null,
+      verdict: this.verdict(),
+      scores: this.scoreboard.takeNotes(),
     };
   }
 
@@ -308,6 +340,25 @@ export class Quiz {
   }
 
   /**
+   * Gives the {@link answeringPlayer} the points their answer is worth. Works only while the answer
+   * is revealed. The decision can be changed until the game goes on. The new points then replace
+   * the old ones.
+   *
+   * @param verdict How good the answer was.
+   */
+  judge(verdict: Verdict): void {
+    const player = this.answeringPlayer();
+    if (this.phase() !== 'revealed' || !player) {
+      return;
+    }
+
+    const previousVerdict = this.verdict();
+    const previousPoints = previousVerdict ? pointsPerVerdict[previousVerdict] : 0;
+    this.scoreboard.add(player, pointsPerVerdict[verdict] - previousPoints);
+    this.givenVerdict.set(verdict);
+  }
+
+  /**
    * Throws the current song away without revealing it, for example because its video cannot be
    * played. Another song from the same category takes its place, so the broken one does not count.
    *
@@ -335,7 +386,8 @@ export class Quiz {
   }
 
   /**
-   * Leaves the revealed answer and does whatever {@link nextStep} says.
+   * Leaves the revealed answer and does whatever {@link nextStep} says. An answer that nobody has
+   * judged does not get any points.
    */
   continue(): void {
     if (this.phase() !== 'revealed') {
@@ -372,6 +424,7 @@ export class Quiz {
     }
     this.drawnSong.set(song);
     this.fastestPlayer.set(null);
+    this.givenVerdict.set(null);
     this.currentPhase.set('cueing');
   }
 
