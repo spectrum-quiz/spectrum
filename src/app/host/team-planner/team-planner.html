@@ -52,7 +52,7 @@
             }
           </sp-field>
           <ul class="mt-4 flex min-h-10 flex-wrap items-center gap-2" aria-live="polite">
-            @for (player of team.members(); track player.id + '/' + mixCount()) {
+            @for (player of team.members(); track player.id() + '/' + mixCount()) {
               <li class="animate-pop" [style.animation-delay.ms]="teamIndex * 80">
                 <sp-tag tone="primary">
                   <span class="text-lg">{{ player.name() }}</span>
@@ -70,7 +70,7 @@
   @if (players.undecidedPlayers().length > 0) {
     <div class="flex flex-wrap items-center gap-2">
       <span class="me-1 text-muted">Still choosing</span>
-      @for (player of players.undecidedPlayers(); track player.id) {
+      @for (player of players.undecidedPlayers(); track player.id()) {
         <sp-tag class="animate-pop">
           <span class="text-base">{{ player.name() }}</span>
         </sp-tag>

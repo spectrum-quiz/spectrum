@@ -3,7 +3,8 @@ import type { DataConnection, Peer } from 'peerjs';
 import { Subject } from 'rxjs';
 import { GameSnapshot } from './game-snapshot';
 import { lostContact, peerFactory } from './peer-factory';
-import { PlayerMessage, readPlayerMessage } from './player-message';
+import { JoinMessage, PlayerMessage, readPlayerMessage } from './player-message';
+import { Refusal } from './refusal';
 import { toRoomAddress } from './room-code';
 import { RoomKey, createRoomKey } from './room-key';
 
@@ -36,6 +37,14 @@ export interface ReceivedMessage {
    */
   readonly message: PlayerMessage;
 }
+
+/**
+ * Decides whether a player may come into the room.
+ *
+ * @param message The words with which the player has introduced themselves.
+ * @returns `false` if somebody in the room already uses the same name.
+ */
+export type Doorkeeper = (message: JoinMessage) => boolean;
 
 /**
  * The virtual room in which the host screen meets the phones of all players. This class is used on
@@ -122,6 +131,11 @@ export class Room {
   readonly departures = this.exit.asObservable();
 
   /**
+   * Is asked about every player who wants to come in. At first, everybody may.
+   */
+  doorkeeper: Doorkeeper = () => true;
+
+  /**
    * Makes sure the room is closed when the screen it belongs to disappears.
    */
   constructor() {
@@ -173,6 +187,11 @@ export class Room {
     line.on('data', (data) => {
       const message = readPlayerMessage(data);
       if (message?.type === 'join') {
+        if (!this.doorkeeper(message)) {
+          // The phone hangs up as soon as it has received this answer.
+          line.send({ refusal: 'name-taken' } satisfies Refusal);
+          return;
+        }
         playerId = message.playerId;
         this.letIn(playerId, line);
       }

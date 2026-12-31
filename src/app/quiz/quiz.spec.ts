@@ -86,7 +86,7 @@ describe('Quiz', () => {
       quiz.chooseCategory('Rock');
       quiz.startListening();
       quiz.buzz(players.find(id)!);
-      expect(quiz.answeringPlayer()?.id).toBe(id);
+      expect(quiz.answeringPlayer()?.id()).toBe(id);
       quiz.stop();
     }
   });

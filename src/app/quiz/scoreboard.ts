@@ -26,7 +26,7 @@ export class Scoreboard {
         .allPlayers()
         .filter((player) => player.isConnected() || this.scores().has(player))
         .map((player) => ({
-          id: player.id,
+          id: player.id(),
           name: player.name(),
           points: this.pointsOf(player),
         })),
@@ -91,7 +91,7 @@ export class Scoreboard {
    * @returns The notes. Pass them to {@link restore} to get the same points back.
    */
   takeNotes(): readonly ScoreNotes[] {
-    return [...this.scores()].map(([{ id }, points]) => ({ playerId: id, points }));
+    return [...this.scores()].map(([{ id }, points]) => ({ playerId: id(), points }));
   }
 
   /**

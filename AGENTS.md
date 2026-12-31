@@ -61,8 +61,11 @@ something new, extend `GameSnapshot` and `Quizmaster.snapshot`.
 fit the current step, because several people act at the same time. `Stage` follows the quiz and operates the
 `Jukebox`. The buzzers open only after YouTube reports that the music really plays (`cueing` → `listening`).
 
-**Players keep their seat.** The id of a player lives in the `sessionStorage` of their phone (`NameTag`). When a
-phone returns, `PlayerCircle.welcome` finds the old seat with its team and turn. Three lists are easy to
+**Players keep their seat.** The id of a player lives in the `sessionStorage` of their phone (`NameTag`). When
+somebody returns, `PlayerCircle.welcome` finds the old seat with its team, turn and points, first by the name and
+then by the id. The name counts more, because people may come back with another phone, which has another id.
+`Player.id` is therefore a signal. While somebody is connected, the `doorkeeper` of the `Room` turns everybody else
+with the same name away. Three lists are easy to
 confuse: `presentPlayers` are connected, `undecidedPlayers` still have to choose a team, and only
 `activePlayers` can buzz or get the turn.
 

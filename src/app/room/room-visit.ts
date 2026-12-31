@@ -3,6 +3,7 @@ import type { DataConnection, Peer } from 'peerjs';
 import { GameSnapshot } from './game-snapshot';
 import { lostContact, peerFactory } from './peer-factory';
 import { PlayerMessage } from './player-message';
+import { Refusal } from './refusal';
 import { toRoomAddress } from './room-code';
 
 /**
@@ -19,6 +20,13 @@ const redialDelay = 2000;
  * Name PeerJS gives to the problem that nobody can be reached under the called address.
  */
 const nobodyThere = 'peer-unavailable';
+
+/**
+ * Tells the player that somebody else in the room already uses their name.
+ */
+const nameTakenProblem =
+  'Somebody with this name is already playing. If it is you, leave the game on your other phone ' +
+  'and try again in a few seconds. Otherwise, choose another name.';
 
 /**
  * Where the player is in relation to the room:
@@ -122,12 +130,20 @@ export class RoomVisit {
 
   /**
    * Starts watching whether the player looks at the page and cleans up when the screen disappears.
+   *
+   * If the player closes the whole page, the phone hangs up as its last action. Otherwise, it would
+   * take the host screen several seconds to notice, and the player could not come back with their
+   * name in the meantime.
    */
   constructor() {
+    const window = this.document.defaultView!;
     const callAgain = () => this.callAgainAfterBreak();
+    const hangUp = () => this.hangUp();
     this.document.addEventListener('visibilitychange', callAgain);
+    window.addEventListener('pagehide', hangUp);
     inject(DestroyRef).onDestroy(() => {
       this.document.removeEventListener('visibilitychange', callAgain);
+      window.removeEventListener('pagehide', hangUp);
       this.leave();
     });
   }
@@ -186,7 +202,7 @@ export class RoomVisit {
       line.on('open', () =>
         this.say({ type: 'join', playerId: ticket.playerId, name: ticket.name }),
       );
-      line.on('data', (snapshot) => this.receive(snapshot as GameSnapshot));
+      line.on('data', (answer) => this.receive(answer as GameSnapshot | Refusal));
       line.on('iceStateChanged', (state) => {
         if (state === lostContact && line.open) {
           this.handleLostCall(peer);
@@ -206,13 +222,19 @@ export class RoomVisit {
 
   /**
    * Takes in the latest state of the game. The first one also proves that the player has been let
-   * in.
+   * in. If the player was turned away instead, the visit is over.
    *
-   * @param snapshot The state of the game sent by the host screen.
+   * @param answer What the host screen has sent.
    */
-  private receive(snapshot: GameSnapshot): void {
+  private receive(answer: GameSnapshot | Refusal): void {
+    if ('refusal' in answer) {
+      this.leave();
+      this.currentProblem.set(nameTakenProblem);
+      return;
+    }
+
     clearTimeout(this.timer);
-    this.latestSnapshot.set(snapshot);
+    this.latestSnapshot.set(answer);
     this.currentStatus.set('inside');
   }
 

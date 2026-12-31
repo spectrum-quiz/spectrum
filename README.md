@@ -20,8 +20,8 @@ rules that all code in this repository follows. Coding agents find their instruc
 3. If you want to play in teams, select **Make teams** and type in a name for each of them. You can do this
    before or after the players have joined.
 4. All players scan the QR code with their phones, or open the app and type in the room code. Everybody enters
-   a name and, if there are teams, chooses one. Select **Mix randomly** on the host screen if you prefer
-   random teams.
+   a name that nobody else in the room uses and, if there are teams, chooses one. Select **Mix randomly** on
+   the host screen if you prefer random teams.
 5. One player is the **game leader**. At first, this is whoever joined first. Select the name next to
    **Game leader** on the host screen to appoint somebody else. When everybody is ready, select **Start game**.
 6. The first player chooses a category on their phone. The host screen plays a random song from it. If
@@ -54,8 +54,13 @@ In a team game, the teams take turns in choosing a category, and so do the membe
 may press the buzzer at any time. Players can switch to another team until the game starts.
 
 People who arrive late can still join: select the room code in the top right corner of the host screen to show
-the QR code. If there are teams, they choose one first. Whoever loses the connection and comes back stays in
-their team.
+the QR code. If there are teams, they choose one first.
+
+Whoever loses the connection or closes the page can come back at any time and keeps their points, team and
+turn. The app recognises players by their name, so this even works with another phone: just enter the same name
+again.
+
+Every category can be chosen once. When all of them have been played, they can all be chosen again.
 
 No song is played twice in a game, even if it belongs to several categories. The game ends earlier if there
 are no songs left.

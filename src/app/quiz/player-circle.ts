@@ -83,33 +83,57 @@ export class PlayerCircle {
   });
 
   /**
-   * Gives a person a seat. Somebody who already has one (for example because their phone lost the
-   * connection for a moment) gets the same seat back and keeps their place in the order.
+   * Gives a person a seat. Somebody who already has one, for example because their phone lost the
+   * connection, gets the same seat back. This way they keep their team, their points and their
+   * place in the order.
    *
-   * @param id Unique text that identifies the person.
+   * People are recognised by their name, so they can even come back with another phone. Whoever
+   * comes back with the same phone may also change their name. Ask {@link isNameTaken} first.
+   *
+   * @param id Unique text by which the person's phone introduces itself.
    * @param name Name to show to the other players.
    * @returns The person who has arrived.
    */
   welcome(id: string, name: string): Player {
-    const knownPlayer = this.find(id);
-    if (knownPlayer) {
-      knownPlayer.comeBack(name);
-      return knownPlayer;
+    const ownerOfPhone = this.find(id);
+    const knownPlayer = this.findByName(name) ?? ownerOfPhone;
+    if (!knownPlayer) {
+      const newPlayer = new Player(id, name);
+      this.seats.update((seats) => [...seats, newPlayer]);
+      return newPlayer;
     }
 
-    const newPlayer = new Player(id, name);
-    this.seats.update((seats) => [...seats, newPlayer]);
-    return newPlayer;
+    if (ownerOfPhone && ownerOfPhone !== knownPlayer) {
+      // Somebody else has played with this phone before. They get the other id in exchange, so that
+      // no two people ever have the same one.
+      ownerOfPhone.id.set(knownPlayer.id());
+      ownerOfPhone.leave();
+    }
+    knownPlayer.comeBack(id, name);
+    return knownPlayer;
+  }
+
+  /**
+   * Tells whether somebody else with the same name is already there. If the phone of that person
+   * cannot be reached, the name is free, because it is most likely them who are coming back.
+   *
+   * @param id Unique text by which the phone of the arriving person introduces itself.
+   * @param name Name the arriving person typed in.
+   * @returns `true` if the person needs another name.
+   */
+  isNameTaken(id: string, name: string): boolean {
+    const owner = this.findByName(name);
+    return owner !== undefined && owner.isConnected() && owner.id() !== id;
   }
 
   /**
    * Looks for a person in the circle.
    *
-   * @param id Unique text that identifies the person.
-   * @returns The person, or `undefined` if they never joined.
+   * @param id Unique text by which the person's phone introduces itself.
+   * @returns The person, or `undefined` if nobody has joined with this phone.
    */
   find(id: string): Player | undefined {
-    return this.seats().find((player) => player.id === id);
+    return this.seats().find((player) => player.id() === id);
   }
 
   /**
@@ -158,12 +182,12 @@ export class PlayerCircle {
   takeNotes(): PlayerCircleNotes {
     return {
       players: this.seats().map(({ id, name, team }) => ({
-        id,
+        id: id(),
         name: name(),
         teamId: team()?.id ?? null,
       })),
-      turns: this.turns().map(({ id }) => id),
-      appointedLeaderId: this.appointedLeader()?.id ?? null,
+      turns: this.turns().map(({ id }) => id()),
+      appointedLeaderId: this.appointedLeader()?.id() ?? null,
       teams: this.teams.takeNotes(),
     };
   }
@@ -183,8 +207,19 @@ export class PlayerCircle {
       return player;
     });
     this.seats.set(players);
-    this.turns.set(notes.turns.flatMap((id) => players.find((player) => player.id === id) ?? []));
-    this.appointedLeader.set(players.find(({ id }) => id === notes.appointedLeaderId) ?? null);
+    this.turns.set(notes.turns.flatMap((id) => players.find((player) => player.id() === id) ?? []));
+    this.appointedLeader.set(players.find(({ id }) => id() === notes.appointedLeaderId) ?? null);
+  }
+
+  /**
+   * Looks for a person by their name.
+   *
+   * @param name The name to look for. Capital letters make no difference, because many phones add
+   *   them on their own.
+   * @returns The person, or `undefined` if nobody has this name.
+   */
+  private findByName(name: string): Player | undefined {
+    return this.seats().find((player) => player.name().toLowerCase() === name.toLowerCase());
   }
 
   /**

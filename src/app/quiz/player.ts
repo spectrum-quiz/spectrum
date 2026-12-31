@@ -6,7 +6,14 @@ import { Team } from './team';
  */
 export class Player {
   /**
-   * Name the person typed in on their phone. It is shown to everybody.
+   * Unique text by which the person's phone introduces itself. It changes if the person goes on
+   * playing with another phone.
+   */
+  readonly id = signal('');
+
+  /**
+   * Name the person typed in on their phone. It is shown to everybody. No two people in the same
+   * room share a name.
    */
   readonly name = signal('');
 
@@ -22,13 +29,11 @@ export class Player {
   readonly team = signal<Team | null>(null);
 
   /**
-   * @param id Unique text that identifies this person, because two people may share a name.
+   * @param id Unique text by which the person's phone introduces itself.
    * @param name Name the person typed in on their phone.
    */
-  constructor(
-    readonly id: string,
-    name: string,
-  ) {
+  constructor(id: string, name: string) {
+    this.id.set(id);
     this.name.set(name);
   }
 
@@ -50,11 +55,13 @@ export class Player {
   }
 
   /**
-   * Notes that the person's phone can be reached again.
+   * Notes that the person can be reached again, maybe with another phone.
    *
+   * @param id Unique text by which the phone introduces itself.
    * @param name Name the person typed in this time. It may differ from the previous one.
    */
-  comeBack(name: string): void {
+  comeBack(id: string, name: string): void {
+    this.id.set(id);
     this.name.set(name);
     this.isConnected.set(true);
   }

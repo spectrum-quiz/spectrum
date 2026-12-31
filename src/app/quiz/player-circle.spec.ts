@@ -62,6 +62,40 @@ describe('PlayerCircle', () => {
     ]);
   });
 
+  it('recognises people by their name if they come back with another phone', () => {
+    const circle = createCircle();
+    const anna = circle.find('1')!;
+    circle.teams.prepare();
+    anna.team.set(circle.teams.teams()[0]);
+    circle.passTurn();
+    anna.leave();
+    expect(circle.isNameTaken('new phone', 'anna')).toBe(false);
+    expect(circle.welcome('new phone', 'anna')).toBe(anna);
+    expect(anna.isConnected()).toBe(true);
+    expect(anna.team()).toBe(circle.teams.teams()[0]);
+    expect(circle.find('new phone')).toBe(anna);
+    expect(circle.find('1')).toBeUndefined();
+    expect(circle.currentPlayer()).toBe(anna);
+    expect(circle.allPlayers()).toHaveLength(3);
+  });
+
+  it('does not let two people use the same name at the same time', () => {
+    const circle = createCircle();
+    expect(circle.isNameTaken('new phone', 'ANNA')).toBe(true);
+    expect(circle.isNameTaken('new phone', 'Dan')).toBe(false);
+    expect(circle.isNameTaken('1', 'Anna')).toBe(false);
+  });
+
+  it('gives every person an own id, even if they swap their phones', () => {
+    const circle = createCircle();
+    const [anna, ben] = circle.allPlayers();
+    anna.leave();
+    expect(circle.welcome('2', 'Anna')).toBe(anna);
+    expect([anna.id(), ben.id()]).toEqual(['2', '1']);
+    expect([anna.isConnected(), ben.isConnected()]).toEqual([true, false]);
+    expect(circle.welcome('1', 'Ben')).toBe(ben);
+  });
+
   it('is led by the first player until the host appoints somebody else', () => {
     const circle = new PlayerCircle();
     expect(circle.leader()).toBeNull();

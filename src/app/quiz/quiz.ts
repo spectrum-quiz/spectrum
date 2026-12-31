@@ -284,7 +284,7 @@ export class Quiz {
       song: this.song(),
       categoryName: this.categoryName(),
       songNumber: this.songNumber(),
-      answeringPlayerId: this.answeringPlayer()?.id ?? null,
+      answeringPlayerId: this.answeringPlayer()?.id() ?? null,
       verdict: this.verdict(),
       scores: this.scoreboard.takeNotes(),
     };

@@ -15,7 +15,7 @@
     and when the next song starts.
   </p>
   <div class="mt-5 flex flex-wrap gap-2.5" role="group" aria-labelledby="leader-heading">
-    @for (player of players.presentPlayers(); track player.id) {
+    @for (player of players.presentPlayers(); track player.id()) {
       <sp-tag
         [tone]="player === players.leader() ? 'primary' : 'neutral'"
         [pressed]="player === players.leader()"

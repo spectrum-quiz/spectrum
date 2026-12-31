@@ -4,7 +4,7 @@
 
   <app-room-door>
     <ul class="flex flex-wrap justify-center gap-2.5" aria-live="polite">
-      @for (player of players.presentPlayers(); track player.id) {
+      @for (player of players.presentPlayers(); track player.id()) {
         <li class="animate-pop">
           <sp-tag tone="primary">
             <span class="text-xl">{{ player.name() }}</span>
@@ -15,7 +15,7 @@
     @if (players.missingPlayers().length > 0) {
       <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
         <span class="text-lg text-muted">Returning on their own</span>
-        @for (player of players.missingPlayers(); track player.id) {
+        @for (player of players.missingPlayers(); track player.id()) {
           <sp-tag>
             <span class="text-lg">{{ player.name() }}</span>
           </sp-tag>

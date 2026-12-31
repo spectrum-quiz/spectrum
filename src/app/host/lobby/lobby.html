@@ -96,7 +96,7 @@
 </main>
 
 <ng-template #names let-players>
-  @for (player of players; track player.id) {
+  @for (player of players; track player.id()) {
     <sp-tag class="animate-pop" tone="primary">
       <span class="text-base">{{ player.name() }}</span>
     </sp-tag>

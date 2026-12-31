@@ -11,6 +11,7 @@ import { Quizmaster } from './quizmaster';
 describe('Quizmaster', () => {
   const messages = new Subject<ReceivedMessage>();
   const departures = new Subject<string>();
+  let room: Pick<Room, 'doorkeeper'>;
   let announcements: GameSnapshot[];
   let quizmaster: Quizmaster;
   let latestNotes: GameNotes | null;
@@ -36,13 +37,15 @@ describe('Quizmaster', () => {
   function loadPage(): void {
     announcements = [];
     const key = signal<RoomKey | null>(null);
-    const room = {
+    const fakeRoom = {
+      doorkeeper: () => true,
       messages,
       departures,
       announce: (snapshot: GameSnapshot) => announcements.push(snapshot),
       key,
       open: (newKey = { code: 'KQTB', secret: 'secret' }) => key.set(newKey),
     };
+    room = fakeRoom;
     const logbook = {
       open: () => Promise.resolve(latestNotes),
       write: (notes: GameNotes) => (latestNotes = structuredClone(notes)),
@@ -51,7 +54,7 @@ describe('Quizmaster', () => {
     TestBed.configureTestingModule({
       providers: [
         Quizmaster,
-        { provide: Room, useValue: room },
+        { provide: Room, useValue: fakeRoom },
         { provide: Logbook, useValue: logbook },
       ],
     });
@@ -142,6 +145,28 @@ describe('Quizmaster', () => {
     quizmaster.endQuiz();
     quizmaster.startQuiz();
     expect(readPoints(announce())).toEqual([0, 0]);
+  });
+
+  it('gives players their points back if they return with another phone', () => {
+    hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    hear('2', { type: 'join', playerId: '2', name: 'Ben' });
+    quizmaster.startQuiz();
+    hear('1', { type: 'choose-category', category: 'Rock' });
+    quizmaster.quiz()?.startListening();
+    hear('2', { type: 'buzz' });
+    hear('1', { type: 'reveal' });
+    hear('1', { type: 'judge', verdict: 'right' });
+
+    const newPhone = { type: 'join', playerId: '3', name: 'Ben' } as const;
+    expect(room.doorkeeper(newPhone)).toBe(false);
+    departures.next('2');
+    expect(room.doorkeeper(newPhone)).toBe(true);
+    const { players, answeringPlayer, currentPlayer } = hear('3', newPhone);
+    expect(players.map(({ id, points }) => [id, points])).toEqual([
+      ['1', 0],
+      ['3', 2],
+    ]);
+    expect([answeringPlayer?.id, currentPlayer?.id]).toEqual(['3', '3']);
   });
 
   it('returns to the lobby with the same players', () => {

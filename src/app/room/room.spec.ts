@@ -140,6 +140,31 @@ describe('Room and RoomVisit', () => {
     expect(visit.problem()).toContain('could not be reached');
   });
 
+  it('explains why a player is not let in', async () => {
+    room.doorkeeper = ({ name }) => name !== 'Anna';
+    await enter();
+    expect(visit.status()).toBe('outside');
+    expect(visit.problem()).toContain('Somebody with this name is already playing');
+    expect(messages).toEqual([]);
+
+    visit.enter({ roomCode: room.code(), playerId: 'anna', name: 'Annabel' });
+    await settle();
+    expect(visit.status()).toBe('inside');
+    expect(visit.problem()).toBe('');
+  });
+
+  it('stops calling if somebody else has taken over the name in the meantime', async () => {
+    await enter();
+    room.doorkeeper = () => false;
+    network.peers[0].lines[0].close();
+    expect(visit.status()).toBe('returning');
+    await vi.advanceTimersByTimeAsync(2001);
+    expect(visit.status()).toBe('outside');
+    const callCount = network.peers.length;
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(network.peers).toHaveLength(callCount);
+  });
+
   it('returns to the room on its own after the connection was lost', async () => {
     await enter();
     network.peers[0].lines[0].close();
@@ -176,6 +201,17 @@ describe('Room and RoomVisit', () => {
 
     visit.say({ type: 'buzz' });
     expect(messages.at(-1)?.message.type).toBe('buzz');
+  });
+
+  it('notices at once when a player closes the page, and lets them return', async () => {
+    await enter();
+    window.dispatchEvent(new Event('pagehide'));
+    expect(departures).toEqual(['anna']);
+
+    // Some browsers keep a closed page in memory and show it again when the player goes back.
+    document.dispatchEvent(new Event('visibilitychange'));
+    await settle();
+    expect(visit.status()).toBe('inside');
   });
 
   it('notices when a player leaves', async () => {

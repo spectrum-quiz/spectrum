@@ -172,6 +172,7 @@ export class Quizmaster {
    * Starts listening to the players and announces every change of the game to them.
    */
   constructor() {
+    this.room.doorkeeper = ({ playerId, name }) => !this.players.isNameTaken(playerId, name);
     this.room.messages
       .pipe(takeUntilDestroyed())
       .subscribe(({ playerId, message }) => this.handleMessage(playerId, message));
@@ -330,7 +331,7 @@ export class Quizmaster {
    */
   private summarize(player: Player): PlayerSummary {
     return {
-      id: player.id,
+      id: player.id(),
       name: player.name(),
       teamId: player.team()?.id ?? null,
       points: this.quiz()?.scoreboard.pointsOf(player) ?? 0,
