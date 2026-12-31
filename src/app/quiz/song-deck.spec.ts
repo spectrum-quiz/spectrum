@@ -9,7 +9,7 @@ describe('SongDeck', () => {
    * Creates a song.
    */
   function createSong(title: string, artist: string, youtubeVideoId: string): Song {
-    return { title, artist, youtubeVideoId, startAtSeconds: 0 };
+    return { title, artist, youtubeVideoId, startAtSeconds: 0, tags: ['Rock'] };
   }
 
   it('hands out every song once', () => {

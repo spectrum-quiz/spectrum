@@ -11,7 +11,9 @@ rules that all code in this repository follows. Coding agents find their instruc
 
 1. Open the app on a screen that everybody can see, such as a laptop, a projector or a TV set. This is the
    **host screen**. Select **Host a game**.
-2. Upload a songbook or use the sample. Then set the rules:
+2. The songbook **World hits** is already selected, so you can start right away. Select **Change** to play with
+   the instrumentals of the same songs or with [your own songbook](#write-your-own-songbook). Then set the
+   rules:
    - **Rounds:** how often somebody chooses a category before the game is over (up to 50).
    - **Songs per category:** how many songs are played in each round (up to 25).
    - **Time to answer:** 5 to 30 seconds.
@@ -60,27 +62,38 @@ are no songs left.
 
 To stop early, select **End game** at the top of the host screen. Everybody then returns to the lobby.
 
+## The songbooks that come with the app
+
+- **World hits** is the default songbook. It contains 160 songs that almost everybody knows, in 16 categories
+  such as "80s synth-pop", "2000s hip hop" or "2010s electro pop". Some songs belong to two of them. It uses
+  the official videos of the artists.
+- **World hits: instrumentals** contains the same songs without the vocals, which makes them much harder to
+  recognise. It uses official instrumentals if there are any, and otherwise the most popular ones from other
+  people.
+
+YouTube blocks some videos in some countries, and videos can disappear at any time. The app skips them during
+the game. To replace one, change its link in the files in
+[`public/songbooks`](public/songbooks). Both files have to contain the same songs with the same tags in the same
+order, which is checked by a test.
+
 ## Write your own songbook
 
 A songbook is a JSON file, which is a plain text file with a fixed structure. The easiest way to start is
-to select **Download it as a template** in the lobby and to change the downloaded file.
+to select **Change** and then **Download the default songbook as a template** in the lobby, and to change the
+downloaded file.
 
 ```json
 {
   "title": "Birthday party",
-  "categories": [
+  "songs": [
     {
-      "name": "Hits of the 80s",
-      "songs": [
-        {
-          "title": "Take On Me",
-          "artist": "a-ha",
-          "youtubeUrl": "https://www.youtube.com/watch?v=djV11Xbc914",
-          "year": 1985,
-          "album": "Hunting High and Low",
-          "startAt": "0:12"
-        }
-      ]
+      "title": "Take On Me",
+      "artist": "a-ha",
+      "youtubeUrl": "https://www.youtube.com/watch?v=djV11Xbc914",
+      "startAt": "0:03",
+      "year": 1985,
+      "album": "Hunting High and Low",
+      "tags": ["80s synth-pop", "80s MTV pop"]
     }
   ]
 }
@@ -89,15 +102,18 @@ to select **Download it as a template** in the lobby and to change the downloade
 | Entry                | Required | Meaning                                                                        |
 | -------------------- | -------- | ------------------------------------------------------------------------------ |
 | `title`              | yes      | Name of the game.                                                              |
-| `categories`         | yes      | List of categories. At least one.                                              |
-| `categories[].name`  | yes      | Name of the category. Every name can be used only once.                        |
-| `categories[].songs` | yes      | List of songs. At least one. Each song is played once per game.                |
+| `songs`              | yes      | List of songs. At least one.                                                   |
 | `songs[].title`      | yes      | Name of the song.                                                              |
 | `songs[].artist`     | yes      | Person or band that performs the song.                                         |
 | `songs[].youtubeUrl` | yes      | Link to the video. All common kinds of YouTube links work.                     |
+| `songs[].tags`       | yes      | List of categories the song belongs to. At least one.                          |
 | `songs[].year`       | no       | Year the song came out. It is shown together with the answer.                  |
 | `songs[].album`      | no       | Album the song belongs to. It is shown together with the answer.               |
 | `songs[].startAt`    | no       | Where in the video the song starts, for example `"1:05"` to skip a long intro. |
+
+Every tag becomes a category that the players can choose. A song with several tags is part of several
+categories. Write a tag in the same way for all songs that belong together. The categories appear in the order
+in which their tags are used for the first time.
 
 Write `startAt` the way YouTube shows it: minutes and seconds, or `"1:02:30"` with hours. Without it, the
 video plays from the beginning. If you prefer plain seconds, use `"startAtSeconds": 65` instead.
@@ -184,7 +200,7 @@ Open `spectrum/` as a workspace folder in VS Code to use format on save and the 
 | `src/app/player`   | Everything the phones show.                                                            |
 | `src/app/ui`       | Reusable building blocks that know nothing about the game, such as buttons.            |
 | `src/app/showcase` | A page that shows these building blocks. Open it under `/#/showcase`.                  |
-| `public/songbooks` | The sample songbook.                                                                   |
+| `public/songbooks` | The songbooks that come with the app.                                                  |
 
 The quiz runs only on the host screen. Whenever something changes, the host screen sends a snapshot of the
 game to all phones. The phones display it and send back what their players do. The `Quizmaster` connects both

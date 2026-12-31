@@ -1,4 +1,3 @@
-import { Category } from './category';
 import { Song } from './song';
 import { Songbook } from './songbook';
 import { SongbookError } from './songbook-error';
@@ -68,36 +67,17 @@ export class SongbookReader {
     const place = 'The songbook';
     const entries = this.readEntries(content, place);
     const title = this.readText(entries, 'title', place);
-    const categories = this.readList(entries, 'categories', place).map((category, index) =>
-      this.readCategory(category, `Category ${index + 1}`),
-    );
-    this.checkNamesAreUnique(categories);
-    return { title, categories };
-  }
-
-  /**
-   * Reads one category including all of its songs.
-   *
-   * @param content The part of the file that describes the category.
-   * @param place Where this category is located, for example "Category 2". Used in problem
-   *   descriptions.
-   * @returns The category. It may be incomplete if problems were noted on the way.
-   */
-  private readCategory(content: unknown, place: string): Category {
-    const entries = this.readEntries(content, place);
-    const name = this.readText(entries, 'name', place);
     const songs = this.readList(entries, 'songs', place).map((song, index) =>
-      this.readSong(song, `${place}, song ${index + 1}`),
+      this.readSong(song, `Song ${index + 1}`),
     );
-    return { name, songs };
+    return { title, songs };
   }
 
   /**
    * Reads one song.
    *
    * @param content The part of the file that describes the song.
-   * @param place Where this song is located, for example "Category 2, song 5". Used in problem
-   *   descriptions.
+   * @param place Where this song is located, for example "Song 5". Used in problem descriptions.
    * @returns The song. It may be incomplete if problems were noted on the way.
    */
   private readSong(content: unknown, place: string): Song {
@@ -107,6 +87,7 @@ export class SongbookReader {
       artist: this.readText(entries, 'artist', place),
       youtubeVideoId: this.readVideoId(entries, place),
       startAtSeconds: this.readStart(entries, place),
+      tags: this.readTags(entries, place),
       year: this.readOptionalWholeNumber(entries, 'year', place),
       album: this.readOptionalText(entries, 'album', place),
     };
@@ -249,16 +230,22 @@ export class SongbookReader {
   }
 
   /**
-   * Notes a problem for every category name that is used more than once. Players choose a category
-   * by its name, so two categories with the same name could not be told apart.
+   * Reads the tags of a song.
    *
-   * @param categories All categories of the songbook.
+   * @param entries The group that describes the song.
+   * @param place Where the song is located. Used in problem descriptions.
+   * @returns The tags without surrounding spaces. If a tag is repeated, only the first one is kept.
    */
-  private checkNamesAreUnique(categories: readonly Category[]): void {
-    const names = categories.map((category) => category.name).filter(Boolean);
-    const repeatedNames = new Set(names.filter((name, index) => names.indexOf(name) !== index));
-    for (const name of repeatedNames) {
-      this.problems.push(`The category name "${name}" is used more than once.`);
+  private readTags(entries: UncheckedEntries, place: string): readonly string[] {
+    const tags = new Map<string, string>();
+    for (const tag of this.readList(entries, 'tags', place)) {
+      if (typeof tag !== 'string' || !tag.trim()) {
+        this.problems.push(`${place} has a tag that is not a text or that is empty.`);
+        continue;
+      }
+      const key = tag.trim().toLowerCase();
+      tags.set(key, tags.get(key) ?? tag.trim());
     }
+    return [...tags.values()];
   }
 }

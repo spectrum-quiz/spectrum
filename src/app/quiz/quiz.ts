@@ -1,4 +1,5 @@
 import { computed, signal } from '@angular/core';
+import { sortIntoCategories } from '../songbook/category';
 import { Song } from '../songbook/song';
 import { Songbook } from '../songbook/songbook';
 import { CategorySummary } from './category-summary';
@@ -185,12 +186,12 @@ export class Quiz {
   /**
    * Use {@link start} or {@link resume} to get a game.
    *
-   * @param decks One deck of songs per category of the songbook.
+   * @param decks One deck of songs per category.
    * @param players The people who take part.
    * @param rules What the group has agreed on for this game.
    * @param roundCount The number of rounds in this game. This is less than the host has asked for
    *   if the songbook does not have enough songs. The game can still end earlier if videos are
-   *   broken or if the same song belongs to several categories.
+   *   broken or if some songs belong to several categories.
    */
   private constructor(
     private readonly decks: readonly SongDeck[],
@@ -204,18 +205,19 @@ export class Quiz {
   /**
    * Starts a new game and gives the turn to the first player.
    *
-   * @param songbook The categories and songs to play with.
+   * @param songbook The songs to play with.
    * @param players The people who take part.
    * @param rules What the group has agreed on for this game.
    * @returns The game. The first player may choose a category right away.
    */
   static start(songbook: Songbook, players: PlayerCircle, rules: HouseRules): Quiz {
-    const decks = songbook.categories.map((category) => new SongDeck(category));
-    const possibleRounds = decks
+    const decks = sortIntoCategories(songbook.songs).map((category) => new SongDeck(category));
+    const roundsOfAllDecks = decks
       .map((deck) => Math.ceil(deck.songsLeft() / rules.songsPerCategory))
       .reduce((sum, rounds) => sum + rounds, 0);
+    const roundCount = Math.min(rules.rounds, songbook.songs.length, roundsOfAllDecks);
     players.passTurn();
-    return new Quiz(decks, players, rules, Math.min(rules.rounds, possibleRounds));
+    return new Quiz(decks, players, rules, roundCount);
   }
 
   /**

@@ -46,6 +46,13 @@ export class Quizmaster {
   readonly players = new PlayerCircle();
 
   /**
+   * Whether the quizmaster has already looked into the logbook. Before that, nobody knows whether
+   * an earlier game with another songbook goes on. The room is opened right afterwards, so this is
+   * known as soon as there is a key.
+   */
+  readonly isPrepared = computed(() => this.room.key() !== null);
+
+  /**
    * The songs the quiz is played with, or `null` if none have been selected yet.
    */
   readonly songbook = signal<Songbook | null>(null);

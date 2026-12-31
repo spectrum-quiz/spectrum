@@ -3,19 +3,19 @@
     <div>
       <p class="text-lg font-semibold">{{ songbook.title }}</p>
       <p class="mt-0.5 text-sm text-muted">
-        {{ songCount() }} songs in {{ songbook.categories.length }} categories
+        {{ songbook.songs.length }} songs in {{ categoryNames().length }} categories
       </p>
     </div>
     <sp-button variant="secondary" size="compact" (activated)="clear()">Change</sp-button>
   </div>
-  <div class="mt-4 flex flex-wrap gap-2">
-    @for (category of songbook.categories; track category.name) {
-      <sp-tag>{{ category.name }}</sp-tag>
-    }
-  </div>
+  <p class="mt-2 text-xs leading-snug text-secondary">{{ categoryNames().join(' · ') }}</p>
+} @else if (isOpening()) {
+  <p class="text-muted" role="status">Opening the songbook…</p>
 } @else {
-  <sp-file-drop accept=".json,application/json" (fileChosen)="open($event)">
-    <span class="font-semibold">Upload your songbook</span>
+  <sp-choice-list stacked [choices]="shelfChoices" (chosen)="takeFromShelf($event)" />
+
+  <sp-file-drop class="mt-3 block" accept=".json,application/json" (fileChosen)="open($event)">
+    <span class="font-semibold">Upload your own songbook</span>
     <span class="text-sm text-muted">Drop a JSON file here or click to browse</span>
   </sp-file-drop>
 
@@ -31,14 +31,11 @@
     </div>
   }
 
-  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-    <sp-button variant="secondary" (activated)="openSample()">Use the sample songbook</sp-button>
-    <a
-      class="rounded-sm text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary"
-      download="spectrum-songbook.json"
-      [href]="sampleAddress"
-    >
-      Download it as a template
-    </a>
-  </div>
+  <a
+    class="mt-3 inline-block rounded-sm text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary"
+    download="spectrum-songbook.json"
+    [href]="shelf.defaultSongbook.address"
+  >
+    Download the default songbook as a template
+  </a>
 }

@@ -26,6 +26,13 @@ export interface Song {
   readonly startAtSeconds: number;
 
   /**
+   * Short descriptions of the song, for example "80s synth-pop" and "One-hit wonders". Every tag is
+   * the name of a category the song belongs to. There is always at least one, and none of them is
+   * repeated.
+   */
+  readonly tags: readonly string[];
+
+  /**
    * Year the song came out, for example 1985. Missing if the author of the songbook did not provide
    * it.
    */
@@ -38,8 +45,8 @@ export interface Song {
 }
 
 /**
- * Tells whether two entries of a songbook are the same song. Authors may list a song in several
- * categories, sometimes even with different videos.
+ * Tells whether two entries of a songbook are the same song. Authors of long songbooks may list a
+ * song twice by mistake, sometimes even with different videos.
  *
  * @param one The first song.
  * @param other The second song.

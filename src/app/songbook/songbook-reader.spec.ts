@@ -22,29 +22,32 @@ describe('SongbookReader', () => {
     artist: 'a-ha',
     youtubeUrl: 'https://youtu.be/djV11Xbc914',
     year: 1985,
+    tags: ['80s', ' Synth-pop '],
   };
 
   it('reads a complete songbook', () => {
-    const text = JSON.stringify({ title: 'Party', categories: [{ name: '80s', songs: [song] }] });
+    const text = JSON.stringify({ title: 'Party', songs: [song] });
 
     expect(new SongbookReader().read(text)).toEqual({
       title: 'Party',
-      categories: [
+      songs: [
         {
-          name: '80s',
-          songs: [
-            {
-              title: 'Take On Me',
-              artist: 'a-ha',
-              youtubeVideoId: 'djV11Xbc914',
-              startAtSeconds: 0,
-              year: 1985,
-              album: undefined,
-            },
-          ],
+          title: 'Take On Me',
+          artist: 'a-ha',
+          youtubeVideoId: 'djV11Xbc914',
+          startAtSeconds: 0,
+          tags: ['80s', 'Synth-pop'],
+          year: 1985,
+          album: undefined,
         },
       ],
     });
+  });
+
+  it('keeps a repeated tag only once', () => {
+    const songs = [{ ...song, tags: ['Pop', '80s', 'pop '] }];
+    const songbook = new SongbookReader().read(JSON.stringify({ title: 'Party', songs }));
+    expect(songbook.songs[0].tags).toEqual(['Pop', '80s']);
   });
 
   it.each([
@@ -54,15 +57,13 @@ describe('SongbookReader', () => {
     [{}, 0],
   ])('reads where a song with %o starts', (start, seconds) => {
     const songs = [{ ...song, ...start }];
-    const text = JSON.stringify({ title: 'Party', categories: [{ name: '80s', songs }] });
-    const songbook = new SongbookReader().read(text);
-    expect(songbook.categories[0].songs[0].startAtSeconds).toBe(seconds);
+    const songbook = new SongbookReader().read(JSON.stringify({ title: 'Party', songs }));
+    expect(songbook.songs[0].startAtSeconds).toBe(seconds);
   });
 
   it.each(['65', '1:75', 65, null])('explains that %o is not a timestamp', (startAt) => {
-    const categories = [{ name: '80s', songs: [{ ...song, startAt }] }];
-    expect(findProblems({ title: 'Party', categories })).toEqual([
-      'Category 1, song 1 has a "startAt" that is not a timestamp like "1:05".',
+    expect(findProblems({ title: 'Party', songs: [{ ...song, startAt }] })).toEqual([
+      'Song 1 has a "startAt" that is not a timestamp like "1:05".',
     ]);
   });
 
@@ -74,24 +75,33 @@ describe('SongbookReader', () => {
 
   it('lists every problem together with its place', () => {
     const problems = findProblems({
-      categories: [
-        { name: '80s', songs: [{ ...song, artist: '', year: '1985' }] },
-        { name: '80s', songs: [{ ...song, youtubeUrl: 'https://example.com' }] },
-        { name: '90s', songs: [] },
-        'not a category',
+      songs: [
+        { ...song, artist: '', year: '1985' },
+        { ...song, youtubeUrl: 'https://example.com', tags: ['80s', ' ', 90] },
+        { ...song, tags: [] },
+        'not a song',
       ],
     });
 
     expect(problems).toEqual([
       'The songbook needs "title", a text that is not empty.',
-      'Category 1, song 1 needs "artist", a text that is not empty.',
-      'Category 1, song 1 has a "year" that is not a whole number of zero or more.',
-      'Category 2, song 1 has a "youtubeUrl" that is not a link to a YouTube video.',
-      'Category 3 needs "songs", a list with at least one entry.',
-      'Category 4 must be an object in curly brackets.',
-      'Category 4 needs "name", a text that is not empty.',
-      'Category 4 needs "songs", a list with at least one entry.',
-      'The category name "80s" is used more than once.',
+      'Song 1 needs "artist", a text that is not empty.',
+      'Song 1 has a "year" that is not a whole number of zero or more.',
+      'Song 2 has a "youtubeUrl" that is not a link to a YouTube video.',
+      'Song 2 has a tag that is not a text or that is empty.',
+      'Song 2 has a tag that is not a text or that is empty.',
+      'Song 3 needs "tags", a list with at least one entry.',
+      'Song 4 must be an object in curly brackets.',
+      'Song 4 needs "title", a text that is not empty.',
+      'Song 4 needs "artist", a text that is not empty.',
+      'Song 4 needs "youtubeUrl", a text that is not empty.',
+      'Song 4 needs "tags", a list with at least one entry.',
+    ]);
+  });
+
+  it('needs at least one song', () => {
+    expect(findProblems({ title: 'Party', songs: [] })).toEqual([
+      'The songbook needs "songs", a list with at least one entry.',
     ]);
   });
 });

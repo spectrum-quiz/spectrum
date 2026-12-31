@@ -44,12 +44,12 @@ describe('Stage', () => {
 
     players = new PlayerCircle();
     players.welcome('1', 'Anna');
-    const song = { artist: 'Artist', startAtSeconds: 12 };
+    const song = { artist: 'Artist', startAtSeconds: 12, tags: ['Rock'] };
     const songs = [
       { ...song, title: 'Song One', youtubeVideoId: 'video-1' },
       { ...song, title: 'Song Two', youtubeVideoId: 'video-2' },
     ];
-    quiz = Quiz.start({ title: 'Party', categories: [{ name: 'Rock', songs }] }, players, {
+    quiz = Quiz.start({ title: 'Party', songs }, players, {
       rounds: 5,
       songsPerCategory: 1,
       answerSeconds: 10,

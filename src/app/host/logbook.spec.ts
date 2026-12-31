@@ -50,7 +50,7 @@ describe('Logbook', () => {
   it('remembers the latest entry when the page is reloaded', async () => {
     const logbook = loadPage();
     await logbook.open();
-    logbook.write({ ...notes, songbook: { title: 'Old', categories: [] } });
+    logbook.write({ ...notes, songbook: { title: 'Old', songs: [] } });
     logbook.write(notes);
     reservations.clear();
     expect(await loadPage().open()).toEqual(notes);

@@ -19,15 +19,12 @@ describe('Quizmaster', () => {
     vi.useFakeTimers();
     latestNotes = null;
     loadPage();
-    const song = { artist: 'Artist', startAtSeconds: 0 };
+    const song = { artist: 'Artist', startAtSeconds: 0, tags: ['Rock'] };
     const songs = [
       { ...song, title: 'Song One', youtubeVideoId: 'video-1' },
       { ...song, title: 'Song Two', youtubeVideoId: 'video-2' },
     ];
-    quizmaster.songbook.set({
-      title: 'Party',
-      categories: [{ name: 'Rock', songs }],
-    });
+    quizmaster.songbook.set({ title: 'Party', songs });
   });
 
   afterEach(() => vi.useRealTimers());

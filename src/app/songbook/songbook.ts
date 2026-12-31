@@ -1,7 +1,8 @@
-import { Category } from './category';
+import { Song } from './song';
 
 /**
- * Everything needed to play one game: a title and a list of categories filled with songs.
+ * Everything needed to play one game: a title and a list of songs. The tags of the songs decide
+ * which categories the players can choose from.
  *
  * A songbook starts its life as a JSON file (a plain text file with a fixed structure) that anybody
  * can write. The `SongbookReader` turns such a file into this object.
@@ -13,7 +14,7 @@ export interface Songbook {
   readonly title: string;
 
   /**
-   * The categories players can choose from. There is always at least one.
+   * All songs that can be played. There is always at least one.
    */
-  readonly categories: readonly Category[];
+  readonly songs: readonly Song[];
 }

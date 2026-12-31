@@ -9,11 +9,13 @@
     </div>
   </sp-panel>
 
-  <div class="flex min-w-0 flex-col gap-4">
-    <sp-panel labelledBy="songbook-heading">
-      <h2 id="songbook-heading" class="mb-3 text-xl font-semibold tracking-tight">Songbook</h2>
-      <app-songbook-picker [(songbook)]="quizmaster.songbook" />
-    </sp-panel>
+  <div class="flex min-w-0 flex-col gap-3">
+    @if (quizmaster.isPrepared()) {
+      <sp-panel labelledBy="songbook-heading">
+        <h2 id="songbook-heading" class="mb-2 text-xl font-semibold tracking-tight">Songbook</h2>
+        <app-songbook-picker [(songbook)]="quizmaster.songbook" />
+      </sp-panel>
+    }
 
     @if (quizmaster.songbook()) {
       <sp-panel labelledBy="rules-heading">

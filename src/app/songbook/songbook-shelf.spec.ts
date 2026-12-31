@@ -1,0 +1,64 @@
+import defaultSongbook from '../../../public/songbooks/default.json';
+import instrumentalSongbook from '../../../public/songbooks/instrumentals.json';
+import { Song, isSameSong } from './song';
+import { SongbookReader } from './songbook-reader';
+import { SongbookShelf } from './songbook-shelf';
+
+describe('SongbookShelf', () => {
+  const files: Record<string, unknown> = {
+    'songbooks/default.json': defaultSongbook,
+    'songbooks/instrumentals.json': instrumentalSongbook,
+  };
+
+  beforeEach(() => {
+    vi.stubGlobal('fetch', (address: string) =>
+      Promise.resolve(
+        address in files
+          ? new Response(JSON.stringify(files[address]))
+          : new Response('Not found', { status: 404 }),
+      ),
+    );
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('contains only songbooks without mistakes, each with the title that is on its spine', async () => {
+    const shelf = new SongbookShelf();
+    for (const { address, title } of shelf.songbooks) {
+      expect((await shelf.take(address)).title).toBe(title);
+    }
+  });
+
+  it('reports a songbook that cannot be downloaded', async () => {
+    await expect(new SongbookShelf().take('songbooks/lost.json')).rejects.toThrow('lost.json');
+  });
+
+  describe('songbooks', () => {
+    const reader = new SongbookReader();
+    const original = reader.read(JSON.stringify(defaultSongbook));
+    const instrumental = reader.read(JSON.stringify(instrumentalSongbook));
+
+    it('contain the same songs with the same tags, but with other videos', () => {
+      const describeSong = ({ title, artist, year, album, tags }: Song) => ({
+        title,
+        artist,
+        year,
+        album,
+        tags,
+      });
+      expect(instrumental.songs.map(describeSong)).toEqual(original.songs.map(describeSong));
+      original.songs.forEach(({ youtubeVideoId }, index) =>
+        expect(instrumental.songs[index].youtubeVideoId).not.toBe(youtubeVideoId),
+      );
+    });
+
+    it('contain every song only once', () => {
+      for (const { songs } of [original, instrumental]) {
+        const repeated = songs.filter((song, index) =>
+          songs.slice(index + 1).some((other) => isSameSong(song, other)),
+        );
+        expect(repeated.map(({ title }) => title)).toEqual([]);
+      }
+    });
+  });
+});

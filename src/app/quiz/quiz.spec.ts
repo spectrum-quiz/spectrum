@@ -14,10 +14,7 @@ describe('Quiz', () => {
     return Quiz.start(
       {
         title: 'Party',
-        categories: [
-          { name: 'Rock', songs: [createSong('A'), createSong('B')] },
-          { name: 'Pop', songs: [createSong('C')] },
-        ],
+        songs: [createSong('A', 'Rock'), createSong('B', 'Rock'), createSong('C', 'Pop')],
       },
       players,
       { rounds, songsPerCategory, answerSeconds },
@@ -25,10 +22,10 @@ describe('Quiz', () => {
   }
 
   /**
-   * Creates a song that differs from others only by its title.
+   * Creates a song that differs from others only by its title and tags.
    */
-  function createSong(title: string): Song {
-    return { title, artist: 'Artist', youtubeVideoId: `video-${title}`, startAtSeconds: 0 };
+  function createSong(title: string, ...tags: string[]): Song {
+    return { title, artist: 'Artist', youtubeVideoId: `video-${title}`, startAtSeconds: 0, tags };
   }
 
   beforeEach(() => {
@@ -207,12 +204,9 @@ describe('Quiz', () => {
 
   it('never plays a song twice, even if it belongs to several categories', () => {
     const rules = { rounds: 50, songsPerCategory: 1, answerSeconds };
-    const [a, b] = [createSong('A'), createSong('B')];
-    const categories = [
-      { name: 'Rock', songs: [a] },
-      { name: 'Party', songs: [a, b] },
-    ];
-    quiz = Quiz.start({ title: 'Party', categories }, players, rules);
+    const songs = [createSong('A', 'Rock', 'Party'), createSong('B', 'Party')];
+    quiz = Quiz.start({ title: 'Party', songs }, players, rules);
+    expect(quiz.roundCount).toBe(2);
     expect([playRound('Rock'), playRound('Party')]).toEqual(['A', 'B']);
     expect(quiz.phase()).toBe('finished');
   });
