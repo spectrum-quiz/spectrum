@@ -31,6 +31,11 @@ export interface QuizNotes {
   readonly decks: readonly Category[];
 
   /**
+   * Names of the categories that cannot be chosen again before all others have been chosen, too.
+   */
+  readonly chosenCategories: readonly string[];
+
+  /**
    * The step the current round is in.
    */
   readonly phase: QuizPhase;

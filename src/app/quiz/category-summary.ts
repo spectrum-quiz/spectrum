@@ -8,8 +8,13 @@ export interface CategorySummary {
   readonly name: string;
 
   /**
-   * Number of songs that have not been played yet. A category with zero songs can no longer be
-   * chosen.
+   * Number of songs that have not been played yet.
    */
   readonly songsLeft: number;
+
+  /**
+   * Whether the category can be chosen next. This is not the case if it has no songs left, or if it
+   * was already chosen and others are still waiting.
+   */
+  readonly isAvailable: boolean;
 }

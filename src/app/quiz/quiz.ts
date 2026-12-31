@@ -69,6 +69,22 @@ export class Quiz {
   private readonly drawnFrom = signal<SongDeck | null>(null);
 
   /**
+   * The categories that have already been chosen. As soon as there is no other one left, the list
+   * starts again from the beginning.
+   */
+  private readonly chosenDecks = signal<readonly SongDeck[]>([]);
+
+  /**
+   * The categories that can be chosen next: those that still have songs and have not been chosen
+   * yet. If there are none, all categories with songs can be chosen once more.
+   */
+  private readonly availableDecks = computed(() => {
+    const filledDecks = this.decks.filter((deck) => deck.songsLeft() > 0);
+    const freshDecks = filledDecks.filter((deck) => !this.chosenDecks().includes(deck));
+    return freshDecks.length > 0 ? freshDecks : filledDecks;
+  });
+
+  /**
    * The position of the current song within its category as a changeable value. Only the quiz
    * itself may change it.
    */
@@ -167,10 +183,15 @@ export class Quiz {
   );
 
   /**
-   * All categories of the game, including used-up ones, and how many songs each of them has left.
+   * All categories of the game, how many songs each of them has left and whether it can be chosen
+   * next.
    */
   readonly categories = computed<readonly CategorySummary[]>(() =>
-    this.decks.map((deck) => ({ name: deck.name, songsLeft: deck.songsLeft() })),
+    this.decks.map((deck) => ({
+      name: deck.name,
+      songsLeft: deck.songsLeft(),
+      isAvailable: this.availableDecks().includes(deck),
+    })),
   );
 
   /**
@@ -233,6 +254,7 @@ export class Quiz {
     const quiz = new Quiz(decks, players, notes.rules, notes.roundCount);
     quiz.completedRounds.set(notes.completedRounds);
     quiz.drawnFrom.set(decks.find((deck) => deck.name === notes.categoryName) ?? null);
+    quiz.chosenDecks.set(decks.filter((deck) => notes.chosenCategories.includes(deck.name)));
     quiz.drawnSong.set(notes.song);
     quiz.currentSongNumber.set(notes.songNumber);
 
@@ -257,6 +279,7 @@ export class Quiz {
       roundCount: this.roundCount,
       completedRounds: this.completedRounds(),
       decks: this.decks.map((deck) => deck.takeNotes()),
+      chosenCategories: this.chosenDecks().map((deck) => deck.name),
       phase: this.phase(),
       song: this.song(),
       categoryName: this.categoryName(),
@@ -269,20 +292,20 @@ export class Quiz {
 
   /**
    * Chooses a category and draws the first song from it. Works only while a category is being
-   * chosen.
+   * chosen. Every category can be chosen once. When all have been chosen, they can all be chosen
+   * again.
    *
-   * @param name Name of the chosen category. Unknown and used-up categories are ignored.
+   * @param name Name of the chosen category. Unknown, used-up and already chosen categories are
+   *   ignored.
    */
   chooseCategory(name: string): void {
-    if (this.phase() !== 'choosing') {
+    const deck = this.availableDecks().find((candidate) => candidate.name === name);
+    if (this.phase() !== 'choosing' || !deck) {
       return;
     }
 
-    const deck = this.decks.find((candidate) => candidate.name === name);
-    if (!deck?.songsLeft()) {
-      return;
-    }
-
+    // Somebody can only choose a category again if all others have been chosen, too.
+    this.chosenDecks.update((decks) => (decks.includes(deck) ? [deck] : [...decks, deck]));
     this.drawnFrom.set(deck);
     this.currentSongNumber.set(1);
     this.cueSong(deck);

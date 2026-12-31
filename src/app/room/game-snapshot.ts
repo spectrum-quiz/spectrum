@@ -101,7 +101,7 @@ export interface GameSnapshot {
   readonly answerSeconds: number;
 
   /**
-   * All categories of the game, including used-up ones.
+   * All categories of the game, including those that cannot be chosen right now.
    */
   readonly categories: readonly CategorySummary[];
 

@@ -4,8 +4,8 @@ import { CategorySummary } from '../category-summary';
 
 /**
  * Shows all categories as large boxes. On the phones they are buttons, so that the player who has
- * the turn can choose one. The host screen only displays them for everybody to see. Categories
- * without any songs left are greyed out.
+ * the turn can choose one. The host screen only displays them for everybody to see. Categories that
+ * cannot be chosen right now are greyed out.
  */
 @Component({
   selector: 'app-category-picker',
@@ -34,28 +34,27 @@ export class CategoryPicker {
    * name also identifies the category.
    */
   protected readonly choices = computed<readonly Choice[]>(() =>
-    this.categories().map(({ name, songsLeft }) => ({
-      id: name,
-      label: name,
-      detail: this.describeSongsLeft(songsLeft),
-      isAvailable: songsLeft > 0,
+    this.categories().map((category) => ({
+      id: category.name,
+      label: category.name,
+      detail: this.describe(category),
+      isAvailable: category.isAvailable,
     })),
   );
 
   /**
-   * Puts the number of remaining songs into words.
+   * Puts into words what is left of a category.
    *
-   * @param songsLeft How many songs the category has left.
-   * @returns For example "3 songs".
+   * @param category The category to describe.
+   * @returns For example "3 songs", or why the category cannot be chosen.
    */
-  private describeSongsLeft(songsLeft: number): string {
-    switch (songsLeft) {
-      case 0:
-        return 'Used up';
-      case 1:
-        return '1 song';
-      default:
-        return `${songsLeft} songs`;
+  private describe({ songsLeft, isAvailable }: CategorySummary): string {
+    if (songsLeft === 0) {
+      return 'Used up';
     }
+    if (!isAvailable) {
+      return 'Already played';
+    }
+    return songsLeft === 1 ? '1 song' : `${songsLeft} songs`;
   }
 }

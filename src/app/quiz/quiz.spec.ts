@@ -110,7 +110,7 @@ describe('Quiz', () => {
       ['half-right', 3],
       ['wrong', 3],
     ] as const) {
-      quiz.chooseCategory(quiz.categories()[0].songsLeft ? 'Rock' : 'Pop');
+      quiz.chooseCategory(quiz.categories().find(({ isAvailable }) => isAvailable)!.name);
       quiz.startListening();
       quiz.buzz(ben);
       quiz.judge(verdict);
@@ -161,7 +161,7 @@ describe('Quiz', () => {
     expect(quiz.currentPlayer()?.name()).toBe('Anna');
     playRound('Rock');
     expect(quiz.currentPlayer()?.name()).toBe('Ben');
-    playRound('Rock');
+    playRound('Pop');
     expect(quiz.currentPlayer()?.name()).toBe('Anna');
   });
 
@@ -178,7 +178,7 @@ describe('Quiz', () => {
   });
 
   it('plays every song once and then finishes', () => {
-    const titles = [playRound('Rock'), playRound('Rock'), playRound('Pop')];
+    const titles = [playRound('Rock'), playRound('Pop'), playRound('Rock')];
     expect(titles.sort()).toEqual(['A', 'B', 'C']);
     expect(quiz.phase()).toBe('finished');
   });
@@ -189,7 +189,7 @@ describe('Quiz', () => {
     playRound('Rock');
     expect([quiz.phase(), quiz.roundNumber()]).toEqual(['choosing', 2]);
 
-    quiz.chooseCategory('Rock');
+    quiz.chooseCategory('Pop');
     quiz.startListening();
     quiz.reveal();
     expect(quiz.nextStep()).toBe('end');
@@ -208,6 +208,29 @@ describe('Quiz', () => {
     quiz = Quiz.start({ title: 'Party', songs }, players, rules);
     expect(quiz.roundCount).toBe(2);
     expect([playRound('Rock'), playRound('Party')]).toEqual(['A', 'B']);
+    expect(quiz.phase()).toBe('finished');
+  });
+
+  it('offers every category only once until all of them have been chosen', () => {
+    const songs = ['A', 'B', 'C', 'D'].map((title, index) =>
+      createSong(title, index < 2 ? 'Rock' : 'Pop'),
+    );
+    const rules = { rounds: 50, songsPerCategory: 1, answerSeconds };
+    quiz = Quiz.start({ title: 'Party', songs }, players, rules);
+    const findAvailable = () =>
+      quiz.categories().flatMap(({ name, isAvailable }) => (isAvailable ? [name] : []));
+
+    expect(findAvailable()).toEqual(['Rock', 'Pop']);
+    playRound('Rock');
+    expect(findAvailable()).toEqual(['Pop']);
+    quiz.chooseCategory('Rock');
+    expect(quiz.phase()).toBe('choosing');
+
+    playRound('Pop');
+    expect(findAvailable()).toEqual(['Rock', 'Pop']);
+    playRound('Pop');
+    expect(findAvailable()).toEqual(['Rock']);
+    playRound('Rock');
     expect(quiz.phase()).toBe('finished');
   });
 
@@ -338,8 +361,8 @@ describe('Quiz', () => {
       expect(quiz.roundCount).toBe(3);
       expect(quiz.currentPlayer()?.name()).toBe('Ben');
       expect(quiz.categories()).toEqual([
-        { name: 'Rock', songsLeft: 1 },
-        { name: 'Pop', songsLeft: 1 },
+        { name: 'Rock', songsLeft: 1, isAvailable: false },
+        { name: 'Pop', songsLeft: 1, isAvailable: true },
       ]);
     });
 
@@ -356,6 +379,7 @@ describe('Quiz', () => {
       quiz.startListening();
       quiz.reveal();
       quiz.continue();
+      playRound('Pop');
       expect([song?.title, playRound('Rock')].sort()).toEqual(['A', 'B']);
     });
 
