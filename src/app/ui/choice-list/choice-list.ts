@@ -89,6 +89,6 @@ export class ChoiceList {
    * CSS classes for the height of a box and the space around its text.
    */
   protected readonly boxSize = computed(() =>
-    this.isCrowded() ? 'min-h-16 px-3.5 py-2.5' : 'min-h-18 px-5 py-4 @4xl:min-h-28',
+    this.isCrowded() ? 'min-h-16 px-3.5 py-2' : 'min-h-18 px-5 py-4 @4xl:min-h-28',
   );
 }
