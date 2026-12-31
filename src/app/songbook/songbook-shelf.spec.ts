@@ -52,6 +52,11 @@ describe('SongbookShelf', () => {
       );
     });
 
+    it('are sorted by the year in which the songs came out', () => {
+      const years = original.songs.map(({ year }) => Number(year));
+      expect(years).toEqual([...years].sort((earlier, later) => earlier - later));
+    });
+
     it('contain every song only once', () => {
       for (const { songs } of [original, instrumental]) {
         const repeated = songs.filter((song, index) =>

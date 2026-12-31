@@ -85,9 +85,9 @@ to survive this, extend `takeNotes` and `restore` (or `resume`) of the class tha
 - Never send the current song to the phones before the answer is revealed. Players could look it up in the
   data their phone receives.
 - `public/songbooks/default.json` and `instrumentals.json` contain the same songs with the same tags in the same
-  order, only with other videos. If you change one, change the other too. Before you add a video, play it
-  embedded on another website, because many videos may only be watched on YouTube itself or not in every
-  country.
+  order, sorted by year, only with other videos. If you change one, change the other too. Before you add a
+  video, play it embedded on another website, because many videos may only be watched on YouTube itself or
+  not in every country.
 - The jukebox has to stay on the page during the whole game. Hide it instead of removing it.
 - The app must work under any path. Use relative addresses and keep the hash routing (`/#/join`).
 - The code is compiled for ES2022. Newer methods such as `toSorted` do not exist for TypeScript.

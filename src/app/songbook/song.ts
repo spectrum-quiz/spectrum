@@ -26,7 +26,7 @@ export interface Song {
   readonly startAtSeconds: number;
 
   /**
-   * Short descriptions of the song, for example "80s synth-pop" and "One-hit wonders". Every tag is
+   * Short descriptions of the song, for example "80s pop" and "One-hit wonders". Every tag is
    * the name of a category the song belongs to. There is always at least one, and none of them is
    * repeated.
    */

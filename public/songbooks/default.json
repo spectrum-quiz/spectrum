@@ -2,257 +2,12 @@
   "title": "World hits",
   "songs": [
     {
-      "title": "Dancing Queen",
-      "artist": "ABBA",
-      "youtubeUrl": "https://www.youtube.com/watch?v=xFrGuyw1V8s",
-      "startAt": "0:02",
-      "year": 1976,
-      "album": "Arrival",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "Stayin' Alive",
-      "artist": "Bee Gees",
-      "youtubeUrl": "https://www.youtube.com/watch?v=I_izvAbhExY",
-      "startAt": "0:01",
-      "year": 1977,
-      "album": "Saturday Night Fever",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "I Will Survive",
-      "artist": "Gloria Gaynor",
-      "youtubeUrl": "https://www.youtube.com/watch?v=6dYWe1c3OyU",
-      "year": 1978,
-      "album": "Love Tracks",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "Y.M.C.A.",
-      "artist": "Village People",
-      "youtubeUrl": "https://www.youtube.com/watch?v=CS9OO0S5w2k",
-      "year": 1978,
-      "album": "Cruisin'",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "September",
-      "artist": "Earth, Wind & Fire",
-      "youtubeUrl": "https://www.youtube.com/watch?v=Gs069dndIYk",
-      "year": 1978,
-      "album": "The Best of Earth, Wind & Fire, Vol. 1",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "Le Freak",
-      "artist": "Chic",
-      "youtubeUrl": "https://www.youtube.com/watch?v=aXgSHL7efKg",
-      "startAt": "0:01",
-      "year": 1978,
-      "album": "C'est Chic",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "Don't Stop 'Til You Get Enough",
-      "artist": "Michael Jackson",
-      "youtubeUrl": "https://www.youtube.com/watch?v=yURRmWtbTbo",
-      "startAt": "0:01",
-      "year": 1979,
-      "album": "Off the Wall",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "Heart of Glass",
-      "artist": "Blondie",
-      "youtubeUrl": "https://www.youtube.com/watch?v=WGU_4-5RaxU",
-      "year": 1978,
-      "album": "Parallel Lines",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
-      "artist": "ABBA",
-      "youtubeUrl": "https://www.youtube.com/watch?v=XEjLoHdbVeE",
-      "startAt": "0:01",
-      "year": 1979,
-      "album": "Greatest Hits Vol. 2",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "Rasputin",
-      "artist": "Boney M.",
-      "youtubeUrl": "https://www.youtube.com/watch?v=16y1AkoZkmQ",
-      "year": 1978,
-      "album": "Nightflight to Venus",
-      "tags": ["70s disco"]
-    },
-    {
-      "title": "Take On Me",
-      "artist": "a-ha",
-      "youtubeUrl": "https://www.youtube.com/watch?v=djV11Xbc914",
-      "startAt": "0:03",
-      "year": 1985,
-      "album": "Hunting High and Low",
-      "tags": ["80s synth-pop", "80s MTV pop"]
-    },
-    {
-      "title": "Sweet Dreams (Are Made of This)",
-      "artist": "Eurythmics",
-      "youtubeUrl": "https://www.youtube.com/watch?v=qeMFqkcPYcg",
-      "year": 1983,
-      "album": "Sweet Dreams (Are Made of This)",
-      "tags": ["80s synth-pop", "80s MTV pop"]
-    },
-    {
-      "title": "Tainted Love",
-      "artist": "Soft Cell",
-      "youtubeUrl": "https://www.youtube.com/watch?v=XZVpR3Pk-r8",
-      "year": 1981,
-      "album": "Non-Stop Erotic Cabaret",
-      "tags": ["80s synth-pop"]
-    },
-    {
-      "title": "Don't You Want Me",
-      "artist": "The Human League",
-      "youtubeUrl": "https://www.youtube.com/watch?v=uPudE8nDog0",
-      "year": 1981,
-      "album": "Dare",
-      "tags": ["80s synth-pop", "80s MTV pop"]
-    },
-    {
-      "title": "Everybody Wants to Rule the World",
-      "artist": "Tears for Fears",
-      "youtubeUrl": "https://www.youtube.com/watch?v=aGCdLKXNF3w",
-      "startAt": "0:34",
-      "year": 1985,
-      "album": "Songs from the Big Chair",
-      "tags": ["80s synth-pop", "80s MTV pop"]
-    },
-    {
-      "title": "99 Luftballons",
-      "artist": "Nena",
-      "youtubeUrl": "https://www.youtube.com/watch?v=Fpu5a0Bl8eY",
-      "year": 1983,
-      "album": "Nena",
-      "tags": ["80s synth-pop"]
-    },
-    {
-      "title": "It's a Sin",
-      "artist": "Pet Shop Boys",
-      "youtubeUrl": "https://www.youtube.com/watch?v=dRHetRTOD1Q",
-      "year": 1987,
-      "album": "Actually",
-      "tags": ["80s synth-pop"]
-    },
-    {
-      "title": "Just Can't Get Enough",
-      "artist": "Depeche Mode",
-      "youtubeUrl": "https://www.youtube.com/watch?v=_6FBfAQ-NDE",
-      "startAt": "0:01",
-      "year": 1981,
-      "album": "Speak & Spell",
-      "tags": ["80s synth-pop"]
-    },
-    {
-      "title": "Big in Japan",
-      "artist": "Alphaville",
-      "youtubeUrl": "https://www.youtube.com/watch?v=tl6u2NASUzU",
-      "year": 1984,
-      "album": "Forever Young",
-      "tags": ["80s synth-pop"]
-    },
-    {
-      "title": "You're My Heart, You're My Soul",
-      "artist": "Modern Talking",
-      "youtubeUrl": "https://www.youtube.com/watch?v=4kHl4FoK1Ys",
-      "year": 1984,
-      "album": "The 1st Album",
-      "tags": ["80s synth-pop"]
-    },
-    {
-      "title": "Billie Jean",
-      "artist": "Michael Jackson",
-      "youtubeUrl": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y",
-      "startAt": "0:01",
-      "year": 1982,
-      "album": "Thriller",
-      "tags": ["80s MTV pop"]
-    },
-    {
-      "title": "Never Gonna Give You Up",
-      "artist": "Rick Astley",
-      "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-      "year": 1987,
-      "album": "Whenever You Need Somebody",
-      "tags": ["80s MTV pop"]
-    },
-    {
-      "title": "Girls Just Want to Have Fun",
-      "artist": "Cyndi Lauper",
-      "youtubeUrl": "https://www.youtube.com/watch?v=PIb6AZdTr-A",
-      "startAt": "0:07",
-      "year": 1983,
-      "album": "She's So Unusual",
-      "tags": ["80s MTV pop"]
-    },
-    {
-      "title": "I Wanna Dance with Somebody (Who Loves Me)",
-      "artist": "Whitney Houston",
-      "youtubeUrl": "https://www.youtube.com/watch?v=eH3giaIzONA",
-      "startAt": "0:25",
-      "year": 1987,
-      "album": "Whitney",
-      "tags": ["80s MTV pop"]
-    },
-    {
-      "title": "Wake Me Up Before You Go-Go",
-      "artist": "Wham!",
-      "youtubeUrl": "https://www.youtube.com/watch?v=pIgZ7gMze7A",
-      "year": 1984,
-      "album": "Make It Big",
-      "tags": ["80s MTV pop"]
-    },
-    {
-      "title": "Like a Prayer",
-      "artist": "Madonna",
-      "youtubeUrl": "https://www.youtube.com/watch?v=79fzeNUqQbQ",
-      "startAt": "0:05",
-      "year": 1989,
-      "album": "Like a Prayer",
-      "tags": ["80s MTV pop"]
-    },
-    {
-      "title": "Africa",
-      "artist": "Toto",
-      "youtubeUrl": "https://www.youtube.com/watch?v=FTQbiNvZqaY",
-      "startAt": "0:03",
-      "year": 1982,
-      "album": "Toto IV",
-      "tags": ["80s MTV pop"]
-    },
-    {
-      "title": "Careless Whisper",
-      "artist": "George Michael",
-      "youtubeUrl": "https://www.youtube.com/watch?v=izGwDsrQ1eQ",
-      "year": 1984,
-      "album": "Make It Big",
-      "tags": ["80s MTV pop"]
-    },
-    {
-      "title": "Ghostbusters",
-      "artist": "Ray Parker Jr.",
-      "youtubeUrl": "https://www.youtube.com/watch?v=Fe93CLbHjxQ",
-      "year": 1984,
-      "album": "Ghostbusters",
-      "tags": ["80s MTV pop"]
-    },
-    {
-      "title": "Total Eclipse of the Heart",
-      "artist": "Bonnie Tyler",
-      "youtubeUrl": "https://www.youtube.com/watch?v=lcOxhH8N3Bo",
-      "year": 1983,
-      "album": "Faster Than the Speed of Night",
-      "tags": ["80s MTV pop"]
+      "title": "Come and Get Your Love",
+      "artist": "Redbone",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bc0KhhjJP98",
+      "year": 1974,
+      "album": "Wovoka",
+      "tags": ["Disco & funk", "Film & game music"]
     },
     {
       "title": "Bohemian Rhapsody",
@@ -261,57 +16,100 @@
       "startAt": "0:02",
       "year": 1975,
       "album": "A Night at the Opera",
-      "tags": ["Stadium rock"]
+      "tags": ["Rock classics"]
     },
     {
-      "title": "Livin' on a Prayer",
-      "artist": "Bon Jovi",
-      "youtubeUrl": "https://www.youtube.com/watch?v=lDK9QqIzhwk",
+      "title": "Dancing Queen",
+      "artist": "ABBA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=xFrGuyw1V8s",
       "startAt": "0:02",
-      "year": 1986,
-      "album": "Slippery When Wet",
-      "tags": ["Stadium rock"]
+      "year": 1976,
+      "album": "Arrival",
+      "tags": ["Disco & funk"]
     },
     {
-      "title": "Sweet Child O' Mine",
-      "artist": "Guns N' Roses",
-      "youtubeUrl": "https://www.youtube.com/watch?v=1w7OgIMMRc4",
-      "year": 1987,
-      "album": "Appetite for Destruction",
-      "tags": ["Stadium rock"]
-    },
-    {
-      "title": "Thunderstruck",
-      "artist": "AC/DC",
-      "youtubeUrl": "https://www.youtube.com/watch?v=v2AC41dglnM",
-      "year": 1990,
-      "album": "The Razors Edge",
-      "tags": ["Stadium rock"]
-    },
-    {
-      "title": "The Final Countdown",
-      "artist": "Europe",
-      "youtubeUrl": "https://www.youtube.com/watch?v=9jK-NcRmVcw",
-      "year": 1986,
-      "album": "The Final Countdown",
-      "tags": ["Stadium rock"]
-    },
-    {
-      "title": "Eye of the Tiger",
-      "artist": "Survivor",
-      "youtubeUrl": "https://www.youtube.com/watch?v=btPJPFnesV4",
-      "year": 1982,
-      "album": "Eye of the Tiger",
-      "tags": ["Stadium rock"]
-    },
-    {
-      "title": "Jump",
-      "artist": "Van Halen",
-      "youtubeUrl": "https://www.youtube.com/watch?v=SwYN7mTi6HM",
+      "title": "Stayin' Alive",
+      "artist": "Bee Gees",
+      "youtubeUrl": "https://www.youtube.com/watch?v=I_izvAbhExY",
       "startAt": "0:01",
-      "year": 1983,
-      "album": "1984",
-      "tags": ["Stadium rock", "80s MTV pop"]
+      "year": 1977,
+      "album": "Saturday Night Fever",
+      "tags": ["Disco & funk", "Film & game music"]
+    },
+    {
+      "title": "Baby Come Back",
+      "artist": "Player",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NmEyGiaqm7k",
+      "startAt": "0:01",
+      "year": 1977,
+      "album": "Player",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Heart of Glass",
+      "artist": "Blondie",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WGU_4-5RaxU",
+      "year": 1978,
+      "album": "Parallel Lines",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Rasputin",
+      "artist": "Boney M.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=16y1AkoZkmQ",
+      "year": 1978,
+      "album": "Nightflight to Venus",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Le Freak",
+      "artist": "Chic",
+      "youtubeUrl": "https://www.youtube.com/watch?v=aXgSHL7efKg",
+      "startAt": "0:01",
+      "year": 1978,
+      "album": "C'est Chic",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "September",
+      "artist": "Earth, Wind & Fire",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Gs069dndIYk",
+      "year": 1978,
+      "album": "The Best of Earth, Wind & Fire, Vol. 1",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "I Will Survive",
+      "artist": "Gloria Gaynor",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6dYWe1c3OyU",
+      "year": 1978,
+      "album": "Love Tracks",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Y.M.C.A.",
+      "artist": "Village People",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CS9OO0S5w2k",
+      "year": 1978,
+      "album": "Cruisin'",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+      "artist": "ABBA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=XEjLoHdbVeE",
+      "startAt": "0:01",
+      "year": 1979,
+      "album": "Greatest Hits Vol. 2",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Highway to Hell",
+      "artist": "AC/DC",
+      "youtubeUrl": "https://www.youtube.com/watch?v=l482T0yNkeo",
+      "year": 1979,
+      "album": "Highway to Hell",
+      "tags": ["Rock classics"]
     },
     {
       "title": "I Was Made for Lovin' You",
@@ -320,7 +118,194 @@
       "startAt": "0:01",
       "year": 1979,
       "album": "Dynasty",
-      "tags": ["Stadium rock", "70s disco"]
+      "tags": ["Disco & funk", "Rock classics"]
+    },
+    {
+      "title": "Don't Stop 'Til You Get Enough",
+      "artist": "Michael Jackson",
+      "youtubeUrl": "https://www.youtube.com/watch?v=yURRmWtbTbo",
+      "startAt": "0:01",
+      "year": 1979,
+      "album": "Off the Wall",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Don't Stop Me Now",
+      "artist": "Queen",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HgzGwKwLmgM",
+      "startAt": "0:03",
+      "year": 1979,
+      "album": "Jazz",
+      "tags": ["Rock classics"]
+    },
+    {
+      "title": "Celebration",
+      "artist": "Kool & the Gang",
+      "youtubeUrl": "https://www.youtube.com/watch?v=3GwjfUFyY6M",
+      "startAt": "0:01",
+      "year": 1980,
+      "album": "Celebrate!",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Just Can't Get Enough",
+      "artist": "Depeche Mode",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_6FBfAQ-NDE",
+      "startAt": "0:01",
+      "year": 1981,
+      "album": "Speak & Spell",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Let's Groove",
+      "artist": "Earth, Wind & Fire",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Lrle0x_DHBM",
+      "year": 1981,
+      "album": "Raise!",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Tainted Love",
+      "artist": "Soft Cell",
+      "youtubeUrl": "https://www.youtube.com/watch?v=XZVpR3Pk-r8",
+      "year": 1981,
+      "album": "Non-Stop Erotic Cabaret",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Don't You Want Me",
+      "artist": "The Human League",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uPudE8nDog0",
+      "year": 1981,
+      "album": "Dare",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Give It Up",
+      "artist": "KC and the Sunshine Band",
+      "youtubeUrl": "https://www.youtube.com/watch?v=N2Gi4Y4JzOA",
+      "startAt": "0:01",
+      "year": 1982,
+      "album": "All in a Night's Work",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Beat It",
+      "artist": "Michael Jackson",
+      "youtubeUrl": "https://www.youtube.com/watch?v=oRdxUFDoQe0",
+      "startAt": "0:21",
+      "year": 1982,
+      "album": "Thriller",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y",
+      "startAt": "0:01",
+      "year": 1982,
+      "album": "Thriller",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Eye of the Tiger",
+      "artist": "Survivor",
+      "youtubeUrl": "https://www.youtube.com/watch?v=btPJPFnesV4",
+      "year": 1982,
+      "album": "Eye of the Tiger",
+      "tags": ["Rock classics", "Film & game music"]
+    },
+    {
+      "title": "Africa",
+      "artist": "Toto",
+      "youtubeUrl": "https://www.youtube.com/watch?v=FTQbiNvZqaY",
+      "startAt": "0:03",
+      "year": 1982,
+      "album": "Toto IV",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Total Eclipse of the Heart",
+      "artist": "Bonnie Tyler",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lcOxhH8N3Bo",
+      "year": 1983,
+      "album": "Faster Than the Speed of Night",
+      "tags": ["80s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Girls Just Want to Have Fun",
+      "artist": "Cyndi Lauper",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PIb6AZdTr-A",
+      "startAt": "0:07",
+      "year": 1983,
+      "album": "She's So Unusual",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Sweet Dreams (Are Made of This)",
+      "artist": "Eurythmics",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qeMFqkcPYcg",
+      "year": 1983,
+      "album": "Sweet Dreams (Are Made of This)",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "All Night Long (All Night)",
+      "artist": "Lionel Richie",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nqAvFx3NxUM",
+      "startAt": "0:01",
+      "year": 1983,
+      "album": "Can't Slow Down",
+      "tags": ["Disco & funk", "80s pop"]
+    },
+    {
+      "title": "99 Luftballons",
+      "artist": "Nena",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Fpu5a0Bl8eY",
+      "year": 1983,
+      "album": "Nena",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Jump",
+      "artist": "Van Halen",
+      "youtubeUrl": "https://www.youtube.com/watch?v=SwYN7mTi6HM",
+      "startAt": "0:01",
+      "year": 1983,
+      "album": "1984",
+      "tags": ["80s pop", "Rock classics"]
+    },
+    {
+      "title": "Big in Japan",
+      "artist": "Alphaville",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tl6u2NASUzU",
+      "year": 1984,
+      "album": "Forever Young",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Careless Whisper",
+      "artist": "George Michael",
+      "youtubeUrl": "https://www.youtube.com/watch?v=izGwDsrQ1eQ",
+      "year": 1984,
+      "album": "Make It Big",
+      "tags": ["80s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "You're My Heart, You're My Soul",
+      "artist": "Modern Talking",
+      "youtubeUrl": "https://www.youtube.com/watch?v=4kHl4FoK1Ys",
+      "year": 1984,
+      "album": "The 1st Album",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Ghostbusters",
+      "artist": "Ray Parker Jr.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Fe93CLbHjxQ",
+      "year": 1984,
+      "album": "Ghostbusters",
+      "tags": ["80s pop", "Film & game music"]
     },
     {
       "title": "Rock You Like a Hurricane",
@@ -328,185 +313,135 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=6yP1tcy9a10",
       "year": 1984,
       "album": "Love at First Sting",
-      "tags": ["Stadium rock"]
+      "tags": ["Rock classics"]
     },
     {
-      "title": "Highway to Hell",
-      "artist": "AC/DC",
-      "youtubeUrl": "https://www.youtube.com/watch?v=l482T0yNkeo",
-      "year": 1979,
-      "album": "Highway to Hell",
-      "tags": ["Stadium rock"]
+      "title": "Wake Me Up Before You Go-Go",
+      "artist": "Wham!",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pIgZ7gMze7A",
+      "year": 1984,
+      "album": "Make It Big",
+      "tags": ["80s pop"]
     },
     {
-      "title": "What Is Love",
-      "artist": "Haddaway",
-      "youtubeUrl": "https://www.youtube.com/watch?v=HEXWRTEbj1I",
-      "year": 1993,
-      "album": "The Album",
-      "tags": ["90s Eurodance"]
+      "title": "Take On Me",
+      "artist": "a-ha",
+      "youtubeUrl": "https://www.youtube.com/watch?v=djV11Xbc914",
+      "startAt": "0:03",
+      "year": 1985,
+      "album": "Hunting High and Low",
+      "tags": ["80s pop"]
     },
     {
-      "title": "Rhythm Is a Dancer",
-      "artist": "Snap!",
-      "youtubeUrl": "https://www.youtube.com/watch?v=JYIaWeVL1JM",
-      "year": 1992,
-      "album": "The Madman's Return",
-      "tags": ["90s Eurodance"]
+      "title": "Everybody Wants to Rule the World",
+      "artist": "Tears for Fears",
+      "youtubeUrl": "https://www.youtube.com/watch?v=aGCdLKXNF3w",
+      "startAt": "0:34",
+      "year": 1985,
+      "album": "Songs from the Big Chair",
+      "tags": ["80s pop"]
     },
     {
-      "title": "Blue (Da Ba Dee)",
-      "artist": "Eiffel 65",
-      "youtubeUrl": "https://www.youtube.com/watch?v=68ugkg9RePc",
-      "year": 1998,
-      "album": "Europop",
-      "tags": ["90s Eurodance"]
-    },
-    {
-      "title": "Barbie Girl",
-      "artist": "Aqua",
-      "youtubeUrl": "https://www.youtube.com/watch?v=ZyhrYis509A",
-      "year": 1997,
-      "album": "Aquarium",
-      "tags": ["90s Eurodance"]
-    },
-    {
-      "title": "Mr. Vain",
-      "artist": "Culture Beat",
-      "youtubeUrl": "https://www.youtube.com/watch?v=ZMtf_ouMTHw",
-      "year": 1993,
-      "album": "Serenity",
-      "tags": ["90s Eurodance"]
-    },
-    {
-      "title": "The Rhythm of the Night",
-      "artist": "Corona",
-      "youtubeUrl": "https://www.youtube.com/watch?v=OnT58cIJSpw",
-      "startAt": "0:01",
-      "year": 1993,
-      "album": "The Rhythm of the Night",
-      "tags": ["90s Eurodance"]
-    },
-    {
-      "title": "Freed from Desire",
-      "artist": "Gala",
-      "youtubeUrl": "https://www.youtube.com/watch?v=p3l7fgvrEKM",
-      "year": 1996,
-      "album": "Come into My Life",
-      "tags": ["90s Eurodance"]
-    },
-    {
-      "title": "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)",
-      "artist": "Scatman John",
-      "youtubeUrl": "https://www.youtube.com/watch?v=Hy8kmNEo1i8",
-      "year": 1994,
-      "album": "Scatman's World",
-      "tags": ["90s Eurodance"]
-    },
-    {
-      "title": "Cotton Eye Joe",
-      "artist": "Rednex",
-      "youtubeUrl": "https://www.youtube.com/watch?v=mOYZaiDZ7BM",
-      "startAt": "0:01",
-      "year": 1994,
-      "album": "Sex & Violins",
-      "tags": ["90s Eurodance"]
-    },
-    {
-      "title": "Better Off Alone",
-      "artist": "Alice Deejay",
-      "youtubeUrl": "https://www.youtube.com/watch?v=Lgs9QUtWc3M",
-      "year": 1999,
-      "album": "Who Needs Guitars Anyway?",
-      "tags": ["90s Eurodance"]
-    },
-    {
-      "title": "...Baby One More Time",
-      "artist": "Britney Spears",
-      "youtubeUrl": "https://www.youtube.com/watch?v=C-u5WLJ9Yk4",
-      "startAt": "0:16",
-      "year": 1998,
-      "album": "...Baby One More Time",
-      "tags": ["90s teen pop"]
-    },
-    {
-      "title": "I Want It That Way",
-      "artist": "Backstreet Boys",
-      "youtubeUrl": "https://www.youtube.com/watch?v=4fndeDfaWCg",
-      "startAt": "0:06",
-      "year": 1999,
-      "album": "Millennium",
-      "tags": ["90s teen pop"]
-    },
-    {
-      "title": "Wannabe",
-      "artist": "Spice Girls",
-      "youtubeUrl": "https://www.youtube.com/watch?v=gJLIiF15wjQ",
-      "startAt": "0:49",
-      "year": 1996,
-      "album": "Spice",
-      "tags": ["90s teen pop"]
-    },
-    {
-      "title": "Everybody (Backstreet's Back)",
-      "artist": "Backstreet Boys",
-      "youtubeUrl": "https://www.youtube.com/watch?v=6M6samPEMpM",
-      "startAt": "0:46",
-      "year": 1997,
-      "album": "Backstreet's Back",
-      "tags": ["90s teen pop"]
-    },
-    {
-      "title": "MMMBop",
-      "artist": "Hanson",
-      "youtubeUrl": "https://www.youtube.com/watch?v=NHozn0YXAeE",
-      "year": 1997,
-      "album": "Middle of Nowhere",
-      "tags": ["90s teen pop"]
-    },
-    {
-      "title": "Genie in a Bottle",
-      "artist": "Christina Aguilera",
-      "youtubeUrl": "https://www.youtube.com/watch?v=kIDWgqDBNXA",
-      "year": 1999,
-      "album": "Christina Aguilera",
-      "tags": ["90s teen pop"]
-    },
-    {
-      "title": "Back for Good",
-      "artist": "Take That",
-      "youtubeUrl": "https://www.youtube.com/watch?v=N2ICtCO8TCw",
+      "title": "Livin' on a Prayer",
+      "artist": "Bon Jovi",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lDK9QqIzhwk",
       "startAt": "0:02",
-      "year": 1995,
-      "album": "Nobody Else",
-      "tags": ["90s teen pop"]
+      "year": 1986,
+      "album": "Slippery When Wet",
+      "tags": ["Rock classics"]
     },
     {
-      "title": "Tearin' Up My Heart",
-      "artist": "*NSYNC",
-      "youtubeUrl": "https://www.youtube.com/watch?v=_ZcmuKsyvzg",
-      "startAt": "0:01",
-      "year": 1997,
-      "album": "*NSYNC",
-      "tags": ["90s teen pop"]
+      "title": "The Final Countdown",
+      "artist": "Europe",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9jK-NcRmVcw",
+      "year": 1986,
+      "album": "The Final Countdown",
+      "tags": ["Rock classics"]
     },
     {
-      "title": "No Scrubs",
-      "artist": "TLC",
-      "youtubeUrl": "https://www.youtube.com/watch?v=FrLequ6dUdM",
-      "startAt": "0:08",
-      "year": 1999,
-      "album": "FanMail",
-      "tags": ["90s teen pop"]
+      "title": "Sweet Child O' Mine",
+      "artist": "Guns N' Roses",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1w7OgIMMRc4",
+      "year": 1987,
+      "album": "Appetite for Destruction",
+      "tags": ["Rock classics"]
     },
     {
-      "title": "Truly Madly Deeply",
-      "artist": "Savage Garden",
-      "youtubeUrl": "https://www.youtube.com/watch?v=WQnAxOQxQIU",
-      "startAt": "0:01",
-      "year": 1997,
-      "album": "Savage Garden",
-      "tags": ["90s teen pop"]
+      "title": "Smooth Criminal",
+      "artist": "Michael Jackson",
+      "youtubeUrl": "https://www.youtube.com/watch?v=h_D3VFfhvs4",
+      "startAt": "1:06",
+      "year": 1987,
+      "album": "Bad",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "It's a Sin",
+      "artist": "Pet Shop Boys",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dRHetRTOD1Q",
+      "year": 1987,
+      "album": "Actually",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Never Gonna Give You Up",
+      "artist": "Rick Astley",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "year": 1987,
+      "album": "Whenever You Need Somebody",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "I Wanna Dance with Somebody (Who Loves Me)",
+      "artist": "Whitney Houston",
+      "youtubeUrl": "https://www.youtube.com/watch?v=eH3giaIzONA",
+      "startAt": "0:25",
+      "year": 1987,
+      "album": "Whitney",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "Like a Prayer",
+      "artist": "Madonna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=79fzeNUqQbQ",
+      "startAt": "0:05",
+      "year": 1989,
+      "album": "Like a Prayer",
+      "tags": ["80s pop"]
+    },
+    {
+      "title": "The Best",
+      "artist": "Tina Turner",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GC5E8ie2pdM",
+      "year": 1989,
+      "album": "Foreign Affair",
+      "tags": ["80s pop", "Rock classics"]
+    },
+    {
+      "title": "Thunderstruck",
+      "artist": "AC/DC",
+      "youtubeUrl": "https://www.youtube.com/watch?v=v2AC41dglnM",
+      "year": 1990,
+      "album": "The Razors Edge",
+      "tags": ["Rock classics"]
+    },
+    {
+      "title": "U Can't Touch This",
+      "artist": "MC Hammer",
+      "youtubeUrl": "https://www.youtube.com/watch?v=otCpCn0l4Wo",
+      "startAt": "0:14",
+      "year": 1990,
+      "album": "Please Hammer, Don't Hurt 'Em",
+      "tags": ["Disco & funk"]
+    },
+    {
+      "title": "Black or White",
+      "artist": "Michael Jackson",
+      "youtubeUrl": "https://www.youtube.com/watch?v=F2AitTPI5U0",
+      "startAt": "1:47",
+      "year": 1991,
+      "album": "Dangerous",
+      "tags": ["90s pop & Eurodance"]
     },
     {
       "title": "Smells Like Teen Spirit",
@@ -515,33 +450,7 @@
       "startAt": "0:01",
       "year": 1991,
       "album": "Nevermind",
-      "tags": ["90s alternative rock"]
-    },
-    {
-      "title": "Wonderwall",
-      "artist": "Oasis",
-      "youtubeUrl": "https://www.youtube.com/watch?v=6hzrDeceEKc",
-      "startAt": "0:16",
-      "year": 1995,
-      "album": "(What's the Story) Morning Glory?",
-      "tags": ["90s alternative rock"]
-    },
-    {
-      "title": "Creep",
-      "artist": "Radiohead",
-      "youtubeUrl": "https://www.youtube.com/watch?v=XFkzRNyygfk",
-      "year": 1992,
-      "album": "Pablo Honey",
-      "tags": ["90s alternative rock"]
-    },
-    {
-      "title": "Zombie",
-      "artist": "The Cranberries",
-      "youtubeUrl": "https://www.youtube.com/watch?v=6Ejga4kJUts",
-      "startAt": "0:01",
-      "year": 1994,
-      "album": "No Need to Argue",
-      "tags": ["90s alternative rock"]
+      "tags": ["Rock classics"]
     },
     {
       "title": "Losing My Religion",
@@ -550,43 +459,23 @@
       "startAt": "0:17",
       "year": 1991,
       "album": "Out of Time",
-      "tags": ["90s alternative rock"]
+      "tags": ["Rock classics"]
     },
     {
-      "title": "Song 2",
-      "artist": "Blur",
-      "youtubeUrl": "https://www.youtube.com/watch?v=SSbBvKaM6sk",
-      "startAt": "0:02",
-      "year": 1997,
-      "album": "Blur",
-      "tags": ["90s alternative rock"]
+      "title": "Creep",
+      "artist": "Radiohead",
+      "youtubeUrl": "https://www.youtube.com/watch?v=XFkzRNyygfk",
+      "year": 1992,
+      "album": "Pablo Honey",
+      "tags": ["Rock classics"]
     },
     {
-      "title": "Bitter Sweet Symphony",
-      "artist": "The Verve",
-      "youtubeUrl": "https://www.youtube.com/watch?v=1lyu1KKwC74",
-      "startAt": "0:03",
-      "year": 1997,
-      "album": "Urban Hymns",
-      "tags": ["90s alternative rock"]
-    },
-    {
-      "title": "Californication",
-      "artist": "Red Hot Chili Peppers",
-      "youtubeUrl": "https://www.youtube.com/watch?v=YlUKcNNmywk",
-      "startAt": "0:03",
-      "year": 1999,
-      "album": "Californication",
-      "tags": ["90s alternative rock"]
-    },
-    {
-      "title": "Basket Case",
-      "artist": "Green Day",
-      "youtubeUrl": "https://www.youtube.com/watch?v=NUTGr5t3MoY",
-      "startAt": "0:15",
-      "year": 1994,
-      "album": "Dookie",
-      "tags": ["90s alternative rock"]
+      "title": "Rhythm Is a Dancer",
+      "artist": "Snap!",
+      "youtubeUrl": "https://www.youtube.com/watch?v=JYIaWeVL1JM",
+      "year": 1992,
+      "album": "The Madman's Return",
+      "tags": ["90s pop & Eurodance"]
     },
     {
       "title": "What's Up?",
@@ -595,527 +484,266 @@
       "startAt": "0:02",
       "year": 1993,
       "album": "Bigger, Better, Faster, More!",
-      "tags": ["90s alternative rock"]
+      "tags": ["Rock classics"]
     },
     {
-      "title": "In Da Club",
-      "artist": "50 Cent",
-      "youtubeUrl": "https://www.youtube.com/watch?v=5qm8PH4xAss",
-      "startAt": "0:42",
-      "year": 2003,
-      "album": "Get Rich or Die Tryin'",
-      "tags": ["2000s hip hop"]
-    },
-    {
-      "title": "Lose Yourself",
-      "artist": "Eminem",
-      "youtubeUrl": "https://www.youtube.com/watch?v=xFYQQPAOz7Y",
-      "startAt": "0:02",
-      "year": 2002,
-      "album": "8 Mile",
-      "tags": ["2000s hip hop"]
-    },
-    {
-      "title": "Without Me",
-      "artist": "Eminem",
-      "youtubeUrl": "https://www.youtube.com/watch?v=YVkUvmDQ3HY",
-      "startAt": "0:05",
-      "year": 2002,
-      "album": "The Eminem Show",
-      "tags": ["2000s hip hop"]
-    },
-    {
-      "title": "Hey Ya!",
-      "artist": "OutKast",
-      "youtubeUrl": "https://www.youtube.com/watch?v=PWgvGjAhvIw",
-      "startAt": "1:08",
-      "year": 2003,
-      "album": "Speakerboxxx/The Love Below",
-      "tags": ["2000s hip hop", "2000s dance-pop"]
-    },
-    {
-      "title": "Hot in Herre",
-      "artist": "Nelly",
-      "youtubeUrl": "https://www.youtube.com/watch?v=GeZZr_p6vB8",
-      "startAt": "0:03",
-      "year": 2002,
-      "album": "Nellyville",
-      "tags": ["2000s hip hop"]
-    },
-    {
-      "title": "Where Is the Love?",
-      "artist": "The Black Eyed Peas",
-      "youtubeUrl": "https://www.youtube.com/watch?v=WpYeekQkAdc",
-      "year": 2003,
-      "album": "Elephunk",
-      "tags": ["2000s hip hop"]
-    },
-    {
-      "title": "Drop It Like It's Hot",
-      "artist": "Snoop Dogg feat. Pharrell Williams",
-      "youtubeUrl": "https://www.youtube.com/watch?v=GtUVQei3nX4",
-      "year": 2004,
-      "album": "R&G (Rhythm & Gangsta): The Masterpiece",
-      "tags": ["2000s hip hop"]
-    },
-    {
-      "title": "Low",
-      "artist": "Flo Rida feat. T-Pain",
-      "youtubeUrl": "https://www.youtube.com/watch?v=U2waT9TxPU0",
-      "year": 2007,
-      "album": "Mail on Sunday",
-      "tags": ["2000s hip hop", "2000s dance-pop"]
-    },
-    {
-      "title": "Empire State of Mind",
-      "artist": "Jay-Z feat. Alicia Keys",
-      "youtubeUrl": "https://www.youtube.com/watch?v=vk6014HuxcE",
-      "year": 2009,
-      "album": "The Blueprint 3",
-      "tags": ["2000s hip hop"]
-    },
-    {
-      "title": "Yeah!",
-      "artist": "Usher feat. Lil Jon & Ludacris",
-      "youtubeUrl": "https://www.youtube.com/watch?v=GxBSyx85Kp8",
+      "title": "The Rhythm of the Night",
+      "artist": "Corona",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OnT58cIJSpw",
       "startAt": "0:01",
-      "year": 2004,
-      "album": "Confessions",
-      "tags": ["2000s hip hop", "2000s dance-pop"]
+      "year": 1993,
+      "album": "The Rhythm of the Night",
+      "tags": ["90s pop & Eurodance"]
     },
     {
-      "title": "Candy Shop",
-      "artist": "50 Cent feat. Olivia",
-      "youtubeUrl": "https://www.youtube.com/watch?v=SRcnnId15BA",
-      "startAt": "0:24",
-      "year": 2005,
-      "album": "The Massacre",
-      "tags": ["2000s hip hop"]
+      "title": "Mr. Vain",
+      "artist": "Culture Beat",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZMtf_ouMTHw",
+      "year": 1993,
+      "album": "Serenity",
+      "tags": ["90s pop & Eurodance"]
     },
     {
-      "title": "Hot n Cold",
-      "artist": "Katy Perry",
-      "youtubeUrl": "https://www.youtube.com/watch?v=kTHNpusq654",
-      "startAt": "0:32",
-      "year": 2008,
-      "album": "One of the Boys",
-      "tags": ["2000s dance-pop"]
+      "title": "What Is Love",
+      "artist": "Haddaway",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HEXWRTEbj1I",
+      "year": 1993,
+      "album": "The Album",
+      "tags": ["90s pop & Eurodance"]
     },
     {
-      "title": "Can't Get You Out of My Head",
-      "artist": "Kylie Minogue",
-      "youtubeUrl": "https://www.youtube.com/watch?v=c18441Eh_WE",
-      "startAt": "0:01",
-      "year": 2001,
-      "album": "Fever",
-      "tags": ["2000s dance-pop"]
-    },
-    {
-      "title": "Poker Face",
-      "artist": "Lady Gaga",
-      "youtubeUrl": "https://www.youtube.com/watch?v=bESGLojNYSo",
-      "year": 2008,
-      "album": "The Fame",
-      "tags": ["2000s dance-pop"]
-    },
-    {
-      "title": "I Gotta Feeling",
-      "artist": "The Black Eyed Peas",
-      "youtubeUrl": "https://www.youtube.com/watch?v=uSD4vsh1zDA",
-      "startAt": "0:01",
-      "year": 2009,
-      "album": "The E.N.D.",
-      "tags": ["2000s dance-pop"]
-    },
-    {
-      "title": "Hung Up",
-      "artist": "Madonna",
-      "youtubeUrl": "https://www.youtube.com/watch?v=EDwb9jOVRtU",
-      "startAt": "0:16",
-      "year": 2005,
-      "album": "Confessions on a Dance Floor",
-      "tags": ["2000s dance-pop"]
-    },
-    {
-      "title": "Murder on the Dancefloor",
-      "artist": "Sophie Ellis-Bextor",
-      "youtubeUrl": "https://www.youtube.com/watch?v=hAx6mYeC6pY",
-      "startAt": "0:03",
-      "year": 2001,
-      "album": "Read My Lips",
-      "tags": ["2000s dance-pop"]
-    },
-    {
-      "title": "Umbrella",
-      "artist": "Rihanna feat. Jay-Z",
-      "youtubeUrl": "https://www.youtube.com/watch?v=CvBfHwUxHIk",
-      "startAt": "0:01",
-      "year": 2007,
-      "album": "Good Girl Gone Bad",
-      "tags": ["2000s dance-pop", "2000s hip hop"]
-    },
-    {
-      "title": "Crazy in Love",
-      "artist": "Beyoncé feat. Jay-Z",
-      "youtubeUrl": "https://www.youtube.com/watch?v=ViwtNLUqkMY",
-      "year": 2003,
-      "album": "Dangerously in Love",
-      "tags": ["2000s dance-pop", "2000s hip hop"]
-    },
-    {
-      "title": "TiK ToK",
-      "artist": "Kesha",
-      "youtubeUrl": "https://www.youtube.com/watch?v=iP6XpLQM2Cs",
-      "startAt": "0:09",
-      "year": 2009,
-      "album": "Animal",
-      "tags": ["2000s dance-pop"]
-    },
-    {
-      "title": "In the End",
-      "artist": "Linkin Park",
-      "youtubeUrl": "https://www.youtube.com/watch?v=eVTXPUF4Oz4",
-      "year": 2001,
-      "album": "Hybrid Theory",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "All the Small Things",
-      "artist": "blink-182",
-      "youtubeUrl": "https://www.youtube.com/watch?v=9Ht5RZpzPqw",
-      "year": 2000,
-      "album": "Enema of the State",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "Boulevard of Broken Dreams",
+      "title": "Basket Case",
       "artist": "Green Day",
-      "youtubeUrl": "https://www.youtube.com/watch?v=Soa3gO7tL-c",
-      "startAt": "0:25",
-      "year": 2004,
-      "album": "American Idiot",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "Sk8er Boi",
-      "artist": "Avril Lavigne",
-      "youtubeUrl": "https://www.youtube.com/watch?v=TIy3n2b7V9k",
-      "startAt": "0:07",
-      "year": 2002,
-      "album": "Let Go",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "Bring Me to Life",
-      "artist": "Evanescence",
-      "youtubeUrl": "https://www.youtube.com/watch?v=3YxaaGgTQYM",
-      "startAt": "0:06",
-      "year": 2003,
-      "album": "Fallen",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "Welcome to the Black Parade",
-      "artist": "My Chemical Romance",
-      "youtubeUrl": "https://www.youtube.com/watch?v=RRKJiM9Njr8",
-      "year": 2006,
-      "album": "The Black Parade",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "Sugar, We're Goin Down",
-      "artist": "Fall Out Boy",
-      "youtubeUrl": "https://www.youtube.com/watch?v=uhG-vLZrb-g",
-      "startAt": "0:12",
-      "year": 2005,
-      "album": "From Under the Cork Tree",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "I Write Sins Not Tragedies",
-      "artist": "Panic! at the Disco",
-      "youtubeUrl": "https://www.youtube.com/watch?v=vc6vs-l5dkc",
-      "year": 2006,
-      "album": "A Fever You Can't Sweat Out",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "Chop Suey!",
-      "artist": "System of a Down",
-      "youtubeUrl": "https://www.youtube.com/watch?v=CSvFpBOe8eY",
-      "year": 2001,
-      "album": "Toxicity",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "Numb",
-      "artist": "Linkin Park",
-      "youtubeUrl": "https://www.youtube.com/watch?v=kXYiU_JCYtU",
-      "startAt": "0:02",
-      "year": 2003,
-      "album": "Meteora",
-      "tags": ["2000s pop punk & nu metal"]
-    },
-    {
-      "title": "Dynamite",
-      "artist": "Taio Cruz",
-      "youtubeUrl": "https://www.youtube.com/watch?v=VUjdiDeJ0xg",
-      "startAt": "0:23",
-      "year": 2010,
-      "album": "Rokstarr",
-      "tags": ["2010s electro pop"]
-    },
-    {
-      "title": "Party Rock Anthem",
-      "artist": "LMFAO feat. Lauren Bennett & GoonRock",
-      "youtubeUrl": "https://www.youtube.com/watch?v=KQ6zr6kCPj8",
-      "startAt": "1:25",
-      "year": 2011,
-      "album": "Sorry for Party Rocking",
-      "tags": ["2010s electro pop", "2010s EDM"]
-    },
-    {
-      "title": "We Found Love",
-      "artist": "Rihanna feat. Calvin Harris",
-      "youtubeUrl": "https://www.youtube.com/watch?v=tg00YEETFzg",
-      "startAt": "0:50",
-      "year": 2011,
-      "album": "Talk That Talk",
-      "tags": ["2010s electro pop", "2010s EDM"]
-    },
-    {
-      "title": "Call Me Maybe",
-      "artist": "Carly Rae Jepsen",
-      "youtubeUrl": "https://www.youtube.com/watch?v=fWNaR-rxAic",
-      "year": 2011,
-      "album": "Kiss",
-      "tags": ["2010s electro pop"]
-    },
-    {
-      "title": "Firework",
-      "artist": "Katy Perry",
-      "youtubeUrl": "https://www.youtube.com/watch?v=QGJuMBdaqIw",
-      "startAt": "0:07",
-      "year": 2010,
-      "album": "Teenage Dream",
-      "tags": ["2010s electro pop"]
-    },
-    {
-      "title": "Gangnam Style",
-      "artist": "PSY",
-      "youtubeUrl": "https://www.youtube.com/watch?v=9bZkp7q19f0",
-      "startAt": "0:04",
-      "year": 2012,
-      "album": "Psy 6 (Six Rules), Part 1",
-      "tags": ["2010s electro pop"]
-    },
-    {
-      "title": "Chandelier",
-      "artist": "Sia",
-      "youtubeUrl": "https://www.youtube.com/watch?v=2vjPBrBU-TM",
-      "startAt": "0:10",
-      "year": 2014,
-      "album": "1000 Forms of Fear",
-      "tags": ["2010s electro pop"]
-    },
-    {
-      "title": "Shake It Off",
-      "artist": "Taylor Swift",
-      "youtubeUrl": "https://www.youtube.com/watch?v=nfWlot6h_JM",
-      "year": 2014,
-      "album": "1989",
-      "tags": ["2010s electro pop"]
-    },
-    {
-      "title": "Scream & Shout",
-      "artist": "will.i.am feat. Britney Spears",
-      "youtubeUrl": "https://www.youtube.com/watch?v=kYtGl1dX5qI",
-      "year": 2012,
-      "album": "#willpower",
-      "tags": ["2010s electro pop", "2010s EDM"]
-    },
-    {
-      "title": "Titanium",
-      "artist": "David Guetta feat. Sia",
-      "youtubeUrl": "https://www.youtube.com/watch?v=JRfuAukYTKg",
-      "year": 2011,
-      "album": "Nothing but the Beat",
-      "tags": ["2010s EDM", "2010s electro pop"]
-    },
-    {
-      "title": "Wake Me Up",
-      "artist": "Avicii",
-      "youtubeUrl": "https://www.youtube.com/watch?v=IcrbM1l_BoI",
-      "year": 2013,
-      "album": "True",
-      "tags": ["2010s EDM"]
-    },
-    {
-      "title": "Levels",
-      "artist": "Avicii",
-      "youtubeUrl": "https://www.youtube.com/watch?v=_ovdm2yX4MA",
-      "year": 2011,
-      "tags": ["2010s EDM"]
-    },
-    {
-      "title": "Don't You Worry Child",
-      "artist": "Swedish House Mafia feat. John Martin",
-      "youtubeUrl": "https://www.youtube.com/watch?v=1y6smkh6c-0",
-      "startAt": "0:06",
-      "year": 2012,
-      "album": "Until Now",
-      "tags": ["2010s EDM"]
-    },
-    {
-      "title": "Lean On",
-      "artist": "Major Lazer & DJ Snake feat. MØ",
-      "youtubeUrl": "https://www.youtube.com/watch?v=YqeW9_5kURI",
-      "year": 2015,
-      "album": "Peace Is the Mission",
-      "tags": ["2010s EDM"]
-    },
-    {
-      "title": "Faded",
-      "artist": "Alan Walker",
-      "youtubeUrl": "https://www.youtube.com/watch?v=60ItHLz5WEA",
-      "year": 2015,
-      "album": "Different World",
-      "tags": ["2010s EDM"]
-    },
-    {
-      "title": "Closer",
-      "artist": "The Chainsmokers feat. Halsey",
-      "youtubeUrl": "https://www.youtube.com/watch?v=0zGcUoRlhmw",
-      "startAt": "0:01",
-      "year": 2016,
-      "album": "Collage",
-      "tags": ["2010s EDM", "2010s electro pop"]
-    },
-    {
-      "title": "Summer",
-      "artist": "Calvin Harris",
-      "youtubeUrl": "https://www.youtube.com/watch?v=ebXbLfLACGM",
-      "startAt": "0:12",
-      "year": 2014,
-      "album": "Motion",
-      "tags": ["2010s EDM"]
-    },
-    {
-      "title": "Clarity",
-      "artist": "Zedd feat. Foxes",
-      "youtubeUrl": "https://www.youtube.com/watch?v=IxxstCcJlsc",
-      "year": 2012,
-      "album": "Clarity",
-      "tags": ["2010s EDM", "2010s electro pop"]
-    },
-    {
-      "title": "Animals",
-      "artist": "Martin Garrix",
-      "youtubeUrl": "https://www.youtube.com/watch?v=gCYcHz2k5x0",
-      "startAt": "0:05",
-      "year": 2013,
-      "tags": ["2010s EDM"]
-    },
-    {
-      "title": "Shape of You",
-      "artist": "Ed Sheeran",
-      "youtubeUrl": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
-      "startAt": "0:06",
-      "year": 2017,
-      "album": "÷",
-      "tags": ["2010s singer-songwriters"]
-    },
-    {
-      "title": "Rolling in the Deep",
-      "artist": "Adele",
-      "youtubeUrl": "https://www.youtube.com/watch?v=rYEDA3JcQqw",
-      "year": 2010,
-      "album": "21",
-      "tags": ["2010s singer-songwriters"]
-    },
-    {
-      "title": "Somebody That I Used to Know",
-      "artist": "Gotye feat. Kimbra",
-      "youtubeUrl": "https://www.youtube.com/watch?v=8UVNT4wvIGY",
-      "year": 2011,
-      "album": "Making Mirrors",
-      "tags": ["2010s singer-songwriters"]
-    },
-    {
-      "title": "Let Her Go",
-      "artist": "Passenger",
-      "youtubeUrl": "https://www.youtube.com/watch?v=RBumgq5yVrA",
-      "year": 2012,
-      "album": "All the Little Lights",
-      "tags": ["2010s singer-songwriters"]
-    },
-    {
-      "title": "All of Me",
-      "artist": "John Legend",
-      "youtubeUrl": "https://www.youtube.com/watch?v=450p7goxZqg",
-      "startAt": "0:01",
-      "year": 2013,
-      "album": "Love in the Future",
-      "tags": ["2010s singer-songwriters"]
-    },
-    {
-      "title": "Take Me to Church",
-      "artist": "Hozier",
-      "youtubeUrl": "https://www.youtube.com/watch?v=PVjiKRfKpPI",
-      "startAt": "0:03",
-      "year": 2013,
-      "album": "Hozier",
-      "tags": ["2010s singer-songwriters"]
-    },
-    {
-      "title": "Someone You Loved",
-      "artist": "Lewis Capaldi",
-      "youtubeUrl": "https://www.youtube.com/watch?v=zABLecsR5UE",
-      "year": 2018,
-      "album": "Divinely Uninspired to a Hellish Extent",
-      "tags": ["2010s singer-songwriters"]
-    },
-    {
-      "title": "Stay with Me",
-      "artist": "Sam Smith",
-      "youtubeUrl": "https://www.youtube.com/watch?v=pB-5XG-DbAA",
-      "startAt": "0:29",
-      "year": 2014,
-      "album": "In the Lonely Hour",
-      "tags": ["2010s singer-songwriters"]
-    },
-    {
-      "title": "Riptide",
-      "artist": "Vance Joy",
-      "youtubeUrl": "https://www.youtube.com/watch?v=uJ_1HMAGb4k",
-      "year": 2013,
-      "album": "Dream Your Life Away",
-      "tags": ["2010s singer-songwriters"]
-    },
-    {
-      "title": "Just the Way You Are",
-      "artist": "Bruno Mars",
-      "youtubeUrl": "https://www.youtube.com/watch?v=LjhCEhWiKXk",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NUTGr5t3MoY",
       "startAt": "0:15",
-      "year": 2010,
-      "album": "Doo-Wops & Hooligans",
-      "tags": ["2010s singer-songwriters"]
+      "year": 1994,
+      "album": "Dookie",
+      "tags": ["Rock classics"]
     },
     {
-      "title": "Despacito",
-      "artist": "Luis Fonsi feat. Daddy Yankee",
-      "youtubeUrl": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
-      "startAt": "0:21",
-      "year": 2017,
-      "album": "Vida",
-      "tags": ["Latin hits"]
+      "title": "Cotton Eye Joe",
+      "artist": "Rednex",
+      "youtubeUrl": "https://www.youtube.com/watch?v=mOYZaiDZ7BM",
+      "startAt": "0:01",
+      "year": 1994,
+      "album": "Sex & Violins",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)",
+      "artist": "Scatman John",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Hy8kmNEo1i8",
+      "year": 1994,
+      "album": "Scatman's World",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Zombie",
+      "artist": "The Cranberries",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6Ejga4kJUts",
+      "startAt": "0:01",
+      "year": 1994,
+      "album": "No Need to Argue",
+      "tags": ["Rock classics"]
+    },
+    {
+      "title": "California Love",
+      "artist": "2Pac feat. Dr. Dre & Roger Troutman",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HaTgQkG3Mmc",
+      "startAt": "1:10",
+      "year": 1995,
+      "album": "All Eyez on Me",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio feat. L.V.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=fPO76Jlnz6c",
+      "startAt": "0:14",
+      "year": 1995,
+      "album": "Gangsta's Paradise",
+      "tags": ["Hip hop classics", "Film & game music"]
     },
     {
       "title": "Macarena (Bayside Boys Mix)",
       "artist": "Los del Río",
       "youtubeUrl": "https://www.youtube.com/watch?v=zWaymcVmJ-A",
       "year": 1995,
-      "tags": ["Latin hits", "90s Eurodance"]
+      "tags": ["90s pop & Eurodance", "Latin & dancehall"]
+    },
+    {
+      "title": "Wonderwall",
+      "artist": "Oasis",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6hzrDeceEKc",
+      "startAt": "0:16",
+      "year": 1995,
+      "album": "(What's the Story) Morning Glory?",
+      "tags": ["Rock classics"]
+    },
+    {
+      "title": "Back for Good",
+      "artist": "Take That",
+      "youtubeUrl": "https://www.youtube.com/watch?v=N2ICtCO8TCw",
+      "startAt": "0:02",
+      "year": 1995,
+      "album": "Nobody Else",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Freed from Desire",
+      "artist": "Gala",
+      "youtubeUrl": "https://www.youtube.com/watch?v=p3l7fgvrEKM",
+      "year": 1996,
+      "album": "Come into My Life",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Pony",
+      "artist": "Ginuwine",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lbnoG2dsUk0",
+      "startAt": "0:17",
+      "year": 1996,
+      "album": "Ginuwine... the Bachelor",
+      "tags": ["Produced by Timbaland"]
+    },
+    {
+      "title": "Wannabe",
+      "artist": "Spice Girls",
+      "youtubeUrl": "https://www.youtube.com/watch?v=gJLIiF15wjQ",
+      "startAt": "0:49",
+      "year": 1996,
+      "album": "Spice",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Tearin' Up My Heart",
+      "artist": "*NSYNC",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_ZcmuKsyvzg",
+      "startAt": "0:01",
+      "year": 1997,
+      "album": "*NSYNC",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Barbie Girl",
+      "artist": "Aqua",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZyhrYis509A",
+      "year": 1997,
+      "album": "Aquarium",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Everybody (Backstreet's Back)",
+      "artist": "Backstreet Boys",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6M6samPEMpM",
+      "startAt": "0:46",
+      "year": 1997,
+      "album": "Backstreet's Back",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Song 2",
+      "artist": "Blur",
+      "youtubeUrl": "https://www.youtube.com/watch?v=SSbBvKaM6sk",
+      "startAt": "0:02",
+      "year": 1997,
+      "album": "Blur",
+      "tags": ["Rock classics"]
+    },
+    {
+      "title": "My Heart Will Go On",
+      "artist": "Celine Dion",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9bFHsd3o1w0",
+      "startAt": "0:01",
+      "year": 1997,
+      "album": "Let's Talk About Love",
+      "tags": ["90s pop & Eurodance", "Singer-songwriters & ballads", "Film & game music"]
+    },
+    {
+      "title": "MMMBop",
+      "artist": "Hanson",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NHozn0YXAeE",
+      "year": 1997,
+      "album": "Middle of Nowhere",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Truly Madly Deeply",
+      "artist": "Savage Garden",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WQnAxOQxQIU",
+      "startAt": "0:01",
+      "year": 1997,
+      "album": "Savage Garden",
+      "tags": ["90s pop & Eurodance", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Bitter Sweet Symphony",
+      "artist": "The Verve",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1lyu1KKwC74",
+      "startAt": "0:03",
+      "year": 1997,
+      "album": "Urban Hymns",
+      "tags": ["Rock classics"]
+    },
+    {
+      "title": "...Baby One More Time",
+      "artist": "Britney Spears",
+      "youtubeUrl": "https://www.youtube.com/watch?v=C-u5WLJ9Yk4",
+      "startAt": "0:16",
+      "year": 1998,
+      "album": "...Baby One More Time",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Blue (Da Ba Dee)",
+      "artist": "Eiffel 65",
+      "youtubeUrl": "https://www.youtube.com/watch?v=68ugkg9RePc",
+      "year": 1998,
+      "album": "Europop",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Better Off Alone",
+      "artist": "Alice Deejay",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Lgs9QUtWc3M",
+      "year": 1999,
+      "album": "Who Needs Guitars Anyway?",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "I Want It That Way",
+      "artist": "Backstreet Boys",
+      "youtubeUrl": "https://www.youtube.com/watch?v=4fndeDfaWCg",
+      "startAt": "0:06",
+      "year": 1999,
+      "album": "Millennium",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Genie in a Bottle",
+      "artist": "Christina Aguilera",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kIDWgqDBNXA",
+      "year": 1999,
+      "album": "Christina Aguilera",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Still D.R.E.",
+      "artist": "Dr. Dre feat. Snoop Dogg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_CL6n0FJZpk",
+      "startAt": "0:20",
+      "year": 1999,
+      "album": "2001",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Californication",
+      "artist": "Red Hot Chili Peppers",
+      "youtubeUrl": "https://www.youtube.com/watch?v=YlUKcNNmywk",
+      "startAt": "0:03",
+      "year": 1999,
+      "album": "Californication",
+      "tags": ["Rock classics"]
     },
     {
       "title": "Livin' la Vida Loca",
@@ -1123,58 +751,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=n8F55puGHIs",
       "year": 1999,
       "album": "Ricky Martin",
-      "tags": ["Latin hits"]
-    },
-    {
-      "title": "Danza Kuduro",
-      "artist": "Don Omar feat. Lucenzo",
-      "youtubeUrl": "https://www.youtube.com/watch?v=71sqkgaUncI",
-      "startAt": "0:37",
-      "year": 2010,
-      "album": "Meet the Orphans",
-      "tags": ["Latin hits"]
-    },
-    {
-      "title": "Gasolina",
-      "artist": "Daddy Yankee",
-      "youtubeUrl": "https://www.youtube.com/watch?v=CCF1_jI8Prk",
-      "year": 2004,
-      "album": "Barrio Fino",
-      "tags": ["Latin hits"]
-    },
-    {
-      "title": "Bailando",
-      "artist": "Enrique Iglesias feat. Descemer Bueno & Gente de Zona",
-      "youtubeUrl": "https://www.youtube.com/watch?v=NUsoVlDFqZg",
-      "startAt": "0:15",
-      "year": 2014,
-      "album": "Sex and Love",
-      "tags": ["Latin hits"]
-    },
-    {
-      "title": "Hips Don't Lie",
-      "artist": "Shakira feat. Wyclef Jean",
-      "youtubeUrl": "https://www.youtube.com/watch?v=DUT5rEU6pqM",
-      "year": 2006,
-      "album": "Oral Fixation, Vol. 2",
-      "tags": ["Latin hits", "2000s dance-pop"]
-    },
-    {
-      "title": "Mi Gente",
-      "artist": "J Balvin & Willy William",
-      "youtubeUrl": "https://www.youtube.com/watch?v=wnJ6LuUFpMo",
-      "year": 2017,
-      "album": "Vibras",
-      "tags": ["Latin hits"]
-    },
-    {
-      "title": "Waka Waka (This Time for Africa)",
-      "artist": "Shakira feat. Freshlyground",
-      "youtubeUrl": "https://www.youtube.com/watch?v=pRpeEdMmmQ0",
-      "startAt": "0:12",
-      "year": 2010,
-      "album": "Sale el Sol",
-      "tags": ["Latin hits"]
+      "tags": ["Latin & dancehall"]
     },
     {
       "title": "Smooth",
@@ -1183,7 +760,1008 @@
       "startAt": "0:15",
       "year": 1999,
       "album": "Supernatural",
-      "tags": ["Latin hits"]
+      "tags": ["Latin & dancehall"]
+    },
+    {
+      "title": "No Scrubs",
+      "artist": "TLC",
+      "youtubeUrl": "https://www.youtube.com/watch?v=FrLequ6dUdM",
+      "startAt": "0:08",
+      "year": 1999,
+      "album": "FanMail",
+      "tags": ["90s pop & Eurodance"]
+    },
+    {
+      "title": "Bye Bye Bye",
+      "artist": "*NSYNC",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Eo-KmOd3i7s",
+      "startAt": "0:10",
+      "year": 2000,
+      "album": "No Strings Attached",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Oops!... I Did It Again",
+      "artist": "Britney Spears",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CduA0TULnow",
+      "startAt": "0:37",
+      "year": 2000,
+      "album": "Oops!... I Did It Again",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "The Next Episode",
+      "artist": "Dr. Dre feat. Snoop Dogg, Kurupt & Nate Dogg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=QZXc39hT8t4",
+      "year": 2000,
+      "album": "2001",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "The Real Slim Shady",
+      "artist": "Eminem",
+      "youtubeUrl": "https://www.youtube.com/watch?v=eJO5HU_7_1w",
+      "startAt": "0:01",
+      "year": 2000,
+      "album": "The Marshall Mathers LP",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Can't Get You Out of My Head",
+      "artist": "Kylie Minogue",
+      "youtubeUrl": "https://www.youtube.com/watch?v=c18441Eh_WE",
+      "startAt": "0:01",
+      "year": 2001,
+      "album": "Fever",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "In the End",
+      "artist": "Linkin Park",
+      "youtubeUrl": "https://www.youtube.com/watch?v=eVTXPUF4Oz4",
+      "year": 2001,
+      "album": "Hybrid Theory",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Murder on the Dancefloor",
+      "artist": "Sophie Ellis-Bextor",
+      "youtubeUrl": "https://www.youtube.com/watch?v=hAx6mYeC6pY",
+      "startAt": "0:03",
+      "year": 2001,
+      "album": "Read My Lips",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Chop Suey!",
+      "artist": "System of a Down",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CSvFpBOe8eY",
+      "year": 2001,
+      "album": "Toxicity",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Sk8er Boi",
+      "artist": "Avril Lavigne",
+      "youtubeUrl": "https://www.youtube.com/watch?v=TIy3n2b7V9k",
+      "startAt": "0:07",
+      "year": 2002,
+      "album": "Let Go",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "youtubeUrl": "https://www.youtube.com/watch?v=xFYQQPAOz7Y",
+      "startAt": "0:02",
+      "year": 2002,
+      "album": "8 Mile",
+      "tags": ["Hip hop classics", "Film & game music"]
+    },
+    {
+      "title": "Without Me",
+      "artist": "Eminem",
+      "youtubeUrl": "https://www.youtube.com/watch?v=YVkUvmDQ3HY",
+      "startAt": "0:05",
+      "year": 2002,
+      "album": "The Eminem Show",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Cry Me a River",
+      "artist": "Justin Timberlake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CIk45fEWBok",
+      "year": 2002,
+      "album": "Justified",
+      "tags": ["Produced by Timbaland"]
+    },
+    {
+      "title": "Hot in Herre",
+      "artist": "Nelly",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GeZZr_p6vB8",
+      "startAt": "0:03",
+      "year": 2002,
+      "album": "Nellyville",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "In Da Club",
+      "artist": "50 Cent",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5qm8PH4xAss",
+      "startAt": "0:42",
+      "year": 2003,
+      "album": "Get Rich or Die Tryin'",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Crazy in Love",
+      "artist": "Beyoncé feat. Jay-Z",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ViwtNLUqkMY",
+      "year": 2003,
+      "album": "Dangerously in Love",
+      "tags": ["Hip hop classics", "2000s pop"]
+    },
+    {
+      "title": "Baby Boy",
+      "artist": "Beyoncé feat. Sean Paul",
+      "youtubeUrl": "https://www.youtube.com/watch?v=8ucz_pm3LX8",
+      "startAt": "0:01",
+      "year": 2003,
+      "album": "Dangerously in Love",
+      "tags": ["2000s pop", "Latin & dancehall"]
+    },
+    {
+      "title": "Bring Me to Life",
+      "artist": "Evanescence",
+      "youtubeUrl": "https://www.youtube.com/watch?v=3YxaaGgTQYM",
+      "startAt": "0:06",
+      "year": 2003,
+      "album": "Fallen",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Numb",
+      "artist": "Linkin Park",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kXYiU_JCYtU",
+      "startAt": "0:02",
+      "year": 2003,
+      "album": "Meteora",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Hey Ya!",
+      "artist": "OutKast",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PWgvGjAhvIw",
+      "startAt": "1:08",
+      "year": 2003,
+      "album": "Speakerboxxx/The Love Below",
+      "tags": ["Hip hop classics", "2000s pop"]
+    },
+    {
+      "title": "Get Busy",
+      "artist": "Sean Paul",
+      "youtubeUrl": "https://www.youtube.com/watch?v=oPQ3o14ksaM",
+      "startAt": "0:03",
+      "year": 2003,
+      "album": "Dutty Rock",
+      "tags": ["2000s pop", "Latin & dancehall"]
+    },
+    {
+      "title": "Where Is the Love?",
+      "artist": "The Black Eyed Peas",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WpYeekQkAdc",
+      "year": 2003,
+      "album": "Elephunk",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Mr. Brightside",
+      "artist": "The Killers",
+      "youtubeUrl": "https://www.youtube.com/watch?v=gGdGFtwCNBE",
+      "startAt": "0:03",
+      "year": 2003,
+      "album": "Hot Fuss",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Seven Nation Army",
+      "artist": "The White Stripes",
+      "youtubeUrl": "https://www.youtube.com/watch?v=0J2QdDbelmY",
+      "startAt": "0:03",
+      "year": 2003,
+      "album": "Elephant",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Disco Inferno",
+      "artist": "50 Cent",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GNqYWkiBHHw",
+      "startAt": "0:02",
+      "year": 2004,
+      "album": "The Massacre",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Toxic",
+      "artist": "Britney Spears",
+      "youtubeUrl": "https://www.youtube.com/watch?v=7l1A2gShWZo",
+      "year": 2004,
+      "album": "In the Zone",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Gasolina",
+      "artist": "Daddy Yankee",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CCF1_jI8Prk",
+      "year": 2004,
+      "album": "Barrio Fino",
+      "tags": ["Latin & dancehall"]
+    },
+    {
+      "title": "Call on Me",
+      "artist": "Eric Prydz",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qetW6R9Jxs4",
+      "startAt": "0:06",
+      "year": 2004,
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Boulevard of Broken Dreams",
+      "artist": "Green Day",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Soa3gO7tL-c",
+      "startAt": "0:25",
+      "year": 2004,
+      "album": "American Idiot",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Dirt Off Your Shoulder",
+      "artist": "Jay-Z",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Oz_-VaTHpc8",
+      "startAt": "0:02",
+      "year": 2004,
+      "album": "The Black Album",
+      "tags": ["Hip hop classics", "Produced by Timbaland"]
+    },
+    {
+      "title": "Drop It Like It's Hot",
+      "artist": "Snoop Dogg feat. Pharrell Williams",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GtUVQei3nX4",
+      "year": 2004,
+      "album": "R&G (Rhythm & Gangsta): The Masterpiece",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Lean Back",
+      "artist": "Terror Squad feat. Fat Joe & Remy Ma",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ajmI1P3r1w4",
+      "startAt": "0:15",
+      "year": 2004,
+      "album": "True Story",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Yeah!",
+      "artist": "Usher feat. Lil Jon & Ludacris",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GxBSyx85Kp8",
+      "startAt": "0:01",
+      "year": 2004,
+      "album": "Confessions",
+      "tags": ["Hip hop classics", "2000s pop"]
+    },
+    {
+      "title": "Just a Lil Bit",
+      "artist": "50 Cent",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GllEDACUbNo",
+      "startAt": "0:26",
+      "year": 2005,
+      "album": "The Massacre",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Candy Shop",
+      "artist": "50 Cent feat. Olivia",
+      "youtubeUrl": "https://www.youtube.com/watch?v=SRcnnId15BA",
+      "startAt": "0:24",
+      "year": 2005,
+      "album": "The Massacre",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Sugar, We're Goin Down",
+      "artist": "Fall Out Boy",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uhG-vLZrb-g",
+      "startAt": "0:12",
+      "year": 2005,
+      "album": "From Under the Cork Tree",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Gold Digger",
+      "artist": "Kanye West feat. Jamie Foxx",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6vwNcNOTVzY",
+      "startAt": "0:05",
+      "year": 2005,
+      "album": "Late Registration",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Hung Up",
+      "artist": "Madonna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=EDwb9jOVRtU",
+      "startAt": "0:16",
+      "year": 2005,
+      "album": "Confessions on a Dance Floor",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Temperature",
+      "artist": "Sean Paul",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dW2MmuA1nI4",
+      "startAt": "0:01",
+      "year": 2005,
+      "album": "The Trinity",
+      "tags": ["2000s pop", "Latin & dancehall"]
+    },
+    {
+      "title": "We Be Burnin'",
+      "artist": "Sean Paul",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uUGFhVWPOFs",
+      "startAt": "0:01",
+      "year": 2005,
+      "album": "The Trinity",
+      "tags": ["2000s pop", "Latin & dancehall"]
+    },
+    {
+      "title": "Too Little Too Late",
+      "artist": "JoJo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Nop8WphBjqg",
+      "startAt": "0:18",
+      "year": 2006,
+      "album": "The High Road",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "What Goes Around... Comes Around",
+      "artist": "Justin Timberlake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bxBiTm7vtCs",
+      "year": 2006,
+      "album": "FutureSex/LoveSounds",
+      "tags": ["Produced by Timbaland"]
+    },
+    {
+      "title": "My Love",
+      "artist": "Justin Timberlake feat. T.I.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=xjpe7EGyiw8",
+      "year": 2006,
+      "album": "FutureSex/LoveSounds",
+      "tags": ["Produced by Timbaland"]
+    },
+    {
+      "title": "SexyBack",
+      "artist": "Justin Timberlake feat. Timbaland",
+      "youtubeUrl": "https://www.youtube.com/watch?v=gfWQ1r6IQrY",
+      "year": 2006,
+      "album": "FutureSex/LoveSounds",
+      "tags": ["2000s pop", "Produced by Timbaland"]
+    },
+    {
+      "title": "Welcome to the Black Parade",
+      "artist": "My Chemical Romance",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RRKJiM9Njr8",
+      "year": 2006,
+      "album": "The Black Parade",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Maneater",
+      "artist": "Nelly Furtado",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PLolag3YSYU",
+      "startAt": "1:27",
+      "year": 2006,
+      "album": "Loose",
+      "tags": ["2000s pop", "Produced by Timbaland"]
+    },
+    {
+      "title": "Say It Right",
+      "artist": "Nelly Furtado",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6JnGBs88sL0",
+      "startAt": "0:11",
+      "year": 2006,
+      "album": "Loose",
+      "tags": ["2000s pop", "Produced by Timbaland"]
+    },
+    {
+      "title": "Promiscuous",
+      "artist": "Nelly Furtado feat. Timbaland",
+      "youtubeUrl": "https://www.youtube.com/watch?v=0J3vgcE5i2o",
+      "startAt": "0:03",
+      "year": 2006,
+      "album": "Loose",
+      "tags": ["2000s pop", "Produced by Timbaland"]
+    },
+    {
+      "title": "I Write Sins Not Tragedies",
+      "artist": "Panic! at the Disco",
+      "youtubeUrl": "https://www.youtube.com/watch?v=vc6vs-l5dkc",
+      "year": 2006,
+      "album": "A Fever You Can't Sweat Out",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Hips Don't Lie",
+      "artist": "Shakira feat. Wyclef Jean",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DUT5rEU6pqM",
+      "year": 2006,
+      "album": "Oral Fixation, Vol. 2",
+      "tags": ["2000s pop", "Latin & dancehall"]
+    },
+    {
+      "title": "Buttons",
+      "artist": "The Pussycat Dolls feat. Snoop Dogg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VCLxJd1d84s",
+      "year": 2006,
+      "album": "PCD",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Low",
+      "artist": "Flo Rida feat. T-Pain",
+      "youtubeUrl": "https://www.youtube.com/watch?v=U2waT9TxPU0",
+      "year": 2007,
+      "album": "Mail on Sunday",
+      "tags": ["Hip hop classics", "2000s pop"]
+    },
+    {
+      "title": "Summer Love",
+      "artist": "Justin Timberlake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=zMaNfqfsMtE",
+      "year": 2007,
+      "album": "FutureSex/LoveSounds",
+      "tags": ["2000s pop", "Produced by Timbaland"]
+    },
+    {
+      "title": "Can't Tell Me Nothing",
+      "artist": "Kanye West",
+      "youtubeUrl": "https://www.youtube.com/watch?v=E58qLXBfLrs",
+      "startAt": "0:06",
+      "year": 2007,
+      "album": "Graduation",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Stronger",
+      "artist": "Kanye West",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PsO6ZnUZI0g",
+      "year": 2007,
+      "album": "Graduation",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Don't Stop the Music",
+      "artist": "Rihanna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=yd8jh9QYfEs",
+      "startAt": "0:11",
+      "year": 2007,
+      "album": "Good Girl Gone Bad",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Umbrella",
+      "artist": "Rihanna feat. Jay-Z",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CvBfHwUxHIk",
+      "startAt": "0:01",
+      "year": 2007,
+      "album": "Good Girl Gone Bad",
+      "tags": ["Hip hop classics", "2000s pop"]
+    },
+    {
+      "title": "The Way I Are",
+      "artist": "Timbaland feat. Keri Hilson & D.O.E.",
+      "youtubeUrl": "https://www.youtube.com/watch?v=U5rLz5AZBIA",
+      "year": 2007,
+      "album": "Shock Value",
+      "tags": ["2000s pop", "Produced by Timbaland"]
+    },
+    {
+      "title": "Give It to Me",
+      "artist": "Timbaland feat. Nelly Furtado & Justin Timberlake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RgoiSJ23cSc",
+      "startAt": "0:08",
+      "year": 2007,
+      "album": "Shock Value",
+      "tags": ["Hip hop classics", "Produced by Timbaland"]
+    },
+    {
+      "title": "Apologize",
+      "artist": "Timbaland feat. OneRepublic",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZSM3w1v-A_Y",
+      "startAt": "0:01",
+      "year": 2007,
+      "album": "Shock Value",
+      "tags": ["Produced by Timbaland", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Halo",
+      "artist": "Beyoncé",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bnVUHWCynig",
+      "year": 2008,
+      "album": "I Am... Sasha Fierce",
+      "tags": ["2000s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Single Ladies (Put a Ring on It)",
+      "artist": "Beyoncé",
+      "youtubeUrl": "https://www.youtube.com/watch?v=4m1EFMoRFvY",
+      "year": 2008,
+      "album": "I Am... Sasha Fierce",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Circus",
+      "artist": "Britney Spears",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lVhJ_A8XUgc",
+      "startAt": "0:07",
+      "year": 2008,
+      "album": "Circus",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Viva la Vida",
+      "artist": "Coldplay",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dvgZkm1xWPE",
+      "year": 2008,
+      "album": "Viva la Vida or Death and All His Friends",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Hot n Cold",
+      "artist": "Katy Perry",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kTHNpusq654",
+      "startAt": "0:32",
+      "year": 2008,
+      "album": "One of the Boys",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Poker Face",
+      "artist": "Lady Gaga",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bESGLojNYSo",
+      "year": 2008,
+      "album": "The Fame",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "4 Minutes",
+      "artist": "Madonna feat. Justin Timberlake & Timbaland",
+      "youtubeUrl": "https://www.youtube.com/watch?v=aAQZPBwz2CI",
+      "year": 2008,
+      "album": "Hard Candy",
+      "tags": ["2000s pop", "Produced by Timbaland"]
+    },
+    {
+      "title": "Live Your Life",
+      "artist": "T.I. feat. Rihanna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=koVHN6eO4Xg",
+      "startAt": "0:47",
+      "year": 2008,
+      "album": "Paper Trail",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Love Story",
+      "artist": "Taylor Swift",
+      "youtubeUrl": "https://www.youtube.com/watch?v=8xg3vE8Ie_E",
+      "year": 2008,
+      "album": "Fearless",
+      "tags": ["2000s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Sexy Bitch",
+      "artist": "David Guetta feat. Akon",
+      "youtubeUrl": "https://www.youtube.com/watch?v=mtzPVYyTNqg",
+      "year": 2009,
+      "album": "One Love",
+      "tags": ["2000s pop", "Festival bangers"]
+    },
+    {
+      "title": "When Love Takes Over",
+      "artist": "David Guetta feat. Kelly Rowland",
+      "youtubeUrl": "https://www.youtube.com/watch?v=zudbz4hOcbc",
+      "year": 2009,
+      "album": "One Love",
+      "tags": ["2000s pop", "Festival bangers"]
+    },
+    {
+      "title": "Right Round",
+      "artist": "Flo Rida feat. Kesha",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CcCw1ggftuQ",
+      "startAt": "0:02",
+      "year": 2009,
+      "album": "R.O.O.T.S.",
+      "tags": ["Hip hop classics", "2000s pop"]
+    },
+    {
+      "title": "Empire State of Mind",
+      "artist": "Jay-Z feat. Alicia Keys",
+      "youtubeUrl": "https://www.youtube.com/watch?v=vk6014HuxcE",
+      "year": 2009,
+      "album": "The Blueprint 3",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "Run This Town",
+      "artist": "Jay-Z feat. Rihanna & Kanye West",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ztygmWtWCjQ",
+      "startAt": "0:08",
+      "year": 2009,
+      "album": "The Blueprint 3",
+      "tags": ["Hip hop classics"]
+    },
+    {
+      "title": "TiK ToK",
+      "artist": "Kesha",
+      "youtubeUrl": "https://www.youtube.com/watch?v=iP6XpLQM2Cs",
+      "startAt": "0:09",
+      "year": 2009,
+      "album": "Animal",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Bad Romance",
+      "artist": "Lady Gaga",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qrO4YZeyl0I",
+      "startAt": "0:13",
+      "year": 2009,
+      "album": "The Fame Monster",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "Party in the U.S.A.",
+      "artist": "Miley Cyrus",
+      "youtubeUrl": "https://www.youtube.com/watch?v=M11SvDtPBhA",
+      "year": 2009,
+      "album": "The Time of Our Lives",
+      "tags": ["2000s pop"]
+    },
+    {
+      "title": "I Gotta Feeling",
+      "artist": "The Black Eyed Peas",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uSD4vsh1zDA",
+      "startAt": "0:01",
+      "year": 2009,
+      "album": "The E.N.D.",
+      "tags": ["2000s pop", "Festival bangers"]
+    },
+    {
+      "title": "Carry Out",
+      "artist": "Timbaland feat. Justin Timberlake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NRdHsuuXxfk",
+      "year": 2009,
+      "album": "Shock Value II",
+      "tags": ["Hip hop classics", "Produced by Timbaland"]
+    },
+    {
+      "title": "Morning After Dark",
+      "artist": "Timbaland feat. Nelly Furtado & SoShy",
+      "youtubeUrl": "https://www.youtube.com/watch?v=25LBTSUEU0A",
+      "startAt": "0:01",
+      "year": 2009,
+      "album": "Shock Value II",
+      "tags": ["2000s pop", "Produced by Timbaland"]
+    },
+    {
+      "title": "Rolling in the Deep",
+      "artist": "Adele",
+      "youtubeUrl": "https://www.youtube.com/watch?v=rYEDA3JcQqw",
+      "year": 2010,
+      "album": "21",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Magic",
+      "artist": "B.o.B feat. Rivers Cuomo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Cq-NShfefks",
+      "startAt": "0:03",
+      "year": 2010,
+      "album": "B.o.B Presents: The Adventures of Bobby Ray",
+      "tags": ["Party rap"]
+    },
+    {
+      "title": "Grenade",
+      "artist": "Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=SR6iYWJxHqs",
+      "startAt": "0:04",
+      "year": 2010,
+      "album": "Doo-Wops & Hooligans",
+      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Just the Way You Are",
+      "artist": "Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=LjhCEhWiKXk",
+      "startAt": "0:15",
+      "year": 2010,
+      "album": "Doo-Wops & Hooligans",
+      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Memories",
+      "artist": "David Guetta feat. Kid Cudi",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NUVCQXMUVnI",
+      "year": 2010,
+      "album": "One Love",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Who's That Chick?",
+      "artist": "David Guetta feat. Rihanna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=EAc4zHEDd7o",
+      "startAt": "0:32",
+      "year": 2010,
+      "album": "One More Love",
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "All I Do Is Win",
+      "artist": "DJ Khaled feat. T-Pain, Ludacris, Snoop Dogg & Rick Ross",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GGXzlRoNtHU",
+      "year": 2010,
+      "album": "Victory",
+      "tags": ["Party rap", "Modern hip hop"]
+    },
+    {
+      "title": "Danza Kuduro",
+      "artist": "Don Omar feat. Lucenzo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=71sqkgaUncI",
+      "startAt": "0:37",
+      "year": 2010,
+      "album": "Meet the Orphans",
+      "tags": ["Latin & dancehall"]
+    },
+    {
+      "title": "Love the Way You Lie",
+      "artist": "Eminem feat. Rihanna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uelHwf8o7_U",
+      "startAt": "0:01",
+      "year": 2010,
+      "album": "Recovery",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Turn Around (5, 4, 3, 2, 1)",
+      "artist": "Flo Rida",
+      "youtubeUrl": "https://www.youtube.com/watch?v=N46x3_cObxM",
+      "startAt": "0:29",
+      "year": 2010,
+      "album": "Only One Flo (Part 1)",
+      "tags": ["Party rap"]
+    },
+    {
+      "title": "Club Can't Handle Me",
+      "artist": "Flo Rida feat. David Guetta",
+      "youtubeUrl": "https://www.youtube.com/watch?v=SgM3r8xKfGE",
+      "year": 2010,
+      "album": "Only One Flo (Part 1)",
+      "tags": ["Party rap", "Festival bangers", "Film & game music"]
+    },
+    {
+      "title": "Baby",
+      "artist": "Justin Bieber feat. Ludacris",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kffacxfA7G4",
+      "year": 2010,
+      "album": "My World 2.0",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Power",
+      "artist": "Kanye West",
+      "youtubeUrl": "https://www.youtube.com/watch?v=L53gjP-TtGE",
+      "year": 2010,
+      "album": "My Beautiful Dark Twisted Fantasy",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Runaway",
+      "artist": "Kanye West feat. Pusha T",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Bm5iA4Zupek",
+      "startAt": "0:17",
+      "year": 2010,
+      "album": "My Beautiful Dark Twisted Fantasy",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Firework",
+      "artist": "Katy Perry",
+      "youtubeUrl": "https://www.youtube.com/watch?v=QGJuMBdaqIw",
+      "startAt": "0:07",
+      "year": 2010,
+      "album": "Teenage Dream",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Teenage Dream",
+      "artist": "Katy Perry",
+      "youtubeUrl": "https://www.youtube.com/watch?v=98WtmW-lfeE",
+      "year": 2010,
+      "album": "Teenage Dream",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "California Gurls",
+      "artist": "Katy Perry feat. Snoop Dogg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=F57P9C4SAW4",
+      "year": 2010,
+      "album": "Teenage Dream",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "We R Who We R",
+      "artist": "Kesha",
+      "youtubeUrl": "https://www.youtube.com/watch?v=mXvmSaE0JXA",
+      "year": 2010,
+      "album": "Cannibal",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Waka Waka (This Time for Africa)",
+      "artist": "Shakira feat. Freshlyground",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pRpeEdMmmQ0",
+      "startAt": "0:12",
+      "year": 2010,
+      "album": "Sale el Sol",
+      "tags": ["Latin & dancehall"]
+    },
+    {
+      "title": "Dynamite",
+      "artist": "Taio Cruz",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VUjdiDeJ0xg",
+      "startAt": "0:23",
+      "year": 2010,
+      "album": "Rokstarr",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Break Your Heart",
+      "artist": "Taio Cruz feat. Ludacris",
+      "youtubeUrl": "https://www.youtube.com/watch?v=y_SI2EDM6Lo",
+      "startAt": "0:07",
+      "year": 2010,
+      "album": "Rokstarr",
+      "tags": ["2010s pop", "Party rap"]
+    },
+    {
+      "title": "More (RedOne Jimmy Joker Remix)",
+      "artist": "Usher",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CQf13Mbza9k",
+      "year": 2010,
+      "album": "Raymond v. Raymond",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "DJ Got Us Fallin' in Love",
+      "artist": "Usher feat. Pitbull",
+      "youtubeUrl": "https://www.youtube.com/watch?v=C-dvTjK_07c",
+      "startAt": "0:20",
+      "year": 2010,
+      "album": "Versus",
+      "tags": ["2010s pop", "Party rap"]
+    },
+    {
+      "title": "Black and Yellow",
+      "artist": "Wiz Khalifa",
+      "youtubeUrl": "https://www.youtube.com/watch?v=UePtoxDhJSw",
+      "year": 2010,
+      "album": "Rolling Papers",
+      "tags": ["Party rap", "Modern hip hop"]
+    },
+    {
+      "title": "Someone Like You",
+      "artist": "Adele",
+      "youtubeUrl": "https://www.youtube.com/watch?v=hLQl3WQQoQ0",
+      "year": 2011,
+      "album": "21",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Levels",
+      "artist": "Avicii",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_ovdm2yX4MA",
+      "year": 2011,
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "The Lazy Song",
+      "artist": "Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=fLexgOxsZu0",
+      "startAt": "0:08",
+      "year": 2011,
+      "album": "Doo-Wops & Hooligans",
+      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Feel So Close",
+      "artist": "Calvin Harris",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dGghkjpNCQ8",
+      "startAt": "0:28",
+      "year": 2011,
+      "album": "18 Months",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Call Me Maybe",
+      "artist": "Carly Rae Jepsen",
+      "youtubeUrl": "https://www.youtube.com/watch?v=fWNaR-rxAic",
+      "year": 2011,
+      "album": "Kiss",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Where Them Girls At",
+      "artist": "David Guetta feat. Flo Rida & Nicki Minaj",
+      "youtubeUrl": "https://www.youtube.com/watch?v=p4kVWCSzfK4",
+      "startAt": "0:15",
+      "year": 2011,
+      "album": "Nothing but the Beat",
+      "tags": ["Party rap", "Festival bangers"]
+    },
+    {
+      "title": "Turn Me On",
+      "artist": "David Guetta feat. Nicki Minaj",
+      "youtubeUrl": "https://www.youtube.com/watch?v=YVw7eJ0vGfM",
+      "year": 2011,
+      "album": "Nothing but the Beat",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Titanium",
+      "artist": "David Guetta feat. Sia",
+      "youtubeUrl": "https://www.youtube.com/watch?v=JRfuAukYTKg",
+      "year": 2011,
+      "album": "Nothing but the Beat",
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "Little Bad Girl",
+      "artist": "David Guetta feat. Taio Cruz & Ludacris",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9ha5ujHnYXg",
+      "startAt": "0:14",
+      "year": 2011,
+      "album": "Nothing but the Beat",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Without You",
+      "artist": "David Guetta feat. Usher",
+      "youtubeUrl": "https://www.youtube.com/watch?v=jUe8uoKdHao",
+      "year": 2011,
+      "album": "Nothing but the Beat",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Good Feeling",
+      "artist": "Flo Rida",
+      "youtubeUrl": "https://www.youtube.com/watch?v=3OnnDqH6Wj8",
+      "year": 2011,
+      "album": "Wild Ones",
+      "tags": ["Party rap", "Festival bangers"]
+    },
+    {
+      "title": "Somebody That I Used to Know",
+      "artist": "Gotye feat. Kimbra",
+      "youtubeUrl": "https://www.youtube.com/watch?v=8UVNT4wvIGY",
+      "year": 2011,
+      "album": "Making Mirrors",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "I'm Into You",
+      "artist": "Jennifer Lopez feat. Lil Wayne",
+      "youtubeUrl": "https://www.youtube.com/watch?v=IgLcQmlN2Xg",
+      "startAt": "0:25",
+      "year": 2011,
+      "album": "Love?",
+      "tags": ["2010s pop"]
     },
     {
       "title": "On the Floor",
@@ -1192,58 +1770,51 @@
       "startAt": "0:03",
       "year": 2011,
       "album": "Love?",
-      "tags": ["Latin hits", "2010s electro pop"]
+      "tags": ["2010s pop", "Latin & dancehall"]
     },
     {
-      "title": "Uptown Funk",
-      "artist": "Mark Ronson feat. Bruno Mars",
-      "youtubeUrl": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
-      "year": 2014,
-      "album": "Uptown Special",
-      "tags": ["Modern funk & disco"]
+      "title": "All of the Lights",
+      "artist": "Kanye West feat. Rihanna & Kid Cudi",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HAfFfqiYLp0",
+      "startAt": "1:08",
+      "year": 2011,
+      "album": "My Beautiful Dark Twisted Fantasy",
+      "tags": ["Modern hip hop"]
     },
     {
-      "title": "Happy",
-      "artist": "Pharrell Williams",
-      "youtubeUrl": "https://www.youtube.com/watch?v=ZbZSe6N_BXs",
-      "startAt": "0:05",
-      "year": 2013,
-      "album": "G I R L",
-      "tags": ["Modern funk & disco"]
+      "title": "Last Friday Night (T.G.I.F.)",
+      "artist": "Katy Perry",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KlyXNRrsk4A",
+      "startAt": "0:49",
+      "year": 2011,
+      "album": "Teenage Dream",
+      "tags": ["2010s pop"]
     },
     {
-      "title": "Can't Stop the Feeling!",
-      "artist": "Justin Timberlake",
-      "youtubeUrl": "https://www.youtube.com/watch?v=ru0K8uYEZWw",
-      "year": 2016,
-      "album": "Trolls",
-      "tags": ["Modern funk & disco"]
+      "title": "Sexy and I Know It",
+      "artist": "LMFAO",
+      "youtubeUrl": "https://www.youtube.com/watch?v=wyx6JDQCslE",
+      "year": 2011,
+      "album": "Sorry for Party Rocking",
+      "tags": ["Party rap", "Festival bangers"]
     },
     {
-      "title": "Treasure",
-      "artist": "Bruno Mars",
-      "youtubeUrl": "https://www.youtube.com/watch?v=nPvuNsRccVw",
-      "startAt": "0:03",
-      "year": 2013,
-      "album": "Unorthodox Jukebox",
-      "tags": ["Modern funk & disco"]
+      "title": "Party Rock Anthem",
+      "artist": "LMFAO feat. Lauren Bennett & GoonRock",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KQ6zr6kCPj8",
+      "startAt": "1:25",
+      "year": 2011,
+      "album": "Sorry for Party Rocking",
+      "tags": ["2010s pop", "Party rap", "Festival bangers"]
     },
     {
-      "title": "Don't Start Now",
-      "artist": "Dua Lipa",
-      "youtubeUrl": "https://www.youtube.com/watch?v=oygrmJFKYZY",
-      "startAt": "0:05",
-      "year": 2019,
-      "album": "Future Nostalgia",
-      "tags": ["Modern funk & disco", "2020s pop"]
-    },
-    {
-      "title": "Say So",
-      "artist": "Doja Cat",
-      "youtubeUrl": "https://www.youtube.com/watch?v=pok8H_KF1FA",
-      "year": 2020,
-      "album": "Hot Pink",
-      "tags": ["Modern funk & disco", "2020s pop"]
+      "title": "Can't Hold Us",
+      "artist": "Macklemore & Ryan Lewis feat. Ray Dalton",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2zNSgSzhBfM",
+      "startAt": "0:46",
+      "year": 2011,
+      "album": "The Heist",
+      "tags": ["Party rap", "Modern hip hop"]
     },
     {
       "title": "Moves Like Jagger",
@@ -1252,25 +1823,541 @@
       "startAt": "1:00",
       "year": 2011,
       "album": "Hands All Over",
-      "tags": ["Modern funk & disco", "2010s electro pop"]
+      "tags": ["Disco & funk", "2010s pop"]
     },
     {
-      "title": "About Damn Time",
-      "artist": "Lizzo",
-      "youtubeUrl": "https://www.youtube.com/watch?v=IXXxciRUMzE",
-      "startAt": "0:46",
-      "year": 2022,
-      "album": "Special",
-      "tags": ["Modern funk & disco", "2020s pop"]
+      "title": "Give Me Everything",
+      "artist": "Pitbull feat. Ne-Yo, Afrojack & Nayer",
+      "youtubeUrl": "https://www.youtube.com/watch?v=EPo5wWmKEaI",
+      "year": 2011,
+      "album": "Planet Pit",
+      "tags": ["Party rap", "Festival bangers"]
     },
     {
-      "title": "Dynamite",
-      "artist": "BTS",
-      "youtubeUrl": "https://www.youtube.com/watch?v=gdZLi9oWNZg",
-      "startAt": "0:23",
-      "year": 2020,
-      "album": "BE",
-      "tags": ["Modern funk & disco", "2020s pop"]
+      "title": "S&M",
+      "artist": "Rihanna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KdS6HFQ_LUc",
+      "startAt": "0:01",
+      "year": 2011,
+      "album": "Loud",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "We Found Love",
+      "artist": "Rihanna feat. Calvin Harris",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tg00YEETFzg",
+      "startAt": "0:50",
+      "year": 2011,
+      "album": "Talk That Talk",
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "She Doesn't Mind",
+      "artist": "Sean Paul",
+      "youtubeUrl": "https://www.youtube.com/watch?v=T34QAGdmrNc",
+      "startAt": "0:06",
+      "year": 2011,
+      "album": "Tomahawk Technique",
+      "tags": ["2010s pop", "Latin & dancehall"]
+    },
+    {
+      "title": "Got 2 Luv U",
+      "artist": "Sean Paul feat. Alexis Jordan",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tDq3fNew1rU",
+      "startAt": "0:01",
+      "year": 2011,
+      "album": "Tomahawk Technique",
+      "tags": ["2010s pop", "Latin & dancehall"]
+    },
+    {
+      "title": "Sweat",
+      "artist": "Snoop Dogg & David Guetta",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KnEXrbAQyIo",
+      "year": 2011,
+      "album": "Doggumentary",
+      "tags": ["Party rap", "Festival bangers"]
+    },
+    {
+      "title": "Save the World",
+      "artist": "Swedish House Mafia",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uyCIS__2mug",
+      "year": 2011,
+      "album": "Until Now",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Hangover",
+      "artist": "Taio Cruz feat. Flo Rida",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dLhFDYQHDQY",
+      "startAt": "0:03",
+      "year": 2011,
+      "album": "TY.O",
+      "tags": ["2010s pop", "Party rap"]
+    },
+    {
+      "title": "Locked Out of Heaven",
+      "artist": "Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=e-fA-gBCkj0",
+      "startAt": "0:05",
+      "year": 2012,
+      "album": "Unorthodox Jukebox",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "She Wolf (Falling to Pieces)",
+      "artist": "David Guetta feat. Sia",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PVzljDmoPVs",
+      "startAt": "0:08",
+      "year": 2012,
+      "album": "Nothing but the Beat 2.0",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Let It Roll",
+      "artist": "Flo Rida",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KA9zDfYio6c",
+      "year": 2012,
+      "album": "Wild Ones",
+      "tags": ["Party rap"]
+    },
+    {
+      "title": "Whistle",
+      "artist": "Flo Rida",
+      "youtubeUrl": "https://www.youtube.com/watch?v=cSnkWzZ7ZAA",
+      "year": 2012,
+      "album": "Wild Ones",
+      "tags": ["Party rap"]
+    },
+    {
+      "title": "Radioactive",
+      "artist": "Imagine Dragons",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ktvTqknDobU",
+      "startAt": "0:06",
+      "year": 2012,
+      "album": "Night Visions",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Die Young",
+      "artist": "Kesha",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NOubzHCUt48",
+      "year": 2012,
+      "album": "Warrior",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Thrift Shop",
+      "artist": "Macklemore & Ryan Lewis feat. Wanz",
+      "youtubeUrl": "https://www.youtube.com/watch?v=QK8mJJJvaes",
+      "year": 2012,
+      "album": "The Heist",
+      "tags": ["Party rap", "Modern hip hop"]
+    },
+    {
+      "title": "Starships",
+      "artist": "Nicki Minaj",
+      "youtubeUrl": "https://www.youtube.com/watch?v=SeIJmciN8mo",
+      "startAt": "0:40",
+      "year": 2012,
+      "album": "Pink Friday: Roman Reloaded",
+      "tags": ["2010s pop", "Party rap"]
+    },
+    {
+      "title": "Va Va Voom",
+      "artist": "Nicki Minaj",
+      "youtubeUrl": "https://www.youtube.com/watch?v=3U72hzeBLOw",
+      "startAt": "0:07",
+      "year": 2012,
+      "album": "Pink Friday: Roman Reloaded",
+      "tags": ["2010s pop", "Party rap"]
+    },
+    {
+      "title": "Troublemaker",
+      "artist": "Olly Murs feat. Flo Rida",
+      "youtubeUrl": "https://www.youtube.com/watch?v=4aQDOUbErNg",
+      "year": 2012,
+      "album": "Right Place Right Time",
+      "tags": ["Disco & funk", "2010s pop"]
+    },
+    {
+      "title": "Good Time",
+      "artist": "Owl City & Carly Rae Jepsen",
+      "youtubeUrl": "https://www.youtube.com/watch?v=H7HmzwI67ec",
+      "year": 2012,
+      "album": "The Midsummer Station",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Let Her Go",
+      "artist": "Passenger",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RBumgq5yVrA",
+      "year": 2012,
+      "album": "All the Little Lights",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Gangnam Style",
+      "artist": "PSY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+      "startAt": "0:04",
+      "year": 2012,
+      "album": "Psy 6 (Six Rules), Part 1",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Diamonds",
+      "artist": "Rihanna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lWA2pjMjpBs",
+      "startAt": "0:39",
+      "year": 2012,
+      "album": "Unapologetic",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Don't You Worry Child",
+      "artist": "Swedish House Mafia feat. John Martin",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1y6smkh6c-0",
+      "startAt": "0:06",
+      "year": 2012,
+      "album": "Until Now",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "There She Goes",
+      "artist": "Taio Cruz feat. Pitbull",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RgEo_sxwZ8g",
+      "year": 2012,
+      "album": "TY.O",
+      "tags": ["2010s pop", "Party rap"]
+    },
+    {
+      "title": "Hall of Fame",
+      "artist": "The Script feat. will.i.am",
+      "youtubeUrl": "https://www.youtube.com/watch?v=mk48xRzuNvA",
+      "startAt": "0:31",
+      "year": 2012,
+      "album": "#3",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Scream",
+      "artist": "Usher",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qnjqNHB1bKw",
+      "startAt": "0:01",
+      "year": 2012,
+      "album": "Looking 4 Myself",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Scream & Shout",
+      "artist": "will.i.am feat. Britney Spears",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kYtGl1dX5qI",
+      "year": 2012,
+      "album": "#willpower",
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "Clarity",
+      "artist": "Zedd feat. Foxes",
+      "youtubeUrl": "https://www.youtube.com/watch?v=IxxstCcJlsc",
+      "year": 2012,
+      "album": "Clarity",
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "Hey Brother",
+      "artist": "Avicii",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6Cp6mKbRTQY",
+      "year": 2013,
+      "album": "True",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Wake Me Up",
+      "artist": "Avicii",
+      "youtubeUrl": "https://www.youtube.com/watch?v=IcrbM1l_BoI",
+      "year": 2013,
+      "album": "True",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Treasure",
+      "artist": "Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nPvuNsRccVw",
+      "startAt": "0:03",
+      "year": 2013,
+      "album": "Unorthodox Jukebox",
+      "tags": ["Disco & funk", "2010s pop"]
+    },
+    {
+      "title": "When I Was Your Man",
+      "artist": "Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ekzHIouo8Q4",
+      "startAt": "0:11",
+      "year": 2013,
+      "album": "Unorthodox Jukebox",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Play Hard",
+      "artist": "David Guetta feat. Ne-Yo & Akon",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5dbEhBKGOtY",
+      "startAt": "0:25",
+      "year": 2013,
+      "album": "Nothing but the Beat 2.0",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Turn Down for What",
+      "artist": "DJ Snake & Lil Jon",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HMUDVMiITOU",
+      "startAt": "0:01",
+      "year": 2013,
+      "tags": ["Party rap", "Festival bangers"]
+    },
+    {
+      "title": "Take Me to Church",
+      "artist": "Hozier",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PVjiKRfKpPI",
+      "startAt": "0:03",
+      "year": 2013,
+      "album": "Hozier",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "All of Me",
+      "artist": "John Legend",
+      "youtubeUrl": "https://www.youtube.com/watch?v=450p7goxZqg",
+      "startAt": "0:01",
+      "year": 2013,
+      "album": "Love in the Future",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Mirrors",
+      "artist": "Justin Timberlake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uuZE_IRwLNI",
+      "startAt": "0:05",
+      "year": 2013,
+      "album": "The 20/20 Experience",
+      "tags": ["Produced by Timbaland"]
+    },
+    {
+      "title": "Roar",
+      "artist": "Katy Perry",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CevxZvSJLk8",
+      "startAt": "0:08",
+      "year": 2013,
+      "album": "Prism",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Applause",
+      "artist": "Lady Gaga",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pco91kroVgQ",
+      "year": 2013,
+      "album": "Artpop",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Hard Out Here",
+      "artist": "Lily Allen",
+      "youtubeUrl": "https://www.youtube.com/watch?v=E0CazRHB0so",
+      "startAt": "0:40",
+      "year": 2013,
+      "album": "Sheezus",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Animals",
+      "artist": "Martin Garrix",
+      "youtubeUrl": "https://www.youtube.com/watch?v=gCYcHz2k5x0",
+      "startAt": "0:05",
+      "year": 2013,
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Wrecking Ball",
+      "artist": "Miley Cyrus",
+      "youtubeUrl": "https://www.youtube.com/watch?v=My2FRPA3Gf8",
+      "startAt": "0:01",
+      "year": 2013,
+      "album": "Bangerz",
+      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Counting Stars",
+      "artist": "OneRepublic",
+      "youtubeUrl": "https://www.youtube.com/watch?v=hT_nvWreIhg",
+      "year": 2013,
+      "album": "Native",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Happy",
+      "artist": "Pharrell Williams",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZbZSe6N_BXs",
+      "startAt": "0:05",
+      "year": 2013,
+      "album": "G I R L",
+      "tags": ["Disco & funk", "2010s pop", "Film & game music"]
+    },
+    {
+      "title": "Feel This Moment",
+      "artist": "Pitbull feat. Christina Aguilera",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5jlI4uzZGjU",
+      "year": 2013,
+      "album": "Global Warming",
+      "tags": ["Party rap"]
+    },
+    {
+      "title": "Timber",
+      "artist": "Pitbull feat. Kesha",
+      "youtubeUrl": "https://www.youtube.com/watch?v=hHUbLv4ThOo",
+      "startAt": "0:01",
+      "year": 2013,
+      "album": "Global Warming: Meltdown",
+      "tags": ["Party rap"]
+    },
+    {
+      "title": "Red Lights",
+      "artist": "Tiësto",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CFF0mV24WCY",
+      "startAt": "0:05",
+      "year": 2013,
+      "album": "A Town Called Paradise",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Riptide",
+      "artist": "Vance Joy",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uJ_1HMAGb4k",
+      "year": 2013,
+      "album": "Dream Your Life Away",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Problem",
+      "artist": "Ariana Grande feat. Iggy Azalea",
+      "youtubeUrl": "https://www.youtube.com/watch?v=iS1g8G_njx8",
+      "startAt": "0:01",
+      "year": 2014,
+      "album": "My Everything",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "The Nights",
+      "artist": "Avicii",
+      "youtubeUrl": "https://www.youtube.com/watch?v=UtF6Jej8yb4",
+      "startAt": "0:11",
+      "year": 2014,
+      "album": "The Days / Nights",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Summer",
+      "artist": "Calvin Harris",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ebXbLfLACGM",
+      "startAt": "0:12",
+      "year": 2014,
+      "album": "Motion",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Lovers on the Sun",
+      "artist": "David Guetta feat. Sam Martin",
+      "youtubeUrl": "https://www.youtube.com/watch?v=BPiW0tkWfeg",
+      "startAt": "0:18",
+      "year": 2014,
+      "album": "Listen",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Thinking Out Loud",
+      "artist": "Ed Sheeran",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lp-EO5I60KA",
+      "startAt": "0:07",
+      "year": 2014,
+      "album": "x",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Bailando",
+      "artist": "Enrique Iglesias feat. Descemer Bueno & Gente de Zona",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NUsoVlDFqZg",
+      "startAt": "0:15",
+      "year": 2014,
+      "album": "Sex and Love",
+      "tags": ["Latin & dancehall"]
+    },
+    {
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson feat. Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
+      "year": 2014,
+      "album": "Uptown Special",
+      "tags": ["Disco & funk", "2010s pop"]
+    },
+    {
+      "title": "Time of Our Lives",
+      "artist": "Pitbull & Ne-Yo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bTXJQ5ql5Fw",
+      "startAt": "0:41",
+      "year": 2014,
+      "album": "Globalization",
+      "tags": ["Party rap"]
+    },
+    {
+      "title": "Stay with Me",
+      "artist": "Sam Smith",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pB-5XG-DbAA",
+      "startAt": "0:29",
+      "year": 2014,
+      "album": "In the Lonely Hour",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Chandelier",
+      "artist": "Sia",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2vjPBrBU-TM",
+      "startAt": "0:10",
+      "year": 2014,
+      "album": "1000 Forms of Fear",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Blank Space",
+      "artist": "Taylor Swift",
+      "youtubeUrl": "https://www.youtube.com/watch?v=e-ORhEE9VVg",
+      "startAt": "0:03",
+      "year": 2014,
+      "album": "1989",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Shake It Off",
+      "artist": "Taylor Swift",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nfWlot6h_JM",
+      "year": 2014,
+      "album": "1989",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Superheroes",
+      "artist": "The Script",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WIm1GgfRz6M",
+      "startAt": "0:21",
+      "year": 2014,
+      "album": "No Sound Without Silence",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Wasted",
+      "artist": "Tiësto feat. Matthew Koma",
+      "youtubeUrl": "https://www.youtube.com/watch?v=AmEIemQfk34",
+      "year": 2014,
+      "album": "A Town Called Paradise",
+      "tags": ["Festival bangers"]
     },
     {
       "title": "Shut Up and Dance",
@@ -1279,7 +2366,525 @@
       "startAt": "0:17",
       "year": 2014,
       "album": "Talking Is Hard",
-      "tags": ["Modern funk & disco"]
+      "tags": ["Disco & funk", "2000s & 2010s rock"]
+    },
+    {
+      "title": "Hello",
+      "artist": "Adele",
+      "youtubeUrl": "https://www.youtube.com/watch?v=YQHsXMglC9A",
+      "startAt": "1:14",
+      "year": 2015,
+      "album": "25",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Faded",
+      "artist": "Alan Walker",
+      "youtubeUrl": "https://www.youtube.com/watch?v=60ItHLz5WEA",
+      "year": 2015,
+      "album": "Different World",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Waiting for Love",
+      "artist": "Avicii",
+      "youtubeUrl": "https://www.youtube.com/watch?v=cHHLHGNpCSA",
+      "startAt": "0:03",
+      "year": 2015,
+      "album": "Stories",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "I Really Like You",
+      "artist": "Carly Rae Jepsen",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qV5lzRHrGeg",
+      "startAt": "0:02",
+      "year": 2015,
+      "album": "Emotion",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Hey Mama",
+      "artist": "David Guetta feat. Nicki Minaj, Bebe Rexha & Afrojack",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uO59tfQ2TbA",
+      "year": 2015,
+      "album": "Listen",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Five More Hours",
+      "artist": "Deorro & Chris Brown",
+      "youtubeUrl": "https://www.youtube.com/watch?v=j3CaHeakZF4",
+      "startAt": "1:08",
+      "year": 2015,
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Hotline Bling",
+      "artist": "Drake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uxpDa-c-4Mc",
+      "startAt": "0:20",
+      "year": 2015,
+      "album": "Views",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "My House",
+      "artist": "Flo Rida",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uo35R9zQsAI",
+      "year": 2015,
+      "album": "My House",
+      "tags": ["Party rap"]
+    },
+    {
+      "title": "Love Yourself",
+      "artist": "Justin Bieber",
+      "youtubeUrl": "https://www.youtube.com/watch?v=oyEuk8j8imI",
+      "startAt": "0:09",
+      "year": 2015,
+      "album": "Purpose",
+      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Sorry",
+      "artist": "Justin Bieber",
+      "youtubeUrl": "https://www.youtube.com/watch?v=fRh_vgS2dFE",
+      "startAt": "0:03",
+      "year": 2015,
+      "album": "Purpose",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Lean On",
+      "artist": "Major Lazer & DJ Snake feat. MØ",
+      "youtubeUrl": "https://www.youtube.com/watch?v=YqeW9_5kURI",
+      "year": 2015,
+      "album": "Peace Is the Mission",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Sugar",
+      "artist": "Maroon 5",
+      "youtubeUrl": "https://www.youtube.com/watch?v=09R8_2nJtjg",
+      "startAt": "0:26",
+      "year": 2015,
+      "album": "V",
+      "tags": ["Disco & funk", "2010s pop"]
+    },
+    {
+      "title": "Can't Feel My Face",
+      "artist": "The Weeknd",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KEI4qSrkPAs",
+      "year": 2015,
+      "album": "Beauty Behind the Madness",
+      "tags": ["Disco & funk", "2010s pop"]
+    },
+    {
+      "title": "The Hills",
+      "artist": "The Weeknd",
+      "youtubeUrl": "https://www.youtube.com/watch?v=yzTuBuRdAyA",
+      "year": 2015,
+      "album": "Beauty Behind the Madness",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "See You Again",
+      "artist": "Wiz Khalifa feat. Charlie Puth",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RgKAFK5djSk",
+      "year": 2015,
+      "album": "Furious 7: Original Motion Picture Soundtrack",
+      "tags": ["Modern hip hop", "Film & game music"]
+    },
+    {
+      "title": "24K Magic",
+      "artist": "Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=UqyT8IEBkvY",
+      "year": 2016,
+      "album": "24K Magic",
+      "tags": ["Disco & funk", "2010s pop"]
+    },
+    {
+      "title": "This Is What You Came For",
+      "artist": "Calvin Harris feat. Rihanna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kOkQ4T5WO9E",
+      "startAt": "0:16",
+      "year": 2016,
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "Rockabye",
+      "artist": "Clean Bandit feat. Sean Paul & Anne-Marie",
+      "youtubeUrl": "https://www.youtube.com/watch?v=papuvlVeZg8",
+      "year": 2016,
+      "album": "What Is Love?",
+      "tags": ["2010s pop", "Latin & dancehall"]
+    },
+    {
+      "title": "One Dance",
+      "artist": "Drake feat. Wizkid & Kyla",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Qul5dw3Vyio",
+      "year": 2016,
+      "album": "Views",
+      "tags": ["Modern hip hop", "Latin & dancehall"]
+    },
+    {
+      "title": "Can't Stop the Feeling!",
+      "artist": "Justin Timberlake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ru0K8uYEZWw",
+      "year": 2016,
+      "album": "Trolls",
+      "tags": ["Disco & funk", "2010s pop", "Film & game music"]
+    },
+    {
+      "title": "In the Name of Love",
+      "artist": "Martin Garrix & Bebe Rexha",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RnBT9uUYb1w",
+      "startAt": "0:03",
+      "year": 2016,
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Bad and Boujee",
+      "artist": "Migos feat. Lil Uzi Vert",
+      "youtubeUrl": "https://www.youtube.com/watch?v=S-sJp1FfG7Q",
+      "year": 2016,
+      "album": "Culture",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "No Lie",
+      "artist": "Sean Paul feat. Dua Lipa",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GzU8KqOY8YA",
+      "startAt": "0:02",
+      "year": 2016,
+      "album": "Mad Love the Prequel",
+      "tags": ["Latin & dancehall"]
+    },
+    {
+      "title": "Cheap Thrills",
+      "artist": "Sia feat. Sean Paul",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nYh-n7EOtMA",
+      "startAt": "0:21",
+      "year": 2016,
+      "album": "This Is Acting",
+      "tags": ["2010s pop", "Latin & dancehall"]
+    },
+    {
+      "title": "Don't Let Me Down",
+      "artist": "The Chainsmokers feat. Daya",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Io0fBr1XBUA",
+      "startAt": "0:05",
+      "year": 2016,
+      "album": "Collage",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Closer",
+      "artist": "The Chainsmokers feat. Halsey",
+      "youtubeUrl": "https://www.youtube.com/watch?v=0zGcUoRlhmw",
+      "startAt": "0:01",
+      "year": 2016,
+      "album": "Collage",
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "Starboy",
+      "artist": "The Weeknd feat. Daft Punk",
+      "youtubeUrl": "https://www.youtube.com/watch?v=34Na4j8AVgA",
+      "startAt": "0:42",
+      "year": 2016,
+      "album": "Starboy",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "goosebumps",
+      "artist": "Travis Scott feat. Kendrick Lamar",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Dst9gZkq1a8",
+      "startAt": "0:03",
+      "year": 2016,
+      "album": "Birds in the Trap Sing McKnight",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "That's What I Like",
+      "artist": "Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PMivT7MJ41M",
+      "startAt": "0:05",
+      "year": 2017,
+      "album": "24K Magic",
+      "tags": ["Disco & funk", "2010s pop"]
+    },
+    {
+      "title": "Bodak Yellow",
+      "artist": "Cardi B",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PEGccV-NOm8",
+      "year": 2017,
+      "album": "Invasion of Privacy",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "I'm the One",
+      "artist": "DJ Khaled feat. Justin Bieber, Quavo, Chance the Rapper & Lil Wayne",
+      "youtubeUrl": "https://www.youtube.com/watch?v=weeI1G46q0o",
+      "startAt": "0:29",
+      "year": 2017,
+      "album": "Grateful",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Wild Thoughts",
+      "artist": "DJ Khaled feat. Rihanna & Bryson Tiller",
+      "youtubeUrl": "https://www.youtube.com/watch?v=fyaI4-5849w",
+      "startAt": "0:08",
+      "year": 2017,
+      "album": "Grateful",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "New Rules",
+      "artist": "Dua Lipa",
+      "youtubeUrl": "https://www.youtube.com/watch?v=k2qgadSvNyU",
+      "startAt": "0:09",
+      "year": 2017,
+      "album": "Dua Lipa",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Perfect",
+      "artist": "Ed Sheeran",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+      "startAt": "0:18",
+      "year": 2017,
+      "album": "÷",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "youtubeUrl": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+      "startAt": "0:06",
+      "year": 2017,
+      "album": "÷",
+      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Mask Off",
+      "artist": "Future",
+      "youtubeUrl": "https://www.youtube.com/watch?v=xvZqHgFz51I",
+      "startAt": "1:23",
+      "year": 2017,
+      "album": "Future",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Believer",
+      "artist": "Imagine Dragons",
+      "youtubeUrl": "https://www.youtube.com/watch?v=7wtfhZwyrcc",
+      "year": 2017,
+      "album": "Evolve",
+      "tags": ["2000s & 2010s rock"]
+    },
+    {
+      "title": "Mi Gente",
+      "artist": "J Balvin & Willy William",
+      "youtubeUrl": "https://www.youtube.com/watch?v=wnJ6LuUFpMo",
+      "year": 2017,
+      "album": "Vibras",
+      "tags": ["Latin & dancehall"]
+    },
+    {
+      "title": "HUMBLE.",
+      "artist": "Kendrick Lamar",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tvTRZJ-4EyI",
+      "startAt": "0:06",
+      "year": 2017,
+      "album": "DAMN.",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Despacito",
+      "artist": "Luis Fonsi feat. Daddy Yankee",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
+      "startAt": "0:21",
+      "year": 2017,
+      "album": "Vida",
+      "tags": ["Latin & dancehall"]
+    },
+    {
+      "title": "Scared to Be Lonely",
+      "artist": "Martin Garrix & Dua Lipa",
+      "youtubeUrl": "https://www.youtube.com/watch?v=e2vBLd5Egnk",
+      "startAt": "0:06",
+      "year": 2017,
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "rockstar",
+      "artist": "Post Malone feat. 21 Savage",
+      "youtubeUrl": "https://www.youtube.com/watch?v=UceaB4D0jpo",
+      "startAt": "0:12",
+      "year": 2017,
+      "album": "Beerbongs & Bentleys",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Something Just Like This",
+      "artist": "The Chainsmokers & Coldplay",
+      "youtubeUrl": "https://www.youtube.com/watch?v=FM7MFYoylVs",
+      "year": 2017,
+      "album": "Memories...Do Not Open",
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "One Kiss",
+      "artist": "Calvin Harris & Dua Lipa",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DkeiKbqa02g",
+      "startAt": "0:08",
+      "year": 2018,
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "I Like It",
+      "artist": "Cardi B, Bad Bunny & J Balvin",
+      "youtubeUrl": "https://www.youtube.com/watch?v=xTlNMmZKwpA",
+      "year": 2018,
+      "album": "Invasion of Privacy",
+      "tags": ["Modern hip hop", "Latin & dancehall"]
+    },
+    {
+      "title": "God's Plan",
+      "artist": "Drake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=xpVfcZ0ZcFM",
+      "startAt": "0:36",
+      "year": 2018,
+      "album": "Scorpion",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Lucid Dreams",
+      "artist": "Juice WRLD",
+      "youtubeUrl": "https://www.youtube.com/watch?v=mzB1VGEGcSU",
+      "startAt": "0:01",
+      "year": 2018,
+      "album": "Goodbye & Good Riddance",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Shallow",
+      "artist": "Lady Gaga & Bradley Cooper",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bo_efYhYU2A",
+      "year": 2018,
+      "album": "A Star Is Born",
+      "tags": ["Singer-songwriters & ballads", "Film & game music"]
+    },
+    {
+      "title": "Someone You Loved",
+      "artist": "Lewis Capaldi",
+      "youtubeUrl": "https://www.youtube.com/watch?v=zABLecsR5UE",
+      "year": 2018,
+      "album": "Divinely Uninspired to a Hellish Extent",
+      "tags": ["Singer-songwriters & ballads"]
+    },
+    {
+      "title": "Yes Indeed",
+      "artist": "Lil Baby & Drake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KMJbJS6_8Ys",
+      "year": 2018,
+      "album": "Harder Than Ever",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Drip Too Hard",
+      "artist": "Lil Baby & Gunna",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_YzD9KW82sk",
+      "startAt": "0:08",
+      "year": 2018,
+      "album": "Drip Harder",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Happier",
+      "artist": "Marshmello & Bastille",
+      "youtubeUrl": "https://www.youtube.com/watch?v=m7Bc3pLyij0",
+      "year": 2018,
+      "tags": ["2010s pop", "Festival bangers"]
+    },
+    {
+      "title": "Sunflower",
+      "artist": "Post Malone & Swae Lee",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ApXoWvfEYVU",
+      "startAt": "0:01",
+      "year": 2018,
+      "album": "Spider-Man: Into the Spider-Verse",
+      "tags": ["Modern hip hop", "Film & game music"]
+    },
+    {
+      "title": "SICKO MODE",
+      "artist": "Travis Scott feat. Drake",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6ONRf7h3Mdk",
+      "year": 2018,
+      "album": "Astroworld",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "7 rings",
+      "artist": "Ariana Grande",
+      "youtubeUrl": "https://www.youtube.com/watch?v=QYh6mYIJG2Y",
+      "year": 2019,
+      "album": "Thank U, Next",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "bad guy",
+      "artist": "Billie Eilish",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DyDfgMOUjCI",
+      "startAt": "0:14",
+      "year": 2019,
+      "album": "When We All Fall Asleep, Where Do We Go?",
+      "tags": ["2010s pop"]
+    },
+    {
+      "title": "Don't Start Now",
+      "artist": "Dua Lipa",
+      "youtubeUrl": "https://www.youtube.com/watch?v=oygrmJFKYZY",
+      "startAt": "0:05",
+      "year": 2019,
+      "album": "Future Nostalgia",
+      "tags": ["Disco & funk", "2020s pop"]
+    },
+    {
+      "title": "Watermelon Sugar",
+      "artist": "Harry Styles",
+      "youtubeUrl": "https://www.youtube.com/watch?v=E07s5ZYygMg",
+      "startAt": "0:10",
+      "year": 2019,
+      "album": "Fine Line",
+      "tags": ["2020s pop"]
+    },
+    {
+      "title": "Old Town Road",
+      "artist": "Lil Nas X feat. Billy Ray Cyrus",
+      "youtubeUrl": "https://www.youtube.com/watch?v=r7qovpFAGrQ",
+      "year": 2019,
+      "album": "7",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "The Box",
+      "artist": "Roddy Ricch",
+      "youtubeUrl": "https://www.youtube.com/watch?v=UNZqm3dxd2w",
+      "startAt": "0:10",
+      "year": 2019,
+      "album": "Please Excuse Me for Being Antisocial",
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Cruel Summer",
+      "artist": "Taylor Swift",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ic8j13piAhQ",
+      "year": 2019,
+      "album": "Lover",
+      "tags": ["2010s pop"]
     },
     {
       "title": "Blinding Lights",
@@ -1291,21 +2896,30 @@
       "tags": ["2020s pop"]
     },
     {
-      "title": "As It Was",
-      "artist": "Harry Styles",
-      "youtubeUrl": "https://www.youtube.com/watch?v=H5v3kku4y6Q",
-      "year": 2022,
-      "album": "Harry's House",
-      "tags": ["2020s pop"]
+      "title": "Dance Monkey",
+      "artist": "Tones and I",
+      "youtubeUrl": "https://www.youtube.com/watch?v=q0hyYWKXF0Q",
+      "startAt": "0:15",
+      "year": 2019,
+      "album": "The Kids Are Coming",
+      "tags": ["2010s pop"]
     },
     {
-      "title": "Flowers",
-      "artist": "Miley Cyrus",
-      "youtubeUrl": "https://www.youtube.com/watch?v=G7KNmW9a75Y",
-      "startAt": "0:04",
-      "year": 2023,
-      "album": "Endless Summer Vacation",
-      "tags": ["2020s pop", "Modern funk & disco"]
+      "title": "Dynamite",
+      "artist": "BTS",
+      "youtubeUrl": "https://www.youtube.com/watch?v=gdZLi9oWNZg",
+      "startAt": "0:23",
+      "year": 2020,
+      "album": "BE",
+      "tags": ["Disco & funk", "2020s pop"]
+    },
+    {
+      "title": "Say So",
+      "artist": "Doja Cat",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pok8H_KF1FA",
+      "year": 2020,
+      "album": "Hot Pink",
+      "tags": ["Disco & funk", "2020s pop"]
     },
     {
       "title": "Levitating",
@@ -1313,16 +2927,60 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=TUVcZfQe-Kw",
       "year": 2020,
       "album": "Future Nostalgia",
-      "tags": ["2020s pop", "Modern funk & disco"]
+      "tags": ["Disco & funk", "2020s pop"]
     },
     {
-      "title": "Stay",
-      "artist": "The Kid LAROI & Justin Bieber",
-      "youtubeUrl": "https://www.youtube.com/watch?v=kTJczUoc26U",
-      "startAt": "0:19",
-      "year": 2021,
-      "album": "F*ck Love 3: Over You",
+      "title": "Save Your Tears",
+      "artist": "The Weeknd",
+      "youtubeUrl": "https://www.youtube.com/watch?v=XXYlFuWEuKI",
+      "year": 2020,
+      "album": "After Hours",
       "tags": ["2020s pop"]
+    },
+    {
+      "title": "The Business",
+      "artist": "Tiësto",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nCg3ufihKyU",
+      "startAt": "0:20",
+      "year": 2020,
+      "album": "Drive",
+      "tags": ["Festival bangers"]
+    },
+    {
+      "title": "Bad Habits",
+      "artist": "Ed Sheeran",
+      "youtubeUrl": "https://www.youtube.com/watch?v=orJSJGHjBLI",
+      "startAt": "0:05",
+      "year": 2021,
+      "album": "=",
+      "tags": ["2020s pop"]
+    },
+    {
+      "title": "Shivers",
+      "artist": "Ed Sheeran",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Il0S8BoucSA",
+      "startAt": "0:08",
+      "year": 2021,
+      "album": "=",
+      "tags": ["2020s pop"]
+    },
+    {
+      "title": "Cold Heart (PNAU Remix)",
+      "artist": "Elton John & Dua Lipa",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qod03PVTLqk",
+      "startAt": "0:04",
+      "year": 2021,
+      "album": "The Lockdown Sessions",
+      "tags": ["Disco & funk", "2020s pop"]
+    },
+    {
+      "title": "INDUSTRY BABY",
+      "artist": "Lil Nas X & Jack Harlow",
+      "youtubeUrl": "https://www.youtube.com/watch?v=UTHLKHL_whs",
+      "startAt": "0:03",
+      "year": 2021,
+      "album": "Montero",
+      "tags": ["Modern hip hop"]
     },
     {
       "title": "good 4 u",
@@ -1334,21 +2992,97 @@
       "tags": ["2020s pop"]
     },
     {
+      "title": "Stay",
+      "artist": "The Kid LAROI & Justin Bieber",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kTJczUoc26U",
+      "startAt": "0:19",
+      "year": 2021,
+      "album": "F*ck Love 3: Over You",
+      "tags": ["2020s pop"]
+    },
+    {
+      "title": "I'm Good (Blue)",
+      "artist": "David Guetta & Bebe Rexha",
+      "youtubeUrl": "https://www.youtube.com/watch?v=90RLzVUuXe4",
+      "startAt": "0:02",
+      "year": 2022,
+      "tags": ["Festival bangers", "2020s pop"]
+    },
+    {
+      "title": "As It Was",
+      "artist": "Harry Styles",
+      "youtubeUrl": "https://www.youtube.com/watch?v=H5v3kku4y6Q",
+      "year": 2022,
+      "album": "Harry's House",
+      "tags": ["2020s pop"]
+    },
+    {
+      "title": "Anti-Hero",
+      "artist": "Taylor Swift",
+      "youtubeUrl": "https://www.youtube.com/watch?v=b1kbLwvqugk",
+      "startAt": "0:03",
+      "year": 2022,
+      "album": "Midnights",
+      "tags": ["2020s pop"]
+    },
+    {
+      "title": "Dance the Night",
+      "artist": "Dua Lipa",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OiC1rgCPmUQ",
+      "startAt": "0:21",
+      "year": 2023,
+      "album": "Barbie: The Album",
+      "tags": ["Disco & funk", "2020s pop", "Film & game music"]
+    },
+    {
+      "title": "Houdini",
+      "artist": "Dua Lipa",
+      "youtubeUrl": "https://www.youtube.com/watch?v=suAR1PYFNYA",
+      "startAt": "0:02",
+      "year": 2023,
+      "album": "Radical Optimism",
+      "tags": ["Disco & funk", "2020s pop"]
+    },
+    {
+      "title": "Flowers",
+      "artist": "Miley Cyrus",
+      "youtubeUrl": "https://www.youtube.com/watch?v=G7KNmW9a75Y",
+      "startAt": "0:04",
+      "year": 2023,
+      "album": "Endless Summer Vacation",
+      "tags": ["Disco & funk", "2020s pop"]
+    },
+    {
       "title": "Beautiful Things",
       "artist": "Benson Boone",
       "youtubeUrl": "https://www.youtube.com/watch?v=Oa_RSwwpPaA",
       "year": 2024,
       "album": "Fireworks & Rollerblades",
+      "tags": ["Singer-songwriters & ballads", "2020s pop"]
+    },
+    {
+      "title": "Birds of a Feather",
+      "artist": "Billie Eilish",
+      "youtubeUrl": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
+      "year": 2024,
+      "album": "Hit Me Hard and Soft",
       "tags": ["2020s pop"]
     },
     {
-      "title": "Espresso",
-      "artist": "Sabrina Carpenter",
-      "youtubeUrl": "https://www.youtube.com/watch?v=eVli-tstM5E",
-      "startAt": "0:14",
+      "title": "Not Like Us",
+      "artist": "Kendrick Lamar",
+      "youtubeUrl": "https://www.youtube.com/watch?v=H58vbez_m4E",
+      "startAt": "0:39",
       "year": 2024,
-      "album": "Short n' Sweet",
-      "tags": ["2020s pop", "Modern funk & disco"]
+      "tags": ["Modern hip hop"]
+    },
+    {
+      "title": "Die With a Smile",
+      "artist": "Lady Gaga & Bruno Mars",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kPa7bsKwL-c",
+      "year": 2024,
+      "album": "Mayhem",
+      "tags": ["Singer-songwriters & ballads", "2020s pop"]
     },
     {
       "title": "APT.",
@@ -1359,11 +3093,72 @@
       "tags": ["2020s pop"]
     },
     {
-      "title": "Birds of a Feather",
-      "artist": "Billie Eilish",
-      "youtubeUrl": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
+      "title": "Espresso",
+      "artist": "Sabrina Carpenter",
+      "youtubeUrl": "https://www.youtube.com/watch?v=eVli-tstM5E",
+      "startAt": "0:14",
       "year": 2024,
-      "album": "Hit Me Hard and Soft",
+      "album": "Short n' Sweet",
+      "tags": ["Disco & funk", "2020s pop"]
+    },
+    {
+      "title": "Golden",
+      "artist": "HUNTR/X",
+      "youtubeUrl": "https://www.youtube.com/watch?v=yebNIHKAC4A",
+      "startAt": "0:03",
+      "year": 2025,
+      "album": "KPop Demon Hunters",
+      "tags": ["2020s pop", "Film & game music"]
+    },
+    {
+      "title": "Gabriela",
+      "artist": "KATSEYE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CjnB56tSCQI",
+      "startAt": "1:11",
+      "year": 2025,
+      "album": "Beautiful Chaos",
+      "tags": ["Latin & dancehall", "2020s pop"]
+    },
+    {
+      "title": "House Tour",
+      "artist": "Sabrina Carpenter",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KWoTyfPsqbE",
+      "startAt": "0:30",
+      "year": 2025,
+      "album": "Man's Best Friend",
+      "tags": ["Disco & funk", "2020s pop"]
+    },
+    {
+      "title": "Manchild",
+      "artist": "Sabrina Carpenter",
+      "youtubeUrl": "https://www.youtube.com/watch?v=aSugSGCC12I",
+      "startAt": "0:03",
+      "year": 2025,
+      "album": "Man's Best Friend",
+      "tags": ["2020s pop"]
+    },
+    {
+      "title": "Dracula",
+      "artist": "Tame Impala",
+      "youtubeUrl": "https://www.youtube.com/watch?v=xnP7qKxwzjg",
+      "year": 2025,
+      "album": "Deadbeat",
+      "tags": ["Disco & funk", "2020s pop"]
+    },
+    {
+      "title": "Flower in a Hurricane",
+      "artist": "Justice feat. Tame Impala, SZA & King Gizzard & the Lizard Wizard",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5dPwBWvmcbQ",
+      "year": 2026,
+      "album": "Grand Theft Auto VI: The Album",
+      "tags": ["2020s pop", "Film & game music"]
+    },
+    {
+      "title": "SaWaDiKa",
+      "artist": "LISA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=FyS5dAywkEo",
+      "year": 2026,
+      "album": "Press Play",
       "tags": ["2020s pop"]
     }
   ]

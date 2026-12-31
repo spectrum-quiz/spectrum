@@ -69,9 +69,9 @@ To stop early, select **End game** at the top of the host screen. Everybody then
 
 ## The songbooks that come with the app
 
-- **World hits** is the default songbook. It contains 160 songs that almost everybody knows, in 16 categories
-  such as "80s synth-pop", "2000s hip hop" or "2010s electro pop". Some songs belong to two of them. It uses
-  the official videos of the artists.
+- **World hits** is the default songbook. It contains 369 songs that almost everybody knows, in 16 categories
+  such as "80s pop", "Festival bangers", "Modern hip hop" or "Film & game music". Many songs belong to
+  several of them. It uses the official videos of the artists, and their official audio where no video can be used.
 - **World hits: instrumentals** contains the same songs without the vocals, which makes them much harder to
   recognise. It uses official instrumentals if there are any, and otherwise the most popular ones from other
   people.
@@ -79,7 +79,7 @@ To stop early, select **End game** at the top of the host screen. Everybody then
 YouTube blocks some videos in some countries, and videos can disappear at any time. The app skips them during
 the game. To replace one, change its link in the files in
 [`public/songbooks`](public/songbooks). Both files have to contain the same songs with the same tags in the same
-order, which is checked by a test.
+order, sorted by the year in which they came out. A test checks this.
 
 ## Write your own songbook
 
@@ -98,7 +98,7 @@ downloaded file.
       "startAt": "0:03",
       "year": 1985,
       "album": "Hunting High and Low",
-      "tags": ["80s synth-pop", "80s MTV pop"]
+      "tags": ["80s pop", "One-hit wonders"]
     }
   ]
 }
