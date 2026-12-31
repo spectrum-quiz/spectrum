@@ -79,10 +79,11 @@
 @layer base {
   /*
    * People watch the host screen from the sofa. All sizes are relative to the text size of the page, so
-   * enlarging it on wide screens enlarges everything.
+   * enlarging it on large screens enlarges everything. The height of the window sets a limit, so that
+   * the lobby fits without a scroll bar.
    */
   :root:has(app-host-page) {
-    font-size: clamp(1rem, 1.15vw, 3rem);
+    font-size: clamp(0.875rem, min(max(1rem, 1.15vw), 2.35vh), 3rem);
   }
 
   /*
