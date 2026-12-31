@@ -125,10 +125,22 @@
     </div>
 
     @if (isRevealed && quiz().song(); as song) {
-      <app-answer-reveal class="min-w-0 lg:ps-10" [song]="song" />
+      <app-answer-reveal class="min-w-0 lg:ps-10" [song]="song">
+        <sp-button (activated)="quiz().continue()">{{ continueLabel() }}</sp-button>
+        @if (quiz().answeringPlayer()) {
+          <!-- This line has a fixed height, so that nothing moves when the points arrive. -->
+          <p class="mt-4 min-h-7 text-xl font-medium wrap-break-word" role="status">
+            {{ verdictHint() }}
+          </p>
+        }
+      </app-answer-reveal>
     }
   </div>
 
+  <!--
+    This row stays on the page while the answer is visible, although it is empty then. Otherwise the
+    video would jump.
+  -->
   @if (isRoundRunning()) {
     <div class="mt-6 flex min-h-11 flex-wrap items-center justify-center gap-x-5 gap-y-3">
       @if (problem()) {
@@ -147,21 +159,6 @@
         }
         @case ('answering') {
           <sp-button variant="secondary" (activated)="quiz().reveal()">Reveal now</sp-button>
-        }
-        @case ('revealed') {
-          @if (verdictHint()) {
-            <p class="w-full text-center text-xl font-medium" role="status">{{ verdictHint() }}</p>
-          }
-          <p class="text-lg text-muted">{{ nextStepHint() }}</p>
-          @if (quiz().isAwaitingVerdict()) {
-            <sp-button variant="secondary" (activated)="quiz().continue()">
-              Continue without points
-            </sp-button>
-          } @else {
-            <sp-button (activated)="quiz().continue()">
-              {{ quiz().nextStep() === 'song' ? 'Next song' : 'Continue' }}
-            </sp-button>
-          }
         }
       }
     </div>

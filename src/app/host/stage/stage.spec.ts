@@ -126,8 +126,8 @@ describe('Stage', () => {
     quiz.buzz(players.find('1')!);
     quiz.reveal();
     await render();
-    expect(element.textContent).toContain('decides how many points Anna gets');
     expect(element.textContent).toContain('Continue without points');
+    expect(element.textContent).not.toContain('Anna gets');
 
     quiz.judge('right');
     await render();

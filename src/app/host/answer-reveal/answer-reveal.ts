@@ -15,8 +15,11 @@ const openingDelay = 700;
 const stepDelay = 130;
 
 /**
- * Announces on the TV which song it was: the title appears word by word, followed by the artist and
- * further details. The animation starts as soon as this element appears on the screen.
+ * Announces on the host screen which song it was: the title appears word by word, followed by the
+ * artist and further details. The animation starts as soon as this element appears on the screen.
+ *
+ * Whatever is written between the tags appears last, below the details. This is the place for the
+ * button that moves on.
  */
 @Component({
   selector: 'app-answer-reveal',

@@ -10,7 +10,6 @@ import {
 } from '@angular/core';
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
 import { describePoints } from '../../quiz/describe-points';
-import { Player } from '../../quiz/player';
 import { Quiz } from '../../quiz/quiz';
 import { pointsPerVerdict } from '../../quiz/verdict';
 import { Burst } from '../../ui/burst/burst';
@@ -23,8 +22,8 @@ import { AnswerReveal } from '../answer-reveal/answer-reveal';
 import { Jukebox } from '../jukebox/jukebox';
 
 /**
- * Everything that happens on the TV while a game is running: choosing a category, listening to the
- * music, answering, revealing the song and, in the end, announcing the winner.
+ * Everything that happens on the host screen while a game is running: choosing a category,
+ * listening to the music, answering, revealing the song and, in the end, announcing the winner.
  *
  * The stage shows what the quiz says and operates the jukebox accordingly. It does not know any
  * rules.
@@ -76,17 +75,15 @@ export class Stage {
   });
 
   /**
-   * Tells everybody how many points the answer was worth. Empty if nobody has answered.
+   * Tells everybody how many points the answer was worth. Empty if nobody has answered or if the
+   * game leader has not decided yet.
    */
   protected readonly verdictHint = computed(() => {
     const player = this.quiz().answeringPlayer();
     const verdict = this.quiz().verdict();
-    if (!player) {
-      return '';
-    }
-    return verdict
+    return player && verdict
       ? `${player.name()} gets ${describePoints(pointsPerVerdict[verdict])}`
-      : `The game leader decides how many points ${player.name()} gets`;
+      : '';
   });
 
   /**
@@ -106,18 +103,13 @@ export class Stage {
   protected readonly describePoints = describePoints;
 
   /**
-   * Tells everybody what happens after the revealed song.
+   * The text on the button that moves on after the revealed song.
    */
-  protected readonly nextStepHint = computed(() => {
-    const quiz = this.quiz();
-    switch (quiz.nextStep()) {
-      case 'song':
-        return `Next: song ${quiz.songNumber() + 1} of ${quiz.songCount()}`;
-      case 'category':
-        return `${this.describe(quiz.currentPlayer())} chooses the next category`;
-      case 'end':
-        return 'That was the last round';
+  protected readonly continueLabel = computed(() => {
+    if (this.quiz().isAwaitingVerdict()) {
+      return 'Continue without points';
     }
+    return this.quiz().nextStep() === 'song' ? 'Next song' : 'Continue';
   });
 
   /**
@@ -133,17 +125,6 @@ export class Stage {
       quiz.song();
       untracked(() => this.operateJukebox(quiz, jukebox));
     });
-  }
-
-  /**
-   * Describes a player in a way that also tells who they play for.
-   *
-   * @param player The player, if there is one.
-   * @returns For example "Anna (Team A)", or just "Anna" if there are no teams.
-   */
-  private describe(player: Player | null): string {
-    const team = player?.team();
-    return `${player?.name()}${team ? ` (${team.name()})` : ''}`;
   }
 
   /**
