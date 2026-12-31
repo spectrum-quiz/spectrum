@@ -38,13 +38,15 @@ export interface ReceivedMessage {
 }
 
 /**
- * The virtual room in which the TV meets the phones of all players. This class is used on the TV.
+ * The virtual room in which the host screen meets the phones of all players. This class is used on
+ * the host screen.
  *
  * The room has a code that works like a key: whoever knows it can come in. People inside can send
- * messages to the TV, and the TV can put up an announcement that everybody in the room sees.
+ * messages to the host screen, and the host screen can put up an announcement that everybody in the
+ * room sees.
  *
- * Technically, every phone is connected directly to the TV. The free PeerJS service is only needed
- * for a moment to help both devices find each other.
+ * Technically, every phone is connected directly to the host screen. The free PeerJS service is
+ * only needed for a moment to help both devices find each other.
  */
 @Injectable()
 export class Room {

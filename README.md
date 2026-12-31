@@ -1,7 +1,7 @@
 # Spectrum
 
-Spectrum is a music quiz for parties and game nights. The TV plays the songs, your phones are the
-buzzers. There is nothing to install and no account to create.
+Spectrum is a music quiz for parties and game nights. One screen plays the songs, your phones are the buzzers.
+There is nothing to install and no account to create.
 
 See [PROJECT.md](PROJECT.md) for the original project brief and [STYLEGUIDE.md](STYLEGUIDE.md) for the
 rules that all code in this repository follows. Coding agents find their instructions in
@@ -9,23 +9,25 @@ rules that all code in this repository follows. Coding agents find their instruc
 
 ## How a game works
 
-1. Open the app on the TV (or on a computer connected to it) and select **Host a game**.
+1. Open the app on a screen that everybody can see, such as a laptop, a projector or a TV set. This is the
+   **host screen**. Select **Host a game**.
 2. Upload a songbook or use the sample. Then set the rules:
    - **Rounds:** how often somebody chooses a category before the game is over (up to 50).
    - **Songs per category:** how many songs are played in each round (up to 25).
    - **Time to answer:** 5 to 30 seconds.
 3. If you want to play in teams, select **Make teams** and type in a name for each of them. You can do this
    before or after the players have joined.
-4. All players scan the QR code with their phones, or open the app and type in the room code. Everybody
-   enters a name and, if there are teams, chooses one. Select **Mix randomly** on the TV if you prefer random
-   teams.
+4. All players scan the QR code with their phones, or open the app and type in the room code. Everybody enters
+   a name and, if there are teams, chooses one. Select **Mix randomly** on the host screen if you prefer
+   random teams.
 5. One player is the **game leader**. At first, this is whoever joined first. Select the name next to
-   **Game leader** on the TV to appoint somebody else. When everybody is ready, select **Start game**.
-6. The first player chooses a category on their phone. The TV plays a random song from it. If somebody cannot
-   choose, for example because their battery is empty, select **Let the next player choose** on the TV.
+   **Game leader** on the host screen to appoint somebody else. When everybody is ready, select **Start game**.
+6. The first player chooses a category on their phone. The host screen plays a random song from it. If
+   somebody cannot choose, for example because their battery is empty, select **Let the next player choose**
+   on the host screen.
 7. Whoever knows the song presses the buzzer. The music pauses and the player has to say the answer
    out loud before the time is up.
-8. The TV reveals the song, and the game leader decides on their phone what the player got right:
+8. The host screen reveals the song, and the game leader decides on their phone what the player got right:
 
    | Right           | Points |
    | --------------- | ------ |
@@ -36,27 +38,27 @@ rules that all code in this repository follows. Coding agents find their instruc
 9. The game leader starts the next song. Either it comes from the same category, or the next player chooses a
    category.
 
-The TV shows the points of all players during the whole game, the best player first. In a team game, it also
-shows the points of the teams, which are the points of all members taken together. Whoever has the most points
-in the end wins. Every game starts at zero.
+The host screen shows the points of all players during the whole game, the best player first. In a team game,
+it also shows the points of the teams, which are the points of all members taken together. Whoever has the
+most points in the end wins. Every game starts at zero.
 
 The game leader plays along like everybody else and only has a few additional buttons on their phone. A
 decision about points can be changed until the next song starts. If nobody knows a song, the game leader
 selects **Nobody knows? Reveal it**. While the phone of the game leader cannot be reached, the player who
-joined first stands in for them. The answer can also be revealed and the next song started on the TV, but only
-the game leader can give points.
+joined first stands in for them. The answer can also be revealed and the next song started on the host screen,
+but only the game leader can give points.
 
 In a team game, the teams take turns in choosing a category, and so do the members of each team. Everybody
 may press the buzzer at any time. Players can switch to another team until the game starts.
 
-People who arrive late can still join: select the room code in the top right corner of the TV to show the QR
-code. If there are teams, they choose one first. Whoever loses the connection and comes back stays in their
-team.
+People who arrive late can still join: select the room code in the top right corner of the host screen to show
+the QR code. If there are teams, they choose one first. Whoever loses the connection and comes back stays in
+their team.
 
 No song is played twice in a game, even if it belongs to several categories. The game ends earlier if there
 are no songs left.
 
-To stop early, select **End game** at the top of the TV. Everybody then returns to the lobby.
+To stop early, select **End game** at the top of the host screen. Everybody then returns to the lobby.
 
 ## Write your own songbook
 
@@ -116,9 +118,9 @@ The app works under any address, so nothing has to be configured if you rename t
 
 ## Add a relay server
 
-A relay server passes messages on if the TV and a phone cannot reach each other directly. Without one,
-players in such networks see the message "This phone cannot connect to the TV". You need an account with a
-provider, for example [Metered](https://www.metered.ca/stun-turn), which has a free plan.
+A relay server passes messages on if the host screen and a phone cannot reach each other directly. Without
+one, players in such networks see the message "This phone cannot connect to the host screen". You need an
+account with a provider, for example [Metered](https://www.metered.ca/stun-turn), which has a free plan.
 
 1. Create an account and let the provider generate a TURN credential. Choose one that does not expire.
 2. Copy the list of servers, which is often called "ICE servers", into
@@ -130,17 +132,17 @@ Do not store payment details with the provider, and create a new credential if t
 
 ## Good to know
 
-- The TV runs the whole game. Its page may be reloaded at any time: the room code, players, teams, points and
-  songs stay the same, and all phones return on their own. Then select **Continue the game** on the TV. If this
-  happens while the players are guessing, the song starts again.
-- Closing the browser tab on the TV ends the game for good. A new tab always gets a new room.
+- The host screen runs the whole game. Its page may be reloaded at any time: the room code, players, teams,
+  points and songs stay the same, and all phones return on their own. Then select **Continue the game** on the
+  host screen. If this happens while the players are guessing, the song starts again.
+- Closing the browser tab on the host screen ends the game for good. A new tab always gets a new room.
 - Phones may lose their connection or be reloaded at any time. They get their place in the game back. During
-  the game, the TV and the phones show how many players are online. It takes a few seconds until a lost phone
-  is noticed.
-- The TV and the phones talk to each other directly. The free PeerJS service only helps them to find each
-  other. This works best if all devices are in the same Wi-Fi. There often is no direct way if a phone uses
-  mobile data, if the TV is online through the hotspot of a phone, or in the Wi-Fi of a company or hotel.
-  [Add a relay server](#add-a-relay-server) if you want to play there.
+  the game, the host screen and the phones show how many players are online. It takes a few seconds until a
+  lost phone is noticed.
+- The host screen and the phones talk to each other directly. The free PeerJS service only helps them to find
+  each other. This works best if all devices are in the same Wi-Fi. There often is no direct way if a phone
+  uses mobile data, if the host screen is online through the hotspot of a phone, or in the Wi-Fi of a company
+  or hotel. [Add a relay server](#add-a-relay-server) if you want to play there.
 - Some browsers block direct connections completely, for example because of an extension or the settings of a
   company computer. The app then shows a warning. Use another browser on this device.
 - The app hides the video while the players are guessing. YouTube's terms of service do not allow covering
@@ -173,20 +175,21 @@ Open `spectrum/` as a workspace folder in VS Code to use format on save and the 
 
 ## Where to find what
 
-| Folder             | Content                                                                       |
-| ------------------ | ----------------------------------------------------------------------------- |
-| `src/app/songbook` | Songs, categories and the reader that checks songbook files.                  |
-| `src/app/quiz`     | The rules of the game: decks of songs, players, teams, turns and points.      |
-| `src/app/room`     | The connection between the TV and the phones.                                 |
-| `src/app/host`     | Everything the TV shows, including the jukebox that plays the YouTube videos. |
-| `src/app/player`   | Everything the phones show.                                                   |
-| `src/app/ui`       | Reusable building blocks that know nothing about the game, such as buttons.   |
-| `src/app/showcase` | A page that shows these building blocks. Open it under `/#/showcase`.         |
-| `public/songbooks` | The sample songbook.                                                          |
+| Folder             | Content                                                                                |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `src/app/songbook` | Songs, categories and the reader that checks songbook files.                           |
+| `src/app/quiz`     | The rules of the game: decks of songs, players, teams, turns and points.               |
+| `src/app/room`     | The connection between the host screen and the phones.                                 |
+| `src/app/host`     | Everything the host screen shows, including the jukebox that plays the YouTube videos. |
+| `src/app/player`   | Everything the phones show.                                                            |
+| `src/app/ui`       | Reusable building blocks that know nothing about the game, such as buttons.            |
+| `src/app/showcase` | A page that shows these building blocks. Open it under `/#/showcase`.                  |
+| `public/songbooks` | The sample songbook.                                                                   |
 
-The quiz runs only on the TV. Whenever something changes, the TV sends a snapshot of the game to all
-phones. The phones display it and send back what their players do. The `Quizmaster` connects both sides.
+The quiz runs only on the host screen. Whenever something changes, the host screen sends a snapshot of the
+game to all phones. The phones display it and send back what their players do. The `Quizmaster` connects both
+sides.
 
-The TV also writes the state of the game into its `Logbook`, which the browser keeps until the tab is closed.
-If you change what is written there, increase the `notesVersion` in
+The host screen also writes the state of the game into its `Logbook`, which the browser keeps until the tab is
+closed. If you change what is written there, increase the `notesVersion` in
 [`src/app/host/logbook.ts`](src/app/host/logbook.ts). The app then ignores notes of older versions.

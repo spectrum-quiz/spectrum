@@ -82,7 +82,7 @@ export class PlayerPage {
   }
 
   /**
-   * Tells the TV that the buzzer was pressed. A short vibration confirms it to the player.
+   * Tells the host screen that the buzzer was pressed. A short vibration confirms it to the player.
    */
   protected buzz(): void {
     this.visit.say({ type: 'buzz' });
@@ -91,7 +91,7 @@ export class PlayerPage {
   }
 
   /**
-   * Passes something the player did on to the TV.
+   * Passes something the player did on to the host screen.
    *
    * @param message What the player did.
    */

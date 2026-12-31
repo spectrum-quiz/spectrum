@@ -5,7 +5,7 @@ import { Quizmaster } from '../quizmaster';
 import { RoomDoor } from '../room-door/room-door';
 
 /**
- * The screen on the TV after a running game was interrupted, for example because the page was
+ * What everybody sees after a running game was interrupted, for example because the page was
  * reloaded. It shows whose phones have already returned, so that nobody misses the next song.
  *
  * The game only goes on after a click. This also has a technical reason: most browsers do not play

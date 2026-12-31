@@ -48,9 +48,9 @@ export interface PlayerSummary {
 /**
  * A photo of the game at one moment.
  *
- * The TV is the only device that really knows the game. Whenever something changes it takes a new
- * photo and sends it to all phones, which simply display what they see. A phone that joins late or
- * loses its connection therefore only needs the latest photo to be up to date again.
+ * The host screen is the only device that really knows the game. Whenever something changes it
+ * takes a new photo and sends it to all phones, which simply display what they see. A phone that
+ * joins late or loses its connection therefore only needs the latest photo to be up to date again.
  */
 export interface GameSnapshot {
   /**

@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 /**
  * Connects the addresses of the app with its pages. Each page is only downloaded when somebody
- * opens it, so phones do not have to load the parts that are made for the TV.
+ * opens it, so phones do not have to load the parts that are made for the host screen.
  */
 export const routes: Routes = [
   {

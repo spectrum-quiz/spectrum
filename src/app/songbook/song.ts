@@ -1,6 +1,6 @@
 /**
- * One piece of music that players have to recognise, together with everything the TV shows about it
- * once the answer is revealed.
+ * One piece of music that players have to recognise, together with everything the host screen shows
+ * about it once the answer is revealed.
  */
 export interface Song {
   /**

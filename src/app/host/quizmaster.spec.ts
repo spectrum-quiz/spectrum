@@ -33,7 +33,8 @@ describe('Quizmaster', () => {
   afterEach(() => vi.useRealTimers());
 
   /**
-   * Opens the page of the TV. If it is not the first time, this is the same as reloading it.
+   * Opens the page on the host screen. If it is not the first time, this is the same as reloading
+   * it.
    */
   function loadPage(): void {
     announcements = [];

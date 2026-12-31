@@ -4,8 +4,8 @@ import { CategorySummary } from '../category-summary';
 
 /**
  * Shows all categories as large boxes. On the phones they are buttons, so that the player who has
- * the turn can choose one. The TV only displays them for everybody to see. Categories without any
- * songs left are greyed out.
+ * the turn can choose one. The host screen only displays them for everybody to see. Categories
+ * without any songs left are greyed out.
  */
 @Component({
   selector: 'app-category-picker',

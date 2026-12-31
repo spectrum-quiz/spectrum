@@ -110,7 +110,7 @@ describe('Room and RoomVisit', () => {
     expect(visit.problem()).toContain('same Wi-Fi');
   });
 
-  it('explains that there is no way between the phone and the TV', async () => {
+  it('explains that there is no way between the phone and the host screen', async () => {
     vi.spyOn(network, 'find').mockReturnValue(new FakePeer(network, 'unreachable'));
     vi.spyOn(FakeLine.prototype, 'emit').mockImplementation(() => undefined);
     await enter();
@@ -119,7 +119,7 @@ describe('Room and RoomVisit', () => {
     expect(visit.problem()).toContain('same Wi-Fi');
   });
 
-  it('is patient while the browser is still looking for a way to the TV', async () => {
+  it('is patient while the browser is still looking for a way to the host screen', async () => {
     visit.enter({ roomCode: room.code(), playerId: 'anna', name: 'Anna' });
     await Promise.resolve();
     network.peers[1].lines[0].emit('iceStateChanged', 'disconnected');
@@ -151,7 +151,7 @@ describe('Room and RoomVisit', () => {
     expect(messages.filter(({ message }) => message.type === 'join')).toHaveLength(2);
   });
 
-  it('calls again as soon as the TV stops responding', async () => {
+  it('calls again as soon as the host screen stops responding', async () => {
     await enter();
     network.peers[1].lines[0].emit('iceStateChanged', 'disconnected');
     expect(visit.status()).toBe('returning');

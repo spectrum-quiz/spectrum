@@ -12,8 +12,8 @@ const secretCharacters = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const secretLength = 20;
 
 /**
- * The key to a room. Only the TV has it. With the same key, the TV can open the same room again,
- * for example after its page was reloaded.
+ * The key to a room. Only the host screen has it. With the same key, the host screen can open the
+ * same room again, for example after its page was reloaded.
  */
 export interface RoomKey {
   /**
@@ -22,8 +22,8 @@ export interface RoomKey {
   readonly code: string;
 
   /**
-   * Proves to the PeerJS service that the room belongs to this TV. Without it, the service would
-   * refuse to open a room whose code is still in use. Nobody else may know it.
+   * Proves to the PeerJS service that the room belongs to this host screen. Without it, the service
+   * would refuse to open a room whose code is still in use. Nobody else may know it.
    */
   readonly secret: string;
 }

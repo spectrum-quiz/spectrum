@@ -25,7 +25,7 @@ const nobodyThere = 'peer-unavailable';
  *
  * - `outside`: not in a room and not trying to enter one.
  * - `entering`: calling the room for the first time.
- * - `inside`: connected. Messages reach the TV.
+ * - `inside`: connected. Messages reach the host screen.
  * - `returning`: the connection was lost and the phone keeps calling until it is back inside.
  */
 export type VisitStatus = 'outside' | 'entering' | 'inside' | 'returning';
@@ -80,7 +80,7 @@ export class RoomVisit {
   private peer: Peer | null = null;
 
   /**
-   * The phone line to the TV, or `null` if there is no call.
+   * The phone line to the host screen, or `null` if there is no call.
    */
   private line: DataConnection | null = null;
 
@@ -115,7 +115,8 @@ export class RoomVisit {
   readonly problem = this.currentProblem.asReadonly();
 
   /**
-   * The latest state of the game sent by the TV, or `null` if nothing has been received yet.
+   * The latest state of the game sent by the host screen, or `null` if nothing has been received
+   * yet.
    */
   readonly snapshot = this.latestSnapshot.asReadonly();
 
@@ -154,8 +155,8 @@ export class RoomVisit {
   }
 
   /**
-   * Says something to the TV. While there is no connection the message is lost on purpose: a buzzer
-   * press that arrives several seconds late would only cause confusion.
+   * Says something to the host screen. While there is no connection the message is lost on purpose:
+   * a buzzer press that arrives several seconds late would only cause confusion.
    *
    * @param message What to say.
    */
@@ -195,7 +196,8 @@ export class RoomVisit {
       line.on('close', () => this.handleLostCall(peer));
     });
     peer.on('error', (error) => {
-      // Once the line to the TV is open, the PeerJS service is no longer needed and may fail.
+      // Once the line to the host screen is open, the PeerJS service is no longer needed and may
+      // fail.
       if (!this.line?.open) {
         this.handleLostCall(peer, error.type);
       }
@@ -206,7 +208,7 @@ export class RoomVisit {
    * Takes in the latest state of the game. The first one also proves that the player has been let
    * in.
    *
-   * @param snapshot The state of the game sent by the TV.
+   * @param snapshot The state of the game sent by the host screen.
    */
   private receive(snapshot: GameSnapshot): void {
     clearTimeout(this.timer);
@@ -246,13 +248,13 @@ export class RoomVisit {
    */
   private explainFailure(reason?: string): string {
     if (reason === nobodyThere) {
-      return 'There is no room with this code. Check the code on the TV.';
+      return 'There is no room with this code. Check the code on the host screen.';
     }
     if (this.line && !reason) {
       // PeerJS knows the room and did not complain, so only the way between the devices is blocked.
       return (
-        'This phone cannot connect to the TV. Connect both to the same Wi-Fi, but not to the ' +
-        'hotspot of a phone, and try again.'
+        'This phone cannot connect to the host screen. Connect both to the same Wi-Fi, but not ' +
+        'to the hotspot of a phone, and try again.'
       );
     }
     return 'The room could not be reached. Check your internet connection and try again.';

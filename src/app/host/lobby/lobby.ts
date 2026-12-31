@@ -12,8 +12,8 @@ import { RoomDoor } from '../room-door/room-door';
 import { SongbookPicker } from '../songbook-picker/songbook-picker';
 
 /**
- * The waiting area on the TV before the game starts. It tells the players how to join, shows who is
- * already there and lets the host select the songs.
+ * The waiting area on the host screen before the game starts. It tells the players how to join,
+ * shows who is already there and lets the host select the songs.
  */
 @Component({
   selector: 'app-lobby',

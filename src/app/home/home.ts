@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { Logo } from '../ui/logo/logo';
 
 /**
- * The first page people see. It asks whether this device is the TV or the phone of a player.
+ * The first page people see. It asks whether this device is the host screen or the phone of a
+ * player.
  */
 @Component({
   selector: 'app-home',

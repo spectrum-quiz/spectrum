@@ -18,7 +18,7 @@ import { GameNotes, Logbook } from './logbook';
  * about phones, and the {@link Room} knows the phones but nothing about the rules.
  *
  * Do not confuse the quizmaster with the game leader, who is one of the players. The quizmaster is
- * the TV itself and does what the game leader says.
+ * the host screen itself and does what the game leader says.
  *
  * The quizmaster also keeps a {@link Logbook}, so that the game can go on after the page was
  * reloaded.
@@ -26,7 +26,7 @@ import { GameNotes, Logbook } from './logbook';
 @Injectable()
 export class Quizmaster {
   /**
-   * The room in which the TV and the phones meet.
+   * The room in which the host screen and the phones meet.
    */
   private readonly room = inject(Room);
 

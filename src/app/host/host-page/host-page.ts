@@ -14,8 +14,9 @@ import { Stage } from '../stage/stage';
 import { TeamPlanner } from '../team-planner/team-planner';
 
 /**
- * The page that is opened on the TV. It opens a room for the players and shows the waiting area,
- * the screen for creating teams or, once the game has started, the stage together with the points.
+ * The page on the host screen, which is the one screen that everybody can see, such as a laptop, a
+ * projector or a TV set. It opens a room for the players and shows the waiting area, the screen for
+ * creating teams or, once the game has started, the stage together with the points.
  */
 @Component({
   selector: 'app-host-page',
@@ -44,7 +45,7 @@ export class HostPage {
   protected readonly quizmaster = inject(Quizmaster);
 
   /**
-   * The room in which the TV and the phones meet.
+   * The room in which the host screen and the phones meet.
    */
   protected readonly room = inject(Room);
 
@@ -62,7 +63,7 @@ export class HostPage {
   });
 
   /**
-   * Opens the room right away, so that the players can join as soon as they see the TV.
+   * Opens the room right away, so that the players can join as soon as they see the host screen.
    */
   constructor() {
     void this.quizmaster.openRoom();

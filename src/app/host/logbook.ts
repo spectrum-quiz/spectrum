@@ -8,7 +8,7 @@ import { reserveForTab } from '../room/tab-reservation';
 import { Songbook } from '../songbook/songbook';
 
 /**
- * Everything the TV has to remember to continue after its page was reloaded.
+ * Everything the host screen has to remember to continue after its page was reloaded.
  *
  * Whenever this structure or anything inside of it changes, increase the {@link notesVersion}.
  */

@@ -107,7 +107,7 @@ export interface ContinueMessage {
 export type LeaderMessage = RevealMessage | JudgeMessage | ContinueMessage;
 
 /**
- * Everything a phone can say to the TV.
+ * Everything a phone can say to the host screen.
  */
 export type PlayerMessage =
   JoinMessage | ChooseTeamMessage | ChooseCategoryMessage | BuzzMessage | LeaderMessage;

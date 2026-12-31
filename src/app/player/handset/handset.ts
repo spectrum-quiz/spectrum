@@ -74,8 +74,8 @@ export class Handset {
   protected readonly isLeader = computed(() => this.snapshot().leader?.id === this.playerId());
 
   /**
-   * What the TV knows about this player. It is `undefined` for a moment after the player has
-   * joined, until the TV has added them to the game.
+   * What the host screen knows about this player. It is `undefined` for a moment after the player
+   * has joined, until the host screen has added them to the game.
    */
   private readonly self = computed(() =>
     this.snapshot().players.find(({ id }) => id === this.playerId()),

@@ -1,7 +1,7 @@
 import { relayServers } from './relay-servers';
 
 /**
- * Tells the browser which servers may help to connect the TV with a phone.
+ * Tells the browser which servers may help to connect the host screen with a phone.
  *
  * The first server belongs to Google and is free. It only tells a device under which address it can
  * be seen from the internet and never gets to see any messages. The relay servers are the last

@@ -6,8 +6,8 @@ import { Tag } from '../../ui/tag/tag';
 import { Quizmaster } from '../quizmaster';
 
 /**
- * A button on the TV that says who the game leader is. It opens a window in which the host can
- * appoint somebody else. Nothing is displayed as long as there are no players.
+ * A button on the host screen that says who the game leader is. It opens a window in which the host
+ * can appoint somebody else. Nothing is displayed as long as there are no players.
  */
 @Component({
   selector: 'app-leader-picker',

@@ -7,8 +7,8 @@ import { Tag } from '../../ui/tag/tag';
 import { Quizmaster } from '../quizmaster';
 
 /**
- * The screen on the TV where the host creates the teams and gives them names. The players choose
- * their team on their phones, and everybody can see here who plays with whom.
+ * The part of the host screen where the host creates the teams and gives them names. The players
+ * choose their team on their phones, and everybody can see here who plays with whom.
  */
 @Component({
   selector: 'app-team-planner',

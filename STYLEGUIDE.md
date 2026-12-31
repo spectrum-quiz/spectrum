@@ -102,7 +102,7 @@ Each folder below `src/app` covers one topic. A folder may only use folders to i
 `ui`, `songbook` → `quiz` → `room` → `host`, `player`
 
 - `songbook`, `quiz` and `room` contain the logic. They can be tested without a screen. Components that show
-  parts of the quiz on both the TV and the phones live in `quiz` as well.
+  parts of the quiz on both the host screen and the phones live in `quiz` as well.
 - `ui` contains building blocks that know nothing about the game. They receive everything through inputs and
   report everything through outputs. Their tags start with `sp-`.
 - `host` and `player` contain the screens. They must not use each other. Their tags start with `app-`.

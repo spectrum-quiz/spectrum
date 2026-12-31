@@ -68,7 +68,7 @@ describe('Handset', () => {
     expect(show({ phase: 'finished', teams, players }).textContent).not.toContain('Choose your');
   });
 
-  it('does not ask for a team before the TV has added the player to the game', () => {
+  it('does not ask for a team before the host screen has added the player to the game', () => {
     expect(show({ teams, players: [] }).textContent).not.toContain('Choose your team');
   });
 

@@ -15,8 +15,8 @@ const largestDefaultCount = 9;
 const largestSmallCount = 12;
 
 /**
- * The part of the TV that shows who has how many points. It stays visible during the whole game. It
- * also says who the game leader is, because this person gives the points.
+ * The part of the host screen that shows who has how many points. It stays visible during the whole
+ * game. It also says who the game leader is, because this person gives the points.
  */
 @Component({
   selector: 'app-score-panel',
@@ -32,7 +32,7 @@ export class ScorePanel {
 
   /**
    * How large the names and points are. The more there are, the smaller they get, so that nobody
-   * has to scroll on the TV.
+   * has to scroll on the host screen.
    */
   protected readonly size = computed(() => {
     const { teamRanking, playerRanking } = this.scoreboard();

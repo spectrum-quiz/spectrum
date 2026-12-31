@@ -2,9 +2,10 @@
 
 Guidance for coding agents that work in this repository.
 
-Spectrum is a music quiz. A TV (or computer) opens the host page and plays songs from YouTube. The players
-join on their phones with a room code and use them as buzzers. The app is a static Angular site on GitHub
-Pages. There is no backend: the TV and the phones talk directly to each other through PeerJS (WebRTC).
+Spectrum is a music quiz. One screen that everybody can see, the "host screen", opens the host page and plays
+songs from YouTube. It can be a laptop, a projector or a TV set, so do not call it "the TV". The players join
+on their phones with a room code and use them as buzzers. The app is a static Angular site on GitHub Pages.
+There is no backend: the host screen and the phones talk directly to each other through PeerJS (WebRTC).
 
 - [STYLEGUIDE.md](STYLEGUIDE.md) contains binding rules. Read it before you write any code.
 - [README.md](README.md) describes the rules of the game, the songbook format and the deployment. Update it
@@ -42,13 +43,15 @@ These are the rules from the style guide that are easiest to miss:
 
 ## How it works
 
-**The TV owns the game.** `Quizmaster` (`host/quizmaster.ts`) connects `Quiz` (`quiz/quiz.ts`), which knows the
-rules but no phones, with `Room` (`room/room.ts`), which knows the phones but no rules.
+**The host screen owns the game.** `Quizmaster` (`host/quizmaster.ts`) connects `Quiz` (`quiz/quiz.ts`), which
+knows the rules but no phones, with `Room` (`room/room.ts`), which knows the phones but no rules.
 
-- **TV to phones:** whenever a signal changes, the quizmaster builds a complete `GameSnapshot` and sends it to
-  every phone. Phones keep no game state of their own. `Handset` only displays the latest snapshot.
-- **Phones to TV:** phones send a `PlayerMessage`. `readPlayerMessage` checks it, because anybody with the room
-  code could send anything. The quizmaster then decides whether this player may do that right now.
+- **Host screen to phones:** whenever a signal changes, the quizmaster builds a complete `GameSnapshot` and
+  sends it to every phone. Phones keep no game state of their own. `Handset` only displays the latest
+  snapshot.
+- **Phones to host screen:** phones send a `PlayerMessage`. `readPlayerMessage` checks it, because anybody
+  with the room code could send anything. The quizmaster then decides whether this player may do that right
+  now.
 
 A new player action therefore touches: `room/player-message.ts` (type and check), `Quizmaster.handleMessage`,
 an output of `Handset`, and `player-page.html`, which passes it on with `say`. If phones have to display
@@ -69,7 +72,7 @@ confuse: `presentPlayers` are connected, `undecidedPlayers` still have to choose
 The app cannot hear answers: `Quiz.judge` turns the `Verdict` of the leader into points on the `Scoreboard`.
 Every quiz has its own scoreboard, but the leader stays the same in the next quiz.
 
-**The TV can be reloaded.** After every change, `Logbook` stores `GameNotes` in the `sessionStorage`.
+**The host screen can be reloaded.** After every change, `Logbook` stores `GameNotes` in the `sessionStorage`.
 `Quizmaster.openRoom` restores them and opens the same room with the same `RoomKey`. If you add state that has
 to survive this, extend `takeNotes` and `restore` (or `resume`) of the class that owns it, and increase
 `notesVersion` in `host/logbook.ts`.

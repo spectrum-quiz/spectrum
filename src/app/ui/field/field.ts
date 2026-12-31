@@ -12,7 +12,7 @@ import {
  * CSS classes for the text of each variant.
  *
  * `code` shows widely spaced capital letters, which suits short codes. `large` is for names that
- * have to be readable from a distance, for example on a TV.
+ * have to be readable from a distance, for example on a screen at the other end of the room.
  */
 const fieldVariants = {
   default: 'text-base sm:text-sm',
