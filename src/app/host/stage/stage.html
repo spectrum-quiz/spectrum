@@ -25,9 +25,9 @@
           <sp-notice heading="The last song was skipped" tone="warning">{{ problem() }}</sp-notice>
         </div>
       }
-      <app-category-picker class="mt-10" displayOnly [categories]="quiz().categories()" />
+      <app-category-picker class="mt-8" displayOnly [categories]="quiz().categories()" />
       @if (quiz().canSkipPlayer()) {
-        <div class="mt-8 text-center">
+        <div class="mt-6 text-center">
           <sp-button variant="ghost" (activated)="quiz().skipPlayer()">
             Let the next player choose
           </sp-button>
