@@ -54,7 +54,18 @@ describe('Stage', () => {
       songsPerCategory: 1,
       answerSeconds: 10,
     });
+    await openStage();
+  });
 
+  afterEach(() => {
+    quiz.stop();
+    vi.unstubAllGlobals();
+  });
+
+  /**
+   * Puts the current quiz on a new stage, like after the page was loaded.
+   */
+  async function openStage(): Promise<void> {
     const fixture = TestBed.createComponent(Stage);
     fixture.componentRef.setInput('quiz', quiz);
     element = fixture.nativeElement as HTMLElement;
@@ -63,12 +74,7 @@ describe('Stage', () => {
       await new Promise((resolve) => setTimeout(resolve));
     };
     await render();
-  });
-
-  afterEach(() => {
-    quiz.stop();
-    vi.unstubAllGlobals();
-  });
+  }
 
   it('plays, pauses and resumes the music at the right moments', async () => {
     quiz.chooseCategory('Rock');
@@ -112,6 +118,23 @@ describe('Stage', () => {
     youtubeEvents['onStateChange']({ data: PlayerState.PLAYING });
     youtubeEvents['onStateChange']({ data: PlayerState.ENDED });
     expect(quiz.phase()).toBe('revealed');
+  });
+
+  it('shows and plays the revealed song again after a reload', async () => {
+    quiz.chooseCategory('Rock');
+    quiz.startListening();
+    quiz.reveal();
+    await render();
+    quiz = Quiz.resume(structuredClone(quiz.takeNotes()), players);
+    video.loadVideoById.mockClear();
+    await openStage();
+    expect(video.loadVideoById).toHaveBeenCalledTimes(1);
+    expect(element.querySelector('app-answer-reveal h1')?.textContent).toContain('Song');
+
+    youtubeEvents['onError']({ data: 150 });
+    await render();
+    expect(quiz.phase()).toBe('revealed');
+    expect(element.textContent).not.toContain('was skipped');
   });
 
   it('replaces a broken song and explains why', async () => {

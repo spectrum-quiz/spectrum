@@ -319,19 +319,17 @@ describe('Quiz', () => {
       expect([song?.title, playRound('Rock')].sort()).toEqual(['A', 'B']);
     });
 
-    it('moves on if the answer was already revealed', () => {
-      quiz = createQuiz(2);
+    it('still shows the answer if it was already revealed', () => {
       quiz.chooseCategory('Rock');
       quiz.startListening();
+      quiz.buzz(players.find('2')!);
       quiz.reveal();
-      const firstSong = interrupt();
-      expect(quiz.phase()).toBe('cueing');
-      expect(quiz.songNumber()).toBe(2);
-      expect(quiz.song()?.title).not.toBe(firstSong?.title);
+      const song = interrupt();
+      expect(quiz.phase()).toBe('revealed');
+      expect(quiz.song()).toEqual(song);
+      expect(quiz.answeringPlayer()?.name()).toBe('Ben');
 
-      quiz.startListening();
-      quiz.reveal();
-      interrupt();
+      quiz.continue();
       expect(quiz.phase()).toBe('choosing');
       expect(quiz.roundNumber()).toBe(2);
     });

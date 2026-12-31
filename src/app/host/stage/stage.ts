@@ -113,13 +113,16 @@ export class Stage {
   }
 
   /**
-   * Moves on when a song cannot be played and explains what happened.
+   * Moves on when a song cannot be played and explains what happened. Once the answer is revealed,
+   * the game goes on without the music.
    *
    * @param explanation One sentence that describes the problem.
    */
   protected handleBrokenSong(explanation: string): void {
-    this.quiz().skipSong();
-    this.problem.set(explanation);
+    if (this.quiz().phase() !== 'revealed') {
+      this.quiz().skipSong();
+      this.problem.set(explanation);
+    }
   }
 
   /**
@@ -138,7 +141,12 @@ export class Stage {
         break;
       case 'revealed':
         this.problem.set('');
-        jukebox.play();
+        if (song && !jukebox.holds(song)) {
+          // The page was reloaded while the answer was visible, so the jukebox is still empty.
+          void jukebox.insert(song);
+        } else {
+          jukebox.play();
+        }
         break;
       case 'answering':
       case 'choosing':

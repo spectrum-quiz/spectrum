@@ -48,4 +48,9 @@ export interface QuizNotes {
    * How many songs have been played since the category was chosen, including the current one.
    */
   readonly songNumber: number;
+
+  /**
+   * The `id` of the player who pressed the buzzer, or `null` if nobody has pressed it.
+   */
+  readonly answeringPlayerId: string | null;
 }

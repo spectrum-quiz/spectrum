@@ -191,9 +191,8 @@ export class Quiz {
   }
 
   /**
-   * Continues a game that was interrupted. If this happened in the middle of a song, the same song
-   * is played again from its start. If the answer was already revealed, the game moves on to
-   * whatever comes after it.
+   * Continues a game that was interrupted. If this happened while the players were guessing, the
+   * same song is played again from its start and everybody may press the buzzer again.
    *
    * @param notes What was written down before the interruption.
    * @param players The people who take part. Their turns must already be restored.
@@ -207,9 +206,11 @@ export class Quiz {
     quiz.drawnSong.set(notes.song);
     quiz.currentSongNumber.set(notes.songNumber);
 
-    const wasPlaying = notes.phase === 'listening' || notes.phase === 'answering';
-    quiz.currentPhase.set(wasPlaying ? 'cueing' : notes.phase);
-    quiz.continue();
+    const wasGuessing = notes.phase === 'listening' || notes.phase === 'answering';
+    quiz.currentPhase.set(wasGuessing ? 'cueing' : notes.phase);
+    if (!wasGuessing && notes.answeringPlayerId) {
+      quiz.fastestPlayer.set(players.find(notes.answeringPlayerId) ?? null);
+    }
     return quiz;
   }
 
@@ -228,6 +229,7 @@ export class Quiz {
       song: this.song(),
       categoryName: this.categoryName(),
       songNumber: this.songNumber(),
+      answeringPlayerId: this.answeringPlayer()?.id ?? null,
     };
   }
 

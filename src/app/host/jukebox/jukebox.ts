@@ -51,6 +51,11 @@ export class Jukebox {
   readonly isBlocked = this.playbackRefused.asReadonly();
 
   /**
+   * The song that was inserted last, or `null` if the jukebox is still empty.
+   */
+  private insertedSong: Song | null = null;
+
+  /**
    * Provides the program that controls YouTube videos.
    */
   private readonly youtube = inject(YoutubeApi);
@@ -74,12 +79,23 @@ export class Jukebox {
   }
 
   /**
+   * Tells whether a song only has to be played or has to be inserted first.
+   *
+   * @param song The song to look for.
+   * @returns `true` if this song was inserted last.
+   */
+  holds(song: Song): boolean {
+    return this.insertedSong === song;
+  }
+
+  /**
    * Inserts a song and starts playing it. A song that is still playing is replaced.
    *
    * @param song The song to play.
    */
   async insert(song: Song): Promise<void> {
     this.playbackRefused.set(false);
+    this.insertedSong = song;
     const isInserted = await this.operate((player) =>
       player.loadVideoById({ videoId: song.youtubeVideoId, startSeconds: song.startAtSeconds }),
     );
