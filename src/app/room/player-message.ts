@@ -64,7 +64,18 @@ export interface BuzzMessage {
 }
 
 /**
- * Sent when a player has seen the revealed answer and wants to start the next round.
+ * Sent when the game leader wants everybody to see the answer now, for example because nobody knows
+ * the song.
+ */
+export interface RevealMessage {
+  /**
+   * Marks this message as the wish to reveal the answer.
+   */
+  readonly type: 'reveal';
+}
+
+/**
+ * Sent when everybody has seen the revealed answer and the game leader wants to go on.
  */
 export interface ContinueMessage {
   /**
@@ -74,10 +85,15 @@ export interface ContinueMessage {
 }
 
 /**
+ * Everything that only the phone of the game leader may say.
+ */
+export type LeaderMessage = RevealMessage | ContinueMessage;
+
+/**
  * Everything a phone can say to the TV.
  */
 export type PlayerMessage =
-  JoinMessage | ChooseTeamMessage | ChooseCategoryMessage | BuzzMessage | ContinueMessage;
+  JoinMessage | ChooseTeamMessage | ChooseCategoryMessage | BuzzMessage | LeaderMessage;
 
 /**
  * Checks whether something received over the internet is a message this app understands.
@@ -107,6 +123,7 @@ export function readPlayerMessage(data: unknown): PlayerMessage | null {
     case 'choose-category':
       return typeof category === 'string' ? { type, category } : null;
     case 'buzz':
+    case 'reveal':
     case 'continue':
       return { type };
     default:

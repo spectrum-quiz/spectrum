@@ -42,11 +42,14 @@
     }
 
     <sp-panel class="flex-1" labelledBy="players-heading">
-      <h2 id="players-heading" class="text-xl font-semibold tracking-tight">
-        Players
-        <span class="text-muted">{{ quizmaster.players.presentPlayers().length }}</span>
-      </h2>
-      <div class="mt-4 flex min-h-9 flex-wrap gap-x-8 gap-y-3" aria-live="polite">
+      <div class="flex min-h-9 flex-wrap items-center justify-between gap-x-4">
+        <h2 id="players-heading" class="text-xl font-semibold tracking-tight">
+          Players
+          <span class="text-muted">{{ quizmaster.players.presentPlayers().length }}</span>
+        </h2>
+        <app-leader-picker />
+      </div>
+      <div class="mt-2.5 flex min-h-9 flex-wrap gap-x-8 gap-y-3" aria-live="polite">
         @for (team of quizmaster.players.teams.teams(); track team.id) {
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-medium text-muted">{{ team.name() }}</span>

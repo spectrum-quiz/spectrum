@@ -6,7 +6,9 @@ describe('readPlayerMessage', () => {
       type: 'choose-team',
       teamId: 'team-1',
     });
-    expect(readPlayerMessage({ type: 'buzz' })).toEqual({ type: 'buzz' });
+    for (const type of ['buzz', 'reveal', 'continue']) {
+      expect(readPlayerMessage({ type })).toEqual({ type });
+    }
   });
 
   it('rejects everything else', () => {

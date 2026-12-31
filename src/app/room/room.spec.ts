@@ -17,6 +17,7 @@ describe('Room and RoomVisit', () => {
     phase: 'lobby',
     teams: [],
     players: [],
+    leader: null,
     currentPlayer: null,
     answeringPlayer: null,
     secondsLeft: 0,

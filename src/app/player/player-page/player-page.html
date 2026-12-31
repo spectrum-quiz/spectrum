@@ -32,6 +32,7 @@
       (buzzed)="buzz()"
       (teamChosen)="say({ type: 'choose-team', teamId: $event })"
       (categoryChosen)="say({ type: 'choose-category', category: $event })"
+      (revealRequested)="say({ type: 'reveal' })"
       (continued)="say({ type: 'continue' })"
     />
   } @else {

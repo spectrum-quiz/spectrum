@@ -2,18 +2,19 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
 import { GameSnapshot, PlayerSummary } from '../../room/game-snapshot';
-import { Button } from '../../ui/button/button';
 import { Buzzer } from '../../ui/buzzer/buzzer';
 import { Choice, ChoiceList } from '../../ui/choice-list/choice-list';
 import { CountdownRing } from '../../ui/countdown-ring/countdown-ring';
+import { RemoteControl } from '../remote-control/remote-control';
 
 /**
  * The device a player holds in their hand during the game. It always offers exactly what the player
- * can do at the moment: choose a team, wait, choose a category, press the buzzer or continue.
+ * can do at the moment: choose a team, wait, choose a category or press the buzzer. The game leader
+ * additionally gets a remote control.
  */
 @Component({
   selector: 'app-handset',
-  imports: [Button, Buzzer, CategoryPicker, ChoiceList, CountdownRing, NgTemplateOutlet],
+  imports: [Buzzer, CategoryPicker, ChoiceList, CountdownRing, NgTemplateOutlet, RemoteControl],
   templateUrl: './handset.html',
   styleUrl: './handset.scss',
 })
@@ -44,16 +45,26 @@ export class Handset {
   readonly categoryChosen = output<string>();
 
   /**
-   * Reports that the player wants to start the next round.
+   * Reports that the game leader wants everybody to see the answer now.
+   */
+  readonly revealRequested = output<void>();
+
+  /**
+   * Reports that the game leader wants to go on after the answer was revealed.
    */
   readonly continued = output<void>();
 
   /**
-   * Whether this player has the turn. They choose the category and start the next song.
+   * Whether this player has the turn and chooses the next category.
    */
   protected readonly hasTurn = computed(
     () => this.snapshot().currentPlayer?.id === this.playerId(),
   );
+
+  /**
+   * Whether this player leads the game.
+   */
+  protected readonly isLeader = computed(() => this.snapshot().leader?.id === this.playerId());
 
   /**
    * What the TV knows about this player. It is `undefined` for a moment after the player has

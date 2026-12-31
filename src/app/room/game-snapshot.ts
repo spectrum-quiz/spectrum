@@ -63,6 +63,12 @@ export interface GameSnapshot {
   readonly players: readonly PlayerSummary[];
 
   /**
+   * The player who leads the game: they reveal the answer and start the next song. It is `null` if
+   * there are no players.
+   */
+  readonly leader: PlayerSummary | null;
+
+  /**
    * The player who chooses the next category, or `null` before the game has started.
    */
   readonly currentPlayer: PlayerSummary | null;

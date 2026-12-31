@@ -1,0 +1,7 @@
+@reference 'tailwindcss';
+
+@layer components {
+  :host {
+    @apply block min-w-0;
+  }
+}

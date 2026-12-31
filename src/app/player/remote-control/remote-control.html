@@ -1,0 +1,23 @@
+@let game = snapshot();
+
+@switch (game.phase) {
+  @case ('lobby') {
+    <p class="text-muted">
+      <span class="font-semibold text-foreground">You are the game leader.</span> During the game,
+      you reveal the answers and start the next song on this phone.
+    </p>
+  }
+  @case ('listening') {
+    <sp-button variant="secondary" (activated)="revealRequested.emit()">
+      Nobody knows? Reveal it
+    </sp-button>
+  }
+  @case ('answering') {
+    <sp-button variant="secondary" (activated)="revealRequested.emit()">Reveal now</sp-button>
+  }
+  @case ('revealed') {
+    <sp-button (activated)="continued.emit()">
+      {{ game.nextStep === 'song' ? 'Next song' : 'Continue' }}
+    </sp-button>
+  }
+}

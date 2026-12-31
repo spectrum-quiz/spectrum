@@ -18,6 +18,7 @@ describe('Handset', () => {
       phase: 'lobby',
       teams: [],
       players: [anna, ben],
+      leader: ben,
       currentPlayer: anna,
       answeringPlayer: null,
       secondsLeft: 0,
@@ -95,13 +96,23 @@ describe('Handset', () => {
     expect(element.querySelector('[role="timer"]')?.textContent?.trim()).toBe('7');
   });
 
-  it('lets only the next player continue after the answer was revealed', () => {
-    expect(findActiveButtons(show({ phase: 'revealed' }))).toEqual(['Continue']);
-    expect(findActiveButtons(show({ phase: 'revealed', currentPlayer: ben }))).toEqual([]);
+  it('lets only the game leader reveal the answer and continue', () => {
+    expect(findActiveButtons(show({ phase: 'revealed' }))).toEqual([]);
+
+    const findLeaderButtons = (phase: GameSnapshot['phase']) =>
+      findActiveButtons(show({ phase, leader: anna, answeringPlayer: ben }));
+    expect(findLeaderButtons('listening')).toEqual(['BUZZ', 'Nobody knows? Reveal it']);
+    expect(findLeaderButtons('answering')).toEqual(['Reveal now']);
+    expect(findLeaderButtons('revealed')).toEqual(['Continue']);
+  });
+
+  it('tells the game leader about their role before the game starts', () => {
+    expect(show({ leader: anna }).textContent).toContain('You are the game leader');
+    expect(show({ leader: ben }).textContent).not.toContain('You are the game leader');
   });
 
   it('announces another song from the same category', () => {
-    const element = show({ phase: 'revealed', nextStep: 'song' });
+    const element = show({ phase: 'revealed', nextStep: 'song', leader: anna });
     expect(element.textContent).toContain('Another song from this category follows.');
     expect(findActiveButtons(element)).toEqual(['Next song']);
   });

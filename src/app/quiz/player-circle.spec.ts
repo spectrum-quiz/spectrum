@@ -62,7 +62,28 @@ describe('PlayerCircle', () => {
     ]);
   });
 
-  it('can be restored with all seats, teams and turns', () => {
+  it('is led by the first player until the host appoints somebody else', () => {
+    const circle = new PlayerCircle();
+    expect(circle.leader()).toBeNull();
+    circle.welcome('1', 'Anna');
+    const ben = circle.welcome('2', 'Ben');
+    expect(circle.leader()?.name()).toBe('Anna');
+    circle.appointLeader(ben);
+    expect(circle.leader()?.name()).toBe('Ben');
+  });
+
+  it('lets somebody stand in for the leader while their phone cannot be reached', () => {
+    const circle = createCircle();
+    circle.appointLeader(circle.find('3')!);
+    circle.find('3')?.leave();
+    expect(circle.leader()?.name()).toBe('Anna');
+    circle.find('1')?.leave();
+    expect(circle.leader()?.name()).toBe('Ben');
+    circle.welcome('3', 'Cleo');
+    expect(circle.leader()?.name()).toBe('Cleo');
+  });
+
+  it('can be restored with all seats, teams, turns and the leader', () => {
     const circle = createCircle();
     circle.teams.prepare();
     const [teamA, teamB] = circle.teams.teams();
@@ -70,6 +91,7 @@ describe('PlayerCircle', () => {
     circle.find('1')?.team.set(teamA);
     circle.find('2')?.team.set(teamB);
     circle.passTurn();
+    circle.appointLeader(circle.find('2')!);
 
     const restored = new PlayerCircle();
     restored.restore(structuredClone(circle.takeNotes()));
@@ -79,7 +101,9 @@ describe('PlayerCircle', () => {
     expect(restored.currentPlayer()?.name()).toBe('Anna');
 
     restored.welcome('1', 'Anna');
+    expect(restored.leader()?.name()).toBe('Anna');
     expect(restored.welcome('2', 'Ben').team()?.name()).toBe('The Queens');
+    expect(restored.leader()?.name()).toBe('Ben');
     expect(restored.isUndecided(restored.welcome('3', 'Cleo'))).toBe(true);
     restored.passTurn();
     expect(restored.currentPlayer()?.name()).toBe('Ben');

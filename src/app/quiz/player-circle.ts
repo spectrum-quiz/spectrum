@@ -4,11 +4,13 @@ import { PlayerCircleNotes } from './player-circle-notes';
 import { TeamSheet } from './team-sheet';
 
 /**
- * The players sitting in a circle, one of whom has the turn.
+ * The players sitting in a circle, one of whom has the turn and one of whom leads the game.
  *
  * The person with the turn chooses the next category. Afterwards the turn is passed on to whoever
  * has waited the longest, so everybody gets to choose equally often. If the players have formed
  * teams, the teams take turns, and so do the members of each team.
+ *
+ * The game leader is a player like everybody else, but also decides when the game goes on.
  */
 export class PlayerCircle {
   /**
@@ -21,6 +23,12 @@ export class PlayerCircle {
    * recent comes last.
    */
   private readonly turns = signal<readonly Player[]>([]);
+
+  /**
+   * The person the host has appointed as the game leader, or `null` if the host has not chosen
+   * anybody.
+   */
+  private readonly appointedLeader = signal<Player | null>(null);
 
   /**
    * The teams the players can choose from. It is empty if everybody plays alone.
@@ -56,6 +64,17 @@ export class PlayerCircle {
    * The person who has the turn, or `null` before the first turn.
    */
   readonly currentPlayer = computed<Player | null>(() => this.turns().at(-1) ?? null);
+
+  /**
+   * The game leader, or `null` if nobody's phone can be reached.
+   *
+   * It is the person the host has appointed. If there is none or if their phone cannot be reached,
+   * whoever sat down first stands in for them, so that the game never gets stuck.
+   */
+  readonly leader = computed<Player | null>(() => {
+    const appointedLeader = this.appointedLeader();
+    return appointedLeader?.isConnected() ? appointedLeader : (this.presentPlayers()[0] ?? null);
+  });
 
   /**
    * Gives a person a seat. Somebody who already has one (for example because their phone lost the
@@ -98,6 +117,15 @@ export class PlayerCircle {
   }
 
   /**
+   * Makes a person the game leader instead of the current one.
+   *
+   * @param player The person who should lead the game.
+   */
+  appointLeader(player: Player): void {
+    this.appointedLeader.set(player);
+  }
+
+  /**
    * Gives the turn to the team that has waited the longest, and within this team to the member who
    * has waited the longest. If there are no teams, every person counts as a team of their own.
    * Everybody who cannot take part right now is skipped.
@@ -117,7 +145,7 @@ export class PlayerCircle {
   }
 
   /**
-   * Writes down who sits where, who plays with whom and who has had the turn.
+   * Writes down who sits where, who plays with whom, who has had the turn and who leads the game.
    *
    * @returns The notes. Pass them to {@link restore} to get the same circle back.
    */
@@ -129,6 +157,7 @@ export class PlayerCircle {
         teamId: team()?.id ?? null,
       })),
       turns: this.turns().map(({ id }) => id),
+      appointedLeaderId: this.appointedLeader()?.id ?? null,
       teams: this.teams.takeNotes(),
     };
   }
@@ -149,6 +178,7 @@ export class PlayerCircle {
     });
     this.seats.set(players);
     this.turns.set(notes.turns.flatMap((id) => players.find((player) => player.id === id) ?? []));
+    this.appointedLeader.set(players.find(({ id }) => id === notes.appointedLeaderId) ?? null);
   }
 
   /**

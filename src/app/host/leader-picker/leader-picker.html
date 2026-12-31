@@ -1,0 +1,31 @@
+@if (players.leader(); as leader) {
+  <sp-button class="block min-w-0" variant="secondary" size="compact" (activated)="dialog.open()">
+    <svg class="size-4 shrink-0 fill-warning" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M2 5l4.5 4L10 3l3.5 6L18 5l-1.5 11h-13z" />
+    </svg>
+    <span class="font-medium text-muted">Game leader</span>
+    <span class="min-w-0 truncate">{{ leader.name() }}</span>
+  </sp-button>
+}
+
+<sp-dialog #dialog labelledBy="leader-heading">
+  <h2 id="leader-heading" class="text-2xl font-semibold tracking-tight">Who leads the game?</h2>
+  <p class="mt-3 text-muted">
+    The game leader plays along, but also reveals the answers and starts the next song on their
+    phone.
+  </p>
+  <div class="mt-5 flex flex-wrap gap-2.5" role="group" aria-labelledby="leader-heading">
+    @for (player of players.presentPlayers(); track player.id) {
+      <sp-tag
+        [tone]="player === players.leader() ? 'primary' : 'neutral'"
+        [pressed]="player === players.leader()"
+        (activated)="appoint(player, dialog)"
+      >
+        <span class="py-1.5 text-lg">{{ player.name() }}</span>
+      </sp-tag>
+    }
+  </div>
+  <div class="mt-6 text-end">
+    <sp-button variant="secondary" (activated)="dialog.close()">Close</sp-button>
+  </div>
+</sp-dialog>

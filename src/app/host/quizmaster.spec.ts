@@ -110,8 +110,20 @@ describe('Quizmaster', () => {
     expect(revealed.revealedSong?.title).toContain('Song');
     expect(revealed.currentPlayer?.name).toBe('Ben');
 
-    expect(hear('1', { type: 'continue' }).phase).toBe('revealed');
-    expect(hear('2', { type: 'continue' }).phase).toBe('choosing');
+    expect(hear('2', { type: 'continue' }).phase).toBe('revealed');
+    expect(hear('1', { type: 'continue' }).phase).toBe('choosing');
+  });
+
+  it('lets only the game leader reveal the answer', () => {
+    hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    hear('2', { type: 'join', playerId: '2', name: 'Ben' });
+    quizmaster.players.appointLeader(quizmaster.players.find('2')!);
+    quizmaster.startQuiz();
+    expect(announce().leader?.name).toBe('Ben');
+    hear('1', { type: 'choose-category', category: 'Rock' });
+    quizmaster.quiz()?.startListening();
+    expect(hear('1', { type: 'reveal' }).phase).toBe('listening');
+    expect(hear('2', { type: 'reveal' }).phase).toBe('revealed');
   });
 
   it('returns to the lobby with the same players', () => {

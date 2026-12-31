@@ -5,7 +5,7 @@ import { Player } from '../quiz/player';
 import { PlayerCircle } from '../quiz/player-circle';
 import { Quiz } from '../quiz/quiz';
 import { GameSnapshot, PlayerSummary } from '../room/game-snapshot';
-import { PlayerMessage } from '../room/player-message';
+import { LeaderMessage, PlayerMessage } from '../room/player-message';
 import { Room } from '../room/room';
 import { Songbook } from '../songbook/songbook';
 import { GameNotes, Logbook } from './logbook';
@@ -16,6 +16,9 @@ import { GameNotes, Logbook } from './logbook';
  *
  * The quizmaster connects the two halves of the app. The {@link Quiz} knows the rules but nothing
  * about phones, and the {@link Room} knows the phones but nothing about the rules.
+ *
+ * Do not confuse the quizmaster with the game leader, who is one of the players. The quizmaster is
+ * the TV itself and does what the game leader says.
  *
  * The quizmaster also keeps a {@link Logbook}, so that the game can go on after the page was
  * reloaded.
@@ -127,6 +130,7 @@ export class Quizmaster {
       phase: quiz?.phase() ?? 'lobby',
       teams: this.players.teams.teams().map(({ id, name }) => ({ id, name: name() })),
       players: this.players.presentPlayers().map((player) => this.summarize(player)),
+      leader: this.summarizeIfPresent(this.players.leader()),
       currentPlayer: this.summarizeIfPresent(quiz?.currentPlayer()),
       answeringPlayer: this.summarizeIfPresent(quiz?.answeringPlayer()),
       secondsLeft: quiz?.secondsLeft() ?? 0,
@@ -238,8 +242,8 @@ export class Quizmaster {
   }
 
   /**
-   * Reacts to something a player said. Only the player who has the turn may choose a category or
-   * continue, so the same message from anybody else is ignored.
+   * Reacts to something a player said. Only the player who has the turn may choose a category, and
+   * only the game leader may move the game on. The same message from anybody else is ignored.
    *
    * @param playerId Unique text that identifies the player.
    * @param message What the player said.
@@ -265,12 +269,29 @@ export class Quizmaster {
     }
     if (message.type === 'buzz') {
       quiz.buzz(player);
-    } else if (player === quiz.currentPlayer()) {
-      if (message.type === 'choose-category') {
+    } else if (message.type === 'choose-category') {
+      if (player === quiz.currentPlayer()) {
         quiz.chooseCategory(message.category);
-      } else {
-        quiz.continue();
       }
+    } else if (player === this.players.leader()) {
+      this.obeyLeader(quiz, message);
+    }
+  }
+
+  /**
+   * Does what the game leader wants.
+   *
+   * @param quiz The running quiz.
+   * @param message What the game leader said.
+   */
+  private obeyLeader(quiz: Quiz, message: LeaderMessage): void {
+    switch (message.type) {
+      case 'reveal':
+        quiz.reveal();
+        break;
+      case 'continue':
+        quiz.continue();
+        break;
     }
   }
 

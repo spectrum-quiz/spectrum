@@ -6,7 +6,12 @@ describe('Logbook', () => {
     roomKey: { code: 'KQTB', secret: 'secret' },
     songbook: null,
     rules: { rounds: 10, songsPerCategory: 1, answerSeconds: 10 },
-    players: { players: [], turns: [], teams: { entryCount: 0, teams: [] } },
+    players: {
+      players: [],
+      turns: [],
+      appointedLeaderId: null,
+      teams: { entryCount: 0, teams: [] },
+    },
     quiz: null,
   };
   let reservations: Set<string>;

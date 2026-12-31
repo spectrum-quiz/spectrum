@@ -6,6 +6,7 @@ import { Panel } from '../../ui/panel/panel';
 import { Slider } from '../../ui/slider/slider';
 import { Tag } from '../../ui/tag/tag';
 import { Invitation } from '../invitation/invitation';
+import { LeaderPicker } from '../leader-picker/leader-picker';
 import { Quizmaster } from '../quizmaster';
 import { RoomDoor } from '../room-door/room-door';
 import { SongbookPicker } from '../songbook-picker/songbook-picker';
@@ -20,6 +21,7 @@ import { SongbookPicker } from '../songbook-picker/songbook-picker';
     Button,
     ConnectionWarning,
     Invitation,
+    LeaderPicker,
     NgTemplateOutlet,
     Panel,
     RoomDoor,

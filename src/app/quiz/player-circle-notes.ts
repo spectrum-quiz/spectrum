@@ -35,6 +35,11 @@ export interface PlayerCircleNotes {
   readonly turns: readonly string[];
 
   /**
+   * The `id` of the player the host has appointed as the game leader, or `null` if there is none.
+   */
+  readonly appointedLeaderId: string | null;
+
+  /**
    * The teams the players can choose from.
    */
   readonly teams: TeamSheetNotes;
