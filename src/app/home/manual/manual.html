@@ -82,7 +82,7 @@
       <li>
         <app-manual-step [number]="3" heading="Buzz" place="On every phone">
           <sp-buzzer picture class="w-24 sm:w-28">BUZZ</sp-buzzer>
-          You know it? Be quick! The music stops, and only the fastest player may answer.
+          You know it? Be quick! The music stops, and the fastest player may answer.
         </app-manual-step>
       </li>
       <li>
@@ -99,6 +99,30 @@
       </li>
     </ol>
   </section>
+
+  <div id="steal" class="pt-16">
+    <sp-panel labelledBy="steal-heading">
+      <div class="flex flex-col items-center gap-x-10 gap-y-6 sm:flex-row sm:p-2">
+        <!-- The buzzer is only a picture here, so nobody can press it. -->
+        <sp-buzzer class="w-32 shrink-0 sm:w-40" tone="danger" inert>STEAL</sp-buzzer>
+        <div>
+          <h2 id="steal-heading" class="text-3xl font-bold tracking-tight">Steal the answer</h2>
+          <p class="mt-3 text-lg leading-relaxed text-secondary">
+            Somebody is answering, but you think they are wrong? After
+            {{ secondsBeforeStealing }} seconds, your buzzer turns red. Hit it, and you may answer
+            instead.
+          </p>
+          <ul class="mt-3 list-disc space-y-1 ps-5 leading-relaxed text-muted">
+            <li>
+              The other player comes first. You only get points if their answer was not completely
+              right.
+            </li>
+            <li>Only one player can steal per song, and nobody can steal from their own team.</li>
+          </ul>
+        </div>
+      </div>
+    </sp-panel>
+  </div>
 
   <section id="points" class="pt-16" aria-labelledby="points-heading">
     <h2 id="points-heading" class="text-3xl font-bold tracking-tight">Points</h2>

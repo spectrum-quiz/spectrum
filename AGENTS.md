@@ -70,6 +70,11 @@ something new, extend `GameSnapshot` and `Quizmaster.snapshot`.
 fit the current step, because several people act at the same time. `Stage` follows the quiz and operates the
 `Jukebox`. The buzzers open only after YouTube reports that the music really plays (`cueing` → `listening`).
 
+**Somebody can steal the answer.** `Quiz.possibleThieves` says who may do that right now. `Quiz.answers` therefore
+contains up to two answers per song, and the last one belongs to the player who is speaking. The first one counts
+first: if it is right, the second one has `canScore: false`. Stealing has its own message, because a press of the
+orange buzzer that arrives too late must never steal by accident.
+
 **Players keep their seat.** The id of a player lives in the `sessionStorage` of their phone (`NameTag`). When
 somebody returns, `PlayerCircle.welcome` finds the old seat with its team, turn and points, first by the name and
 then by the id. The name counts more, because people may come back with another phone, which has another id.

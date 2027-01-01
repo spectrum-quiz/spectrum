@@ -24,6 +24,8 @@
   --color-on-primary: #1b1007;
   --color-success: #69d6a5;
   --color-warning: #f7bd65;
+  --color-danger: #ec3f39;
+  --color-danger-hover: #f96a61;
 
   /*
    * Something appears by floating upwards into its place.

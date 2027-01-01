@@ -30,7 +30,8 @@ rules that all code in this repository follows. Coding agents find their instruc
    somebody cannot choose, for example because their battery is empty, select **Let the next player choose**
    on the host screen.
 7. Whoever knows the song presses the buzzer. The music pauses and the player has to say the answer
-   out loud before the time is up.
+   out loud before the time is up. After 3 seconds, the buzzers of the others turn red: whoever thinks that
+   the answer is wrong can **steal** it and answers instead.
 8. The host screen reveals the song, and the game leader decides on their phone what the player got right:
 
    | Right           | Points |
@@ -41,6 +42,11 @@ rules that all code in this repository follows. Coding agents find their instruc
 
 9. The game leader starts the next song. Either it comes from the same category, or the next player chooses a
    category.
+
+Only one player can steal per song, and nobody can steal from their own team. The thief gets the full time to
+answer. The first answer still counts first: the game leader decides about it before the stolen one, and the
+thief only gets points if it was not completely right. A wrong answer never costs any points, not even a
+stolen one.
 
 The host screen shows the points of all players during the whole game, the best player first. In a team game,
 it also shows the points of the teams, which are the points of all members taken together. Whoever has the

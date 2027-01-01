@@ -103,7 +103,7 @@ describe('Quizmaster', () => {
     quizmaster.quiz()?.startListening();
 
     const answering = hear('2', { type: 'buzz' });
-    expect(answering.answeringPlayer).toMatchObject({ id: '2', name: 'Ben' });
+    expect(answering.answers).toMatchObject([{ player: { id: '2', name: 'Ben' }, points: null }]);
     expect(answering.revealedSong).toBeNull();
 
     vi.advanceTimersByTime(10_000);
@@ -137,14 +137,34 @@ describe('Quizmaster', () => {
     hear('1', { type: 'reveal' });
 
     const readPoints = ({ players }: GameSnapshot) => players.map(({ points }) => points);
-    expect(readPoints(hear('2', { type: 'judge', verdict: 'right' }))).toEqual([0, 0]);
-    const judged = hear('1', { type: 'judge', verdict: 'right' });
-    expect(judged.verdict).toBe('right');
+    const decision = { type: 'judge', playerId: '2', verdict: 'right' } as const;
+    expect(readPoints(hear('2', decision))).toEqual([0, 0]);
+    expect(readPoints(hear('1', { ...decision, playerId: 'nobody' }))).toEqual([0, 0]);
+    const judged = hear('1', decision);
+    expect(judged.answers).toMatchObject([{ verdict: 'right', points: 2 }]);
     expect(readPoints(judged)).toEqual([0, 2]);
 
     quizmaster.endQuiz();
     quizmaster.startQuiz();
     expect(readPoints(announce())).toEqual([0, 0]);
+  });
+
+  it('tells the phones who may steal the answer', () => {
+    hear('1', { type: 'join', playerId: '1', name: 'Anna' });
+    hear('2', { type: 'join', playerId: '2', name: 'Ben' });
+    quizmaster.startQuiz();
+    hear('1', { type: 'choose-category', category: 'Rock' });
+    quizmaster.quiz()?.startListening();
+    hear('1', { type: 'buzz' });
+    expect(hear('2', { type: 'steal' }).answers).toHaveLength(1);
+
+    vi.advanceTimersByTime(3000);
+    expect(announce().possibleThieves).toEqual(['2']);
+    expect(hear('2', { type: 'buzz' }).answers).toHaveLength(1);
+    const stolen = hear('2', { type: 'steal' });
+    expect(stolen.answers.map(({ player }) => player.name)).toEqual(['Anna', 'Ben']);
+    expect(stolen.possibleThieves).toEqual([]);
+    expect(stolen.revealedSong).toBeNull();
   });
 
   it('gives players their points back if they return with another phone', () => {
@@ -155,18 +175,18 @@ describe('Quizmaster', () => {
     quizmaster.quiz()?.startListening();
     hear('2', { type: 'buzz' });
     hear('1', { type: 'reveal' });
-    hear('1', { type: 'judge', verdict: 'right' });
+    hear('1', { type: 'judge', playerId: '2', verdict: 'right' });
 
     const newPhone = { type: 'join', playerId: '3', name: 'Ben' } as const;
     expect(room.doorkeeper(newPhone)).toBe(false);
     departures.next('2');
     expect(room.doorkeeper(newPhone)).toBe(true);
-    const { players, answeringPlayer, currentPlayer } = hear('3', newPhone);
+    const { players, answers, currentPlayer } = hear('3', newPhone);
     expect(players.map(({ id, points }) => [id, points])).toEqual([
       ['1', 0],
       ['3', 2],
     ]);
-    expect([answeringPlayer?.id, currentPlayer?.id]).toEqual(['3', '3']);
+    expect([answers[0].player.id, currentPlayer?.id]).toEqual(['3', '3']);
   });
 
   it('returns to the lobby with the same players', () => {

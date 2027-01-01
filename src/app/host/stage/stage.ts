@@ -11,7 +11,6 @@ import {
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
 import { describePoints } from '../../quiz/describe-points';
 import { Quiz } from '../../quiz/quiz';
-import { pointsPerVerdict } from '../../quiz/verdict';
 import { Burst } from '../../ui/burst/burst';
 import { Button } from '../../ui/button/button';
 import { CountdownRing } from '../../ui/countdown-ring/countdown-ring';
@@ -78,27 +77,23 @@ export class Stage {
   });
 
   /**
-   * CSS class for the size of the headlines that address a player by name. Long names get a smaller
-   * one that also depends on the available width, so that the headline does not need a second line
+   * CSS class for the size of the headlines that address a player by name. It depends on the
+   * available width and is smaller for long names, so that the headline does not need a second line
    * and nobody has to scroll.
    */
   protected readonly headlineSize = computed(() => {
     const player = this.quiz().answeringPlayer() ?? this.quiz().currentPlayer();
     return (player?.name().length ?? 0) > shortNameLength
       ? 'lg:text-[min(2.625rem,5cqw)]'
-      : 'lg:text-6xl';
+      : 'lg:text-[min(3.75rem,8cqw)]';
   });
 
   /**
-   * Tells everybody how many points the answer was worth. Empty if nobody has answered or if the
-   * game leader has not decided yet.
+   * The player whose answer was stolen, or `null` if nobody has stolen it.
    */
-  protected readonly verdictHint = computed(() => {
-    const player = this.quiz().answeringPlayer();
-    const verdict = this.quiz().verdict();
-    return player && verdict
-      ? `${player.name()} gets ${describePoints(pointsPerVerdict[verdict])}`
-      : '';
+  protected readonly victim = computed(() => {
+    const [firstAnswer, stolenAnswer] = this.quiz().answers();
+    return stolenAnswer ? firstAnswer.player : null;
   });
 
   /**

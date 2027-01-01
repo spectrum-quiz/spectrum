@@ -4,6 +4,7 @@ import { Song } from '../songbook/song';
 import { Songbook } from '../songbook/songbook';
 import { CategorySummary } from './category-summary';
 import { Countdown } from './countdown';
+import { GivenAnswer } from './given-answer';
 import { HouseRules } from './house-rules';
 import { Player } from './player';
 import { PlayerCircle } from './player-circle';
@@ -20,8 +21,8 @@ import { Verdict, pointsPerVerdict } from './verdict';
  * - `cueing`: a song was drawn and is being loaded. Nothing can be heard yet.
  * - `listening`: the music plays and every player may press the buzzer.
  * - `answering`: somebody pressed the buzzer. The music is paused while that player says the
- *   answer.
- * - `revealed`: everybody sees which song it was. The game leader decides how many points the
+ *   answer. After a moment, somebody else can steal it and then answers instead.
+ * - `revealed`: everybody sees which song it was. The game leader decides how many points every
  *   answer is worth.
  *
  * After `revealed`, the game continues with `cueing` if another song from the same category
@@ -37,6 +38,11 @@ export type QuizPhase = 'choosing' | 'cueing' | 'listening' | 'answering' | 'rev
  * - `end`: the game is over, because all rounds have been played or there are no songs left.
  */
 export type NextStep = 'song' | 'category' | 'end';
+
+/**
+ * How many seconds a player can answer undisturbed. After that, others may steal the answer.
+ */
+export const secondsBeforeStealing = 3;
 
 /**
  * One game from the first to the last song. It knows the rules and decides what may happen when.
@@ -91,14 +97,10 @@ export class Quiz {
   private readonly currentSongNumber = signal(0);
 
   /**
-   * The player who pressed the buzzer as a changeable value. Only the quiz itself may change it.
+   * Who has answered the current song and what the game leader thinks about it, as a changeable
+   * value. Only the quiz itself may change it.
    */
-  private readonly fastestPlayer = signal<Player | null>(null);
-
-  /**
-   * The decision about the answer as a changeable value. Only the quiz itself may change it.
-   */
-  private readonly givenVerdict = signal<Verdict | null>(null);
+  private readonly givenAnswers = signal<readonly Pick<GivenAnswer, 'player' | 'verdict'>[]>([]);
 
   /**
    * The number of completed rounds as a changeable value. Only the quiz itself may change it.
@@ -142,21 +144,48 @@ export class Quiz {
   );
 
   /**
-   * The player who pressed the buzzer first in this round, or `null` if nobody has pressed it yet.
+   * The answers to the current song in the order in which they were given. It is empty if nobody
+   * has pressed the buzzer yet. A second answer means that somebody has stolen the first one.
    */
-  readonly answeringPlayer = this.fastestPlayer.asReadonly();
+  readonly answers = computed<readonly GivenAnswer[]>(() => {
+    const [firstAnswer] = this.givenAnswers();
+    return this.givenAnswers().map((answer) => {
+      const { player, verdict } = answer;
+      const canScore = answer === firstAnswer || firstAnswer.verdict !== 'right';
+      const points = canScore ? verdict && pointsPerVerdict[verdict] : 0;
+      return { player, verdict, canScore, points };
+    });
+  });
 
   /**
-   * What the game leader has decided about the answer of the {@link answeringPlayer}, or `null` if
-   * there is no decision yet.
+   * The player who was the last one to answer the current song, or `null` if nobody has pressed the
+   * buzzer yet.
    */
-  readonly verdict = this.givenVerdict.asReadonly();
+  readonly answeringPlayer = computed(() => this.givenAnswers().at(-1)?.player ?? null);
 
   /**
-   * Whether somebody has answered and the game leader still has to decide how good the answer was.
+   * Everybody who may steal the answer right now. This is possible once per song, as soon as the
+   * first player has had {@link secondsBeforeStealing} for themselves. Nobody can steal from their
+   * own team.
+   */
+  readonly possibleThieves = computed<readonly Player[]>(() => {
+    const secondsGone = this.rules.answerSeconds - this.secondsLeft();
+    const [firstAnswer, stolenAnswer] = this.givenAnswers();
+    if (this.phase() !== 'answering' || stolenAnswer || secondsGone < secondsBeforeStealing) {
+      return [];
+    }
+
+    const team = firstAnswer.player.team();
+    return this.players
+      .activePlayers()
+      .filter((player) => player !== firstAnswer.player && (!team || player.team() !== team));
+  });
+
+  /**
+   * Whether the game leader still has to decide how good an answer was.
    */
   readonly isAwaitingVerdict = computed(
-    () => this.phase() === 'revealed' && this.answeringPlayer() !== null && this.verdict() === null,
+    () => this.phase() === 'revealed' && this.answers().some(({ points }) => points === null),
   );
 
   /**
@@ -260,9 +289,12 @@ export class Quiz {
 
     const wasGuessing = notes.phase === 'listening' || notes.phase === 'answering';
     quiz.currentPhase.set(wasGuessing ? 'cueing' : notes.phase);
-    if (!wasGuessing && notes.answeringPlayerId) {
-      quiz.fastestPlayer.set(players.find(notes.answeringPlayerId) ?? null);
-      quiz.givenVerdict.set(notes.verdict);
+    if (!wasGuessing) {
+      const answers = notes.answers.flatMap(({ playerId, verdict }) => {
+        const player = players.find(playerId);
+        return player ? [{ player, verdict }] : [];
+      });
+      quiz.givenAnswers.set(answers);
     }
     quiz.scoreboard.restore(notes.scores);
     return quiz;
@@ -284,8 +316,10 @@ export class Quiz {
       song: this.song(),
       categoryName: this.categoryName(),
       songNumber: this.songNumber(),
-      answeringPlayerId: this.answeringPlayer()?.id() ?? null,
-      verdict: this.verdict(),
+      answers: this.givenAnswers().map(({ player, verdict }) => ({
+        playerId: player.id(),
+        verdict,
+      })),
       scores: this.scoreboard.takeNotes(),
     };
   }
@@ -332,19 +366,30 @@ export class Quiz {
 
   /**
    * Handles a press of the buzzer. Only the first press while the music plays counts. That player
-   * then has as many seconds as the {@link rules} allow before the answer is revealed
-   * automatically. Somebody who still has to choose a team cannot take part yet.
+   * then has as many seconds as the {@link rules} allow before the song is revealed automatically.
+   * Somebody who still has to choose a team cannot take part yet.
    *
    * @param player The person who pressed the buzzer.
    */
   buzz(player: Player): void {
-    if (this.phase() !== 'listening' || this.players.isUndecided(player)) {
-      return;
+    if (this.phase() === 'listening' && !this.players.isUndecided(player)) {
+      this.giveTheFloorTo(player);
     }
+  }
 
-    this.fastestPlayer.set(player);
-    this.currentPhase.set('answering');
-    this.answerTimer.start(this.rules.answerSeconds, () => this.reveal());
+  /**
+   * Lets a player answer who thinks that the first answer is wrong. They get the full time. Works
+   * only for the {@link possibleThieves}, so the first one of them wins.
+   *
+   * The first answer still counts first. The thief can only get points if it was not completely
+   * right.
+   *
+   * @param player The person who wants to steal the answer.
+   */
+  steal(player: Player): void {
+    if (this.possibleThieves().includes(player)) {
+      this.giveTheFloorTo(player);
+    }
   }
 
   /**
@@ -365,22 +410,26 @@ export class Quiz {
   }
 
   /**
-   * Gives the {@link answeringPlayer} the points their answer is worth. Works only while the answer
-   * is revealed. The decision can be changed until the game goes on. The new points then replace
-   * the old ones.
+   * Gives a player the points their answer is worth. Works only while the song is revealed. The
+   * decision can be changed until the game goes on. The new points then replace the old ones, also
+   * those of somebody who has stolen the answer.
    *
+   * @param player The person who has answered. Anybody else is ignored.
    * @param verdict How good the answer was.
    */
-  judge(verdict: Verdict): void {
-    const player = this.answeringPlayer();
-    if (this.phase() !== 'revealed' || !player) {
+  judge(player: Player, verdict: Verdict): void {
+    if (this.phase() !== 'revealed') {
       return;
     }
 
-    const previousVerdict = this.verdict();
-    const previousPoints = previousVerdict ? pointsPerVerdict[previousVerdict] : 0;
-    this.scoreboard.add(player, pointsPerVerdict[verdict] - previousPoints);
-    this.givenVerdict.set(verdict);
+    const previousAnswers = this.answers();
+    this.givenAnswers.update((answers) =>
+      answers.map((answer) => (answer.player === player ? { player, verdict } : answer)),
+    );
+    this.answers().forEach((answer, index) => {
+      const previousPoints = previousAnswers[index].points ?? 0;
+      this.scoreboard.add(answer.player, (answer.points ?? 0) - previousPoints);
+    });
   }
 
   /**
@@ -437,6 +486,17 @@ export class Quiz {
   }
 
   /**
+   * Lets a player say the answer and starts the timer.
+   *
+   * @param player The person who may speak now.
+   */
+  private giveTheFloorTo(player: Player): void {
+    this.givenAnswers.update((answers) => [...answers, { player, verdict: null }]);
+    this.currentPhase.set('answering');
+    this.answerTimer.start(this.rules.answerSeconds, () => this.reveal());
+  }
+
+  /**
    * Draws the next song and gets everything ready for it. If the same song is also part of other
    * categories, it is removed from them, so that nobody hears a song twice.
    *
@@ -448,8 +508,7 @@ export class Quiz {
       this.decks.forEach((otherDeck) => otherDeck.remove(song));
     }
     this.drawnSong.set(song);
-    this.fastestPlayer.set(null);
-    this.givenVerdict.set(null);
+    this.givenAnswers.set([]);
     this.currentPhase.set('cueing');
   }
 

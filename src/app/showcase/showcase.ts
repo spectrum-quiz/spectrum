@@ -195,6 +195,7 @@ export class Showcase {
     { name: 'Surface', token: '--color-surface', className: 'bg-surface' },
     { name: 'Success', token: '--color-success', className: 'bg-success' },
     { name: 'Warning', token: '--color-warning', className: 'bg-warning' },
+    { name: 'Danger', token: '--color-danger', className: 'bg-danger' },
   ];
 
   /**

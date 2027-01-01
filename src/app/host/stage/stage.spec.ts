@@ -59,6 +59,7 @@ describe('Stage', () => {
 
   afterEach(() => {
     quiz.stop();
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
@@ -129,7 +130,7 @@ describe('Stage', () => {
     expect(element.textContent).toContain('Continue without points');
     expect(element.textContent).not.toContain('Anna gets');
 
-    quiz.judge('right');
+    quiz.judge(players.find('1')!, 'right');
     await render();
     expect(element.textContent).toContain('Anna gets 2 points');
     expect(element.textContent).not.toContain('Continue without points');
@@ -141,6 +142,33 @@ describe('Stage', () => {
     quiz.continue();
     await render();
     expect(element.textContent).toMatch(/The winner is\s+Anna\s+2 points/);
+  });
+
+  it('says when an answer can be stolen and who has stolen it', async () => {
+    // Only the timer of the quiz is fake, because Angular needs the real ones to draw the page.
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    players.welcome('2', 'Ben');
+    quiz.chooseCategory('Rock');
+    quiz.startListening();
+    quiz.buzz(players.find('1')!);
+    await render();
+    expect(element.textContent).not.toContain('Steal it!');
+
+    vi.advanceTimersByTime(3000);
+    await render();
+    expect(element.textContent).toContain('Steal it!');
+
+    quiz.steal(players.find('2')!);
+    await render();
+    expect(element.textContent).not.toContain('Steal it!');
+    expect(element.textContent).toContain('Stolen from Anna');
+
+    quiz.reveal();
+    quiz.judge(players.find('1')!, 'wrong');
+    quiz.judge(players.find('2')!, 'right');
+    await render();
+    expect(element.textContent).toContain('Anna gets 0 points');
+    expect(element.textContent).toContain('Ben gets 2 points');
   });
 
   it('shows and plays the revealed song again after a reload', async () => {

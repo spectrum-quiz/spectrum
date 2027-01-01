@@ -2,11 +2,12 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { CategoryPicker } from '../../quiz/category-picker/category-picker';
 import { describePoints } from '../../quiz/describe-points';
-import { Verdict, pointsPerVerdict } from '../../quiz/verdict';
 import { GameSnapshot, PlayerSummary } from '../../room/game-snapshot';
+import { JudgeMessage } from '../../room/player-message';
 import { Buzzer } from '../../ui/buzzer/buzzer';
 import { Choice, ChoiceList } from '../../ui/choice-list/choice-list';
 import { CountdownRing } from '../../ui/countdown-ring/countdown-ring';
+import { describeReward } from '../describe-reward';
 import { RemoteControl } from '../remote-control/remote-control';
 
 /**
@@ -37,6 +38,11 @@ export class Handset {
   readonly buzzed = output<void>();
 
   /**
+   * Reports that the player wants to steal the answer from the one who is answering.
+   */
+  readonly stolen = output<void>();
+
+  /**
    * Hands over the `id` of the team the player has chosen.
    */
   readonly teamChosen = output<string>();
@@ -52,9 +58,9 @@ export class Handset {
   readonly revealRequested = output<void>();
 
   /**
-   * Hands over what the game leader has decided about the answer.
+   * Hands over what the game leader has decided about an answer.
    */
-  readonly judged = output<Verdict>();
+  readonly judged = output<JudgeMessage>();
 
   /**
    * Reports that the game leader wants to go on after the answer was revealed.
@@ -132,22 +138,33 @@ export class Handset {
   });
 
   /**
-   * Whether this player pressed the buzzer first and has to answer now.
+   * The player who has to say the answer. It is `undefined` if nobody has pressed the buzzer yet.
    */
-  protected readonly isAnswering = computed(
-    () => this.snapshot().answeringPlayer?.id === this.playerId(),
+  private readonly answeringPlayer = computed(() => this.snapshot().answers.at(-1)?.player);
+
+  /**
+   * Whether this player has to say the answer.
+   */
+  protected readonly isAnswering = computed(() => this.answeringPlayer()?.id === this.playerId());
+
+  /**
+   * Whether this player may steal the answer right now.
+   */
+  protected readonly canSteal = computed(() =>
+    this.snapshot().possibleThieves.includes(this.playerId()),
   );
 
   /**
    * Short instruction above the buzzer.
    */
   protected readonly buzzerHint = computed(() => {
-    const { phase, answeringPlayer } = this.snapshot();
+    const { phase, answers } = this.snapshot();
     if (phase === 'cueing') {
       return 'Get ready…';
     }
     if (phase === 'answering') {
-      return `${answeringPlayer?.name} is answering`;
+      const isStolen = answers.length > 1;
+      return `${this.answeringPlayer()?.name} ${isStolen ? 'steals!' : 'is answering'}`;
     }
     return 'Do you know the song?';
   });
@@ -158,19 +175,22 @@ export class Handset {
   protected readonly points = computed(() => describePoints(this.self()?.points ?? 0));
 
   /**
-   * Tells the player how many points the answer was worth. Empty if nobody has answered.
+   * Tells the player how many points every answer was worth, and which one the game leader is
+   * deciding about. Empty if nobody has answered.
    */
-  protected readonly verdictHint = computed(() => {
-    const { answeringPlayer, verdict, leader } = this.snapshot();
-    if (!answeringPlayer) {
-      return '';
+  protected readonly verdictHints = computed<readonly string[]>(() => {
+    const { answers, leader } = this.snapshot();
+    const hints = answers
+      .filter(({ points }) => points !== null)
+      .map((answer) => `${describeReward(answer, this.playerId())}.`);
+    const nextAnswer = answers.find(({ points }) => points === null);
+    if (nextAnswer) {
+      const { id, name } = nextAnswer.player;
+      const othersGet = id === leader?.id ? 'they get' : `${name} gets`;
+      const subject = id === this.playerId() ? 'you get' : othersGet;
+      hints.push(`${leader?.name} decides how many points ${subject}.`);
     }
-    const subject = this.isAnswering() ? 'you get' : `${answeringPlayer.name} gets`;
-    if (!verdict) {
-      return `${leader?.name} decides how many points ${subject}.`;
-    }
-    const points = describePoints(pointsPerVerdict[verdict]);
-    return `${this.isAnswering() ? 'You get' : subject} ${points}.`;
+    return hints;
   });
 
   /**

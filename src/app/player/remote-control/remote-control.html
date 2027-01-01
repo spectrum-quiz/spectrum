@@ -16,14 +16,25 @@
     <sp-button variant="secondary" (activated)="revealRequested.emit()">Reveal now</sp-button>
   }
   @case ('revealed') {
-    @if (question()) {
-      <h2 class="mb-4 text-xl font-semibold wrap-break-word">{{ question() }}</h2>
-      <sp-choice-list
-        class="mb-6"
-        [choices]="verdictChoices"
-        [selectedId]="game.verdict"
-        (chosen)="judge($event)"
-      />
+    @for (answer of game.answers; track answer.player.id) {
+      @if (answer === judgedAnswer()) {
+        <h2 class="mb-4 text-xl font-semibold wrap-break-word">{{ ask(answer) }}</h2>
+        <sp-choice-list
+          class="mb-6"
+          [choices]="verdictChoices"
+          [selectedId]="answer.verdict"
+          (chosen)="judge(answer, $event)"
+        />
+      } @else if (answer.points !== null) {
+        <p class="mb-2 flex min-h-9 items-center justify-center gap-2 text-secondary">
+          <span class="min-w-0 wrap-break-word">{{ describeReward(answer) }}</span>
+          @if (answer.canScore) {
+            <sp-button variant="secondary" size="compact" (activated)="reconsider(answer)">
+              Change
+            </sp-button>
+          }
+        </p>
+      }
     }
     <sp-button [disabled]="isAwaitingVerdict()" (activated)="continued.emit()">
       {{ game.nextStep === 'song' ? 'Next song' : 'Continue' }}

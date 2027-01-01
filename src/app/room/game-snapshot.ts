@@ -1,6 +1,6 @@
 import { CategorySummary } from '../quiz/category-summary';
+import { GivenAnswer } from '../quiz/given-answer';
 import { NextStep, QuizPhase } from '../quiz/quiz';
-import { Verdict } from '../quiz/verdict';
 import { Song } from '../songbook/song';
 
 /**
@@ -46,6 +46,17 @@ export interface PlayerSummary {
 }
 
 /**
+ * The same as a {@link GivenAnswer}, but with only those facts about the player that other people's
+ * phones need to know.
+ */
+export interface AnswerSummary extends Omit<GivenAnswer, 'player'> {
+  /**
+   * The person who has answered.
+   */
+  readonly player: PlayerSummary;
+}
+
+/**
  * A photo of the game at one moment.
  *
  * The host screen is the only device that really knows the game. Whenever something changes it
@@ -80,14 +91,16 @@ export interface GameSnapshot {
   readonly currentPlayer: PlayerSummary | null;
 
   /**
-   * The player who pressed the buzzer first, or `null` if nobody has pressed it in this round.
+   * The answers to the current song in the order in which they were given. It is empty if nobody
+   * has pressed the buzzer yet. A second answer means that somebody has stolen the first one.
+   * During the step `answering`, the last one belongs to the player who is speaking.
    */
-  readonly answeringPlayer: PlayerSummary | null;
+  readonly answers: readonly AnswerSummary[];
 
   /**
-   * What the game leader has decided about the answer, or `null` if there is no decision yet.
+   * The `id` of everybody who may steal the answer right now.
    */
-  readonly verdict: Verdict | null;
+  readonly possibleThieves: readonly string[];
 
   /**
    * Seconds the answering player has left. Zero while nobody is answering.

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { secondsBeforeStealing } from '../../quiz/quiz';
 import { pointsPerVerdict } from '../../quiz/verdict';
 import { Button } from '../../ui/button/button';
 import { Buzzer } from '../../ui/buzzer/buzzer';
@@ -41,6 +42,11 @@ export class Manual {
     { points: pointsPerVerdict['half-right'], condition: 'Only one of them' },
     { points: pointsPerVerdict.wrong, condition: 'Neither of them' },
   ];
+
+  /**
+   * How many seconds a player can answer before others may steal the answer.
+   */
+  protected readonly secondsBeforeStealing = secondsBeforeStealing;
 
   /**
    * Questions that come up during a game, with their answers.

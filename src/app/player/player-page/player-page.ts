@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ConnectionWarning } from '../../room/connection-warning/connection-warning';
 import { OnlineCount } from '../../room/online-count/online-count';
-import { PlayerMessage } from '../../room/player-message';
+import { BuzzMessage, PlayerMessage, StealMessage } from '../../room/player-message';
 import { tidyRoomCode } from '../../room/room-code';
 import { RoomVisit } from '../../room/room-visit';
 import { Button } from '../../ui/button/button';
@@ -83,9 +83,11 @@ export class PlayerPage {
 
   /**
    * Tells the host screen that the buzzer was pressed. A short vibration confirms it to the player.
+   *
+   * @param message Which one of the two buzzers it was.
    */
-  protected buzz(): void {
-    this.visit.say({ type: 'buzz' });
+  protected hitBuzzer(message: BuzzMessage | StealMessage): void {
+    this.visit.say(message);
     // Not every phone can vibrate, and iPhones do not allow it for websites.
     navigator.vibrate?.(buzzVibration);
   }

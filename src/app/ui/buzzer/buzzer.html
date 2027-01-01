@@ -1,12 +1,14 @@
 <button
-  class="@container block aspect-square w-full cursor-pointer touch-manipulation rounded-full bg-[#a94f00] pb-[6%] select-none [-webkit-tap-highlight-color:transparent] disabled:cursor-not-allowed disabled:bg-border"
+  class="@container block aspect-square w-full cursor-pointer touch-manipulation rounded-full pb-[6%] select-none [-webkit-tap-highlight-color:transparent] disabled:cursor-not-allowed disabled:bg-border"
   type="button"
+  [class]="appearance().side"
   [disabled]="disabled()"
   (pointerdown)="pressed.emit()"
   (click)="handleClick($event)"
 >
   <span
-    class="flex size-full items-center justify-center rounded-[50%] bg-radial-[at_50%_25%] from-primary-hover to-primary to-65% text-[17cqw] font-extrabold tracking-tight text-on-primary transition-transform duration-75 in-enabled:in-active:translate-y-[5%] in-disabled:from-raised in-disabled:to-raised in-disabled:text-muted"
+    class="flex size-full items-center justify-center rounded-[50%] bg-radial-[at_50%_25%] to-65% text-[17cqw] font-extrabold tracking-tight transition-transform duration-75 in-enabled:in-active:translate-y-[5%] in-disabled:from-raised in-disabled:to-raised in-disabled:text-muted"
+    [class]="appearance().top"
   >
     <ng-content />
   </span>

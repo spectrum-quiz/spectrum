@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { GameSnapshot } from '../../room/game-snapshot';
+import { AnswerSummary, GameSnapshot } from '../../room/game-snapshot';
 import { Handset } from './handset';
 
 describe('Handset', () => {
   const anna = { id: '1', name: 'Anna', teamId: null, points: 5 };
   const ben = { id: '2', name: 'Ben', teamId: null, points: 0 };
+  const answerOfAnna: AnswerSummary = { player: anna, verdict: null, canScore: true, points: null };
+  const answerOfBen: AnswerSummary = { ...answerOfAnna, player: ben };
   const teams = [
     { id: 'a', name: 'Team A' },
     { id: 'b', name: 'Team B' },
@@ -20,8 +22,8 @@ describe('Handset', () => {
       players: [anna, ben],
       leader: ben,
       currentPlayer: anna,
-      answeringPlayer: null,
-      verdict: null,
+      answers: [],
+      possibleThieves: [],
       secondsLeft: 0,
       answerSeconds: 10,
       categories: [
@@ -88,11 +90,25 @@ describe('Handset', () => {
   it('activates the buzzer only while the music plays', () => {
     expect(findActiveButtons(show({ phase: 'cueing' }))).toEqual([]);
     expect(findActiveButtons(show({ phase: 'listening' }))).toEqual(['BUZZ']);
-    expect(findActiveButtons(show({ phase: 'answering', answeringPlayer: ben }))).toEqual([]);
+    expect(findActiveButtons(show({ phase: 'answering', answers: [answerOfBen] }))).toEqual([]);
+  });
+
+  it('offers a second buzzer as soon as the player may steal the answer', () => {
+    const element = show({ phase: 'answering', answers: [answerOfBen], possibleThieves: ['1'] });
+    expect(element.textContent).toContain('Ben is answering');
+    expect(element.textContent).toContain('Steal it!');
+    expect(findActiveButtons(element)).toEqual(['STEAL']);
+  });
+
+  it('tells everybody when somebody has stolen the answer', () => {
+    const readText = (answers: readonly AnswerSummary[]) =>
+      show({ phase: 'answering', answers }).textContent;
+    expect(readText([answerOfAnna, answerOfBen])).toContain('Ben steals!');
+    expect(readText([answerOfBen, answerOfAnna])).toContain('Say the answer!');
   });
 
   it('shows the remaining time to the player who is answering', () => {
-    const element = show({ phase: 'answering', answeringPlayer: anna, secondsLeft: 7 });
+    const element = show({ phase: 'answering', answers: [answerOfAnna], secondsLeft: 7 });
     expect(element.textContent).toContain('Say the answer!');
     expect(element.querySelector('[role="timer"]')?.textContent?.trim()).toBe('7');
   });
@@ -101,7 +117,7 @@ describe('Handset', () => {
     expect(findActiveButtons(show({ phase: 'revealed' }))).toEqual([]);
 
     const findLeaderButtons = (phase: GameSnapshot['phase']) =>
-      findActiveButtons(show({ phase, leader: anna, answeringPlayer: ben }));
+      findActiveButtons(show({ phase, leader: anna }));
     expect(findLeaderButtons('listening')).toEqual(['BUZZ', 'Nobody knows? Reveal it']);
     expect(findLeaderButtons('answering')).toEqual(['Reveal now']);
     expect(findActiveButtons(show({ phase: 'revealed', leader: anna }))).toEqual(['Continue']);
@@ -109,24 +125,36 @@ describe('Handset', () => {
 
   it('lets the game leader continue only after they have judged the answer', () => {
     const verdicts = ['Artist and song 2 points', 'Only one of them 1 point', 'Nothing 0 points'];
-    const revealed = { phase: 'revealed', leader: anna, answeringPlayer: ben } as const;
-    const element = show(revealed);
+    const revealed = { phase: 'revealed', leader: anna } as const;
+    const element = show({ ...revealed, answers: [answerOfBen] });
     expect(element.textContent).toContain('What did Ben get right?');
     expect(findActiveButtons(element)).toEqual(verdicts);
 
-    const judged = show({ ...revealed, verdict: 'half-right' });
+    const judgedAnswer = { ...answerOfBen, verdict: 'half-right', points: 1 } as const;
+    const judged = show({ ...revealed, answers: [judgedAnswer] });
     expect(findActiveButtons(judged)).toEqual([...verdicts, 'Continue']);
     expect(judged.querySelector('[aria-pressed="true"]')?.textContent).toContain('1 point');
   });
 
   it('tells everybody else how many points the answer was worth', () => {
-    const readText = (changes: Partial<GameSnapshot>) =>
-      show({ phase: 'revealed', ...changes }).textContent;
-    expect(readText({ answeringPlayer: anna })).toContain('Ben decides how many points you get.');
-    expect(readText({ answeringPlayer: anna, verdict: 'right' })).toContain('You get 2 points.');
-    const cleo = { ...anna, id: '3', name: 'Cleo' };
-    expect(readText({ answeringPlayer: cleo, verdict: 'wrong' })).toContain('Cleo gets 0 points.');
-    expect(readText({ phase: 'finished' })).toContain('You have 5 points.');
+    const readText = (...answers: AnswerSummary[]) =>
+      show({ phase: 'revealed', answers }).textContent;
+    const answerOfCleo = { ...answerOfAnna, player: { ...anna, id: '3', name: 'Cleo' } };
+    expect(readText(answerOfAnna)).toContain('Ben decides how many points you get.');
+    expect(readText(answerOfCleo, answerOfAnna)).toContain('how many points Cleo gets.');
+    expect(readText(answerOfBen)).toContain('Ben decides how many points they get.');
+
+    const judgedAnswer = { ...answerOfCleo, verdict: 'half-right', points: 1 } as const;
+    const secondQuestion = readText(judgedAnswer, answerOfAnna);
+    expect(secondQuestion).toContain('Cleo gets 1 point.');
+    expect(secondQuestion).toContain('Ben decides how many points you get.');
+    expect(readText({ ...answerOfAnna, verdict: 'right', points: 2 })).toContain(
+      'You get 2 points.',
+    );
+  });
+
+  it('tells the players their points at the end of the game', () => {
+    expect(show({ phase: 'finished' }).textContent).toContain('You have 5 points.');
   });
 
   it('tells the game leader about their role before the game starts', () => {

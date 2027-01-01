@@ -64,7 +64,7 @@ interface LogbookEntry {
  * version of the app was published, the app might not understand the old notes anymore. It ignores
  * them if they have another version.
  */
-const notesVersion = 4;
+const notesVersion = 5;
 
 /**
  * Name of the entry in the browser's memory that contains the notes.

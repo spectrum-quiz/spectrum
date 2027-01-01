@@ -66,6 +66,18 @@ export interface BuzzMessage {
 }
 
 /**
+ * Sent when a player thinks that somebody else is answering wrongly and wants to answer instead. It
+ * is not the same as a {@link BuzzMessage}, so that nobody steals by accident if they press the
+ * buzzer a moment too late.
+ */
+export interface StealMessage {
+  /**
+   * Marks this message as the wish to steal the answer.
+   */
+  readonly type: 'steal';
+}
+
+/**
  * Sent when the game leader wants everybody to see the answer now, for example because nobody knows
  * the song.
  */
@@ -84,6 +96,11 @@ export interface JudgeMessage {
    * Marks this message as a decision about an answer.
    */
   readonly type: 'judge';
+
+  /**
+   * Unique text that identifies the player who has answered.
+   */
+  readonly playerId: string;
 
   /**
    * How good the answer was.
@@ -110,7 +127,12 @@ export type LeaderMessage = RevealMessage | JudgeMessage | ContinueMessage;
  * Everything a phone can say to the host screen.
  */
 export type PlayerMessage =
-  JoinMessage | ChooseTeamMessage | ChooseCategoryMessage | BuzzMessage | LeaderMessage;
+  | JoinMessage
+  | ChooseTeamMessage
+  | ChooseCategoryMessage
+  | BuzzMessage
+  | StealMessage
+  | LeaderMessage;
 
 /**
  * Checks whether something received over the internet is a message this app understands.
@@ -142,8 +164,11 @@ export function readPlayerMessage(data: unknown): PlayerMessage | null {
     case 'choose-category':
       return typeof category === 'string' ? { type, category } : null;
     case 'judge':
-      return isVerdict(verdict) ? { type, verdict } : null;
+      return typeof playerId === 'string' && isVerdict(verdict)
+        ? { type, playerId, verdict }
+        : null;
     case 'buzz':
+    case 'steal':
     case 'reveal':
     case 'continue':
       return { type };

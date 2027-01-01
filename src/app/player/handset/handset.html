@@ -72,8 +72,12 @@
             {{ game.revealedSong?.title }}
           </h1>
           <p class="mt-2 text-xl text-secondary">{{ game.revealedSong?.artist }}</p>
-          @if (verdictHint() && !isLeader()) {
-            <p class="mt-8 text-xl font-semibold wrap-break-word">{{ verdictHint() }}</p>
+          @if (verdictHints().length > 0 && !isLeader()) {
+            <div class="mt-8 grid gap-1 text-xl font-semibold wrap-break-word">
+              @for (hint of verdictHints(); track $index) {
+                <p>{{ hint }}</p>
+              }
+            </div>
           }
           <ng-container
             [ngTemplateOutlet]="remoteControl"
@@ -103,16 +107,29 @@
             />
           </div>
         } @else {
-          <p class="mb-8 text-2xl font-semibold tracking-tight wrap-break-word">
-            {{ buzzerHint() }}
+          <p class="text-2xl font-semibold tracking-tight wrap-break-word">{{ buzzerHint() }}</p>
+          <!-- This line has a fixed height, so that the buzzer stays where it is. -->
+          <p class="mt-1 mb-5 min-h-7 text-lg text-muted">
+            {{ canSteal() ? 'Wrong or too slow? Steal it!' : '' }}
           </p>
-          <sp-buzzer
-            class="w-[min(80vw,55dvh,24rem)]"
-            [disabled]="game.phase !== 'listening'"
-            (pressed)="buzzed.emit()"
-          >
-            BUZZ
-          </sp-buzzer>
+          <!-- These are two separate buzzers, so that the second one draws attention by popping up. -->
+          @if (canSteal()) {
+            <sp-buzzer
+              class="w-[min(80vw,55dvh,24rem)] animate-pop"
+              tone="danger"
+              (pressed)="stolen.emit()"
+            >
+              STEAL
+            </sp-buzzer>
+          } @else {
+            <sp-buzzer
+              class="w-[min(80vw,55dvh,24rem)]"
+              [disabled]="game.phase !== 'listening'"
+              (pressed)="buzzed.emit()"
+            >
+              BUZZ
+            </sp-buzzer>
+          }
         }
         <ng-container
           [ngTemplateOutlet]="remoteControl"

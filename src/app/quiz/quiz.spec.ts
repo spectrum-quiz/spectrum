@@ -1,6 +1,6 @@
 import { Song } from '../songbook/song';
 import { PlayerCircle } from './player-circle';
-import { Quiz } from './quiz';
+import { Quiz, secondsBeforeStealing } from './quiz';
 
 describe('Quiz', () => {
   const answerSeconds = 15;
@@ -113,11 +113,11 @@ describe('Quiz', () => {
       quiz.chooseCategory(quiz.categories().find(({ isAvailable }) => isAvailable)!.name);
       quiz.startListening();
       quiz.buzz(ben);
-      quiz.judge(verdict);
-      expect(quiz.verdict()).toBeNull();
+      quiz.judge(ben, verdict);
+      expect(quiz.answers()[0].verdict).toBeNull();
       quiz.reveal();
       expect(quiz.isAwaitingVerdict()).toBe(true);
-      quiz.judge(verdict);
+      quiz.judge(ben, verdict);
       expect(quiz.isAwaitingVerdict()).toBe(false);
       expect(quiz.scoreboard.pointsOf(ben)).toBe(points);
       quiz.continue();
@@ -133,7 +133,7 @@ describe('Quiz', () => {
     quiz.buzz(ben);
     quiz.reveal();
     const points = (['right', 'half-right', 'wrong', 'right', 'right'] as const).map((verdict) => {
-      quiz.judge(verdict);
+      quiz.judge(ben, verdict);
       return quiz.scoreboard.pointsOf(ben);
     });
     expect(points).toEqual([2, 1, 0, 2, 2]);
@@ -144,9 +144,118 @@ describe('Quiz', () => {
     quiz.startListening();
     quiz.reveal();
     expect(quiz.isAwaitingVerdict()).toBe(false);
-    quiz.judge('right');
-    expect(quiz.verdict()).toBeNull();
+    quiz.judge(players.find('1')!, 'right');
+    expect(quiz.answers()).toEqual([]);
     expect(quiz.scoreboard.winners()).toEqual([]);
+  });
+
+  describe('when somebody wants to steal the answer', () => {
+    /**
+     * Plays a song and lets Anna answer until others may steal.
+     */
+    function letAnnaAnswer(): void {
+      quiz.chooseCategory('Rock');
+      quiz.startListening();
+      quiz.buzz(players.find('1')!);
+      vi.advanceTimersByTime(secondsBeforeStealing * 1000);
+    }
+
+    /**
+     * Lists the names of everybody who may steal the answer at the moment.
+     */
+    function listThieves(): string[] {
+      return quiz.possibleThieves().map(({ name }) => name());
+    }
+
+    it('gives the first player a moment for themselves', () => {
+      const ben = players.find('2')!;
+      quiz.steal(ben);
+      quiz.chooseCategory('Rock');
+      quiz.startListening();
+      quiz.steal(ben);
+      expect(quiz.phase()).toBe('listening');
+
+      quiz.buzz(players.find('1')!);
+      vi.advanceTimersByTime(secondsBeforeStealing * 1000 - 1);
+      expect(listThieves()).toEqual([]);
+      quiz.steal(ben);
+      expect(quiz.answeringPlayer()?.name()).toBe('Anna');
+
+      vi.advanceTimersByTime(1);
+      expect(listThieves()).toEqual(['Ben']);
+      quiz.steal(ben);
+      expect(quiz.answeringPlayer()).toBe(ben);
+      expect(quiz.phase()).toBe('answering');
+    });
+
+    it('gives the thief the full time, and nobody can steal it back', () => {
+      players.welcome('3', 'Cleo');
+      letAnnaAnswer();
+      expect(listThieves()).toEqual(['Ben', 'Cleo']);
+      quiz.steal(players.find('2')!);
+      expect(quiz.secondsLeft()).toBe(answerSeconds);
+
+      vi.advanceTimersByTime((answerSeconds - 1) * 1000);
+      expect(listThieves()).toEqual([]);
+      quiz.steal(players.find('1')!);
+      quiz.steal(players.find('3')!);
+      expect(quiz.answers().map(({ player }) => player.name())).toEqual(['Anna', 'Ben']);
+      vi.advanceTimersByTime(1000);
+      expect(quiz.phase()).toBe('revealed');
+      expect(listThieves()).toEqual([]);
+    });
+
+    it('protects players from their own team, and from people without a team', () => {
+      players.welcome('3', 'Cleo');
+      players.welcome('4', 'Dan');
+      players.teams.prepare();
+      const [teamA, teamB] = players.teams.teams();
+      players.find('1')!.team.set(teamA);
+      players.find('2')!.team.set(teamA);
+      players.find('3')!.team.set(teamB);
+      letAnnaAnswer();
+      expect(listThieves()).toEqual(['Cleo']);
+      quiz.steal(players.find('2')!);
+      quiz.steal(players.find('4')!);
+      expect(quiz.answeringPlayer()?.name()).toBe('Anna');
+    });
+
+    it('gives the thief points only if the first answer was not completely right', () => {
+      const [anna, ben] = [players.find('1')!, players.find('2')!];
+      const readPoints = () => [anna, ben].map((player) => quiz.scoreboard.pointsOf(player));
+      letAnnaAnswer();
+      quiz.steal(ben);
+      quiz.reveal();
+
+      quiz.judge(anna, 'half-right');
+      expect(quiz.isAwaitingVerdict()).toBe(true);
+      quiz.judge(ben, 'right');
+      expect(quiz.isAwaitingVerdict()).toBe(false);
+      expect(readPoints()).toEqual([1, 2]);
+
+      quiz.judge(anna, 'right');
+      expect(readPoints()).toEqual([2, 0]);
+      expect(quiz.answers()[1]).toMatchObject({ canScore: false, points: 0 });
+      quiz.judge(anna, 'wrong');
+      expect(readPoints()).toEqual([0, 2]);
+    });
+
+    it('does not ask for a decision about the thief if the first answer was right', () => {
+      letAnnaAnswer();
+      quiz.steal(players.find('2')!);
+      quiz.reveal();
+      quiz.judge(players.find('1')!, 'right');
+      expect(quiz.isAwaitingVerdict()).toBe(false);
+    });
+
+    it('forgets the answers when the next song begins', () => {
+      letAnnaAnswer();
+      quiz.steal(players.find('2')!);
+      quiz.reveal();
+      quiz.continue();
+      quiz.chooseCategory('Pop');
+      expect(quiz.answers()).toEqual([]);
+    });
   });
 
   it('ignores the buzzer while no music can be heard', () => {
@@ -395,10 +504,10 @@ describe('Quiz', () => {
       expect(quiz.answeringPlayer()).toBe(ben);
       expect(quiz.isAwaitingVerdict()).toBe(true);
 
-      quiz.judge('right');
+      quiz.judge(ben, 'right');
       interrupt();
-      expect(quiz.verdict()).toBe('right');
-      quiz.judge('half-right');
+      expect(quiz.answers()[0].verdict).toBe('right');
+      quiz.judge(ben, 'half-right');
       expect(quiz.scoreboard.pointsOf(ben)).toBe(1);
 
       quiz.continue();

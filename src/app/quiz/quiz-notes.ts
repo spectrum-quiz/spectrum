@@ -1,9 +1,9 @@
 import { Category } from '../songbook/category';
 import { Song } from '../songbook/song';
+import { AnswerNotes } from './answer-notes';
 import { HouseRules } from './house-rules';
 import type { QuizPhase } from './quiz';
 import { ScoreNotes } from './scoreboard-notes';
-import { Verdict } from './verdict';
 
 /**
  * What has to be written down about a running game to continue it later. The players are not part
@@ -57,14 +57,9 @@ export interface QuizNotes {
   readonly songNumber: number;
 
   /**
-   * The `id` of the player who pressed the buzzer, or `null` if nobody has pressed it.
+   * The answers to the current song in the order in which they were given.
    */
-  readonly answeringPlayerId: string | null;
-
-  /**
-   * What the game leader has decided about the answer, or `null` if there is no decision yet.
-   */
-  readonly verdict: Verdict | null;
+  readonly answers: readonly AnswerNotes[];
 
   /**
    * The points of everybody who takes part.

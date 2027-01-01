@@ -139,8 +139,11 @@ export class Quizmaster {
       players: this.players.presentPlayers().map((player) => this.summarize(player)),
       leader: this.summarizeIfPresent(this.players.leader()),
       currentPlayer: this.summarizeIfPresent(quiz?.currentPlayer()),
-      answeringPlayer: this.summarizeIfPresent(quiz?.answeringPlayer()),
-      verdict: quiz?.verdict() ?? null,
+      answers: (quiz?.answers() ?? []).map((answer) => ({
+        ...answer,
+        player: this.summarize(answer.player),
+      })),
+      possibleThieves: (quiz?.possibleThieves() ?? []).map(({ id }) => id()),
       secondsLeft: quiz?.secondsLeft() ?? 0,
       answerSeconds: quiz?.rules.answerSeconds ?? 0,
       categories: quiz?.categories() ?? [],
@@ -279,6 +282,8 @@ export class Quizmaster {
     }
     if (message.type === 'buzz') {
       quiz.buzz(player);
+    } else if (message.type === 'steal') {
+      quiz.steal(player);
     } else if (message.type === 'choose-category') {
       if (player === quiz.currentPlayer()) {
         quiz.chooseCategory(message.category);
@@ -299,9 +304,13 @@ export class Quizmaster {
       case 'reveal':
         quiz.reveal();
         break;
-      case 'judge':
-        quiz.judge(message.verdict);
+      case 'judge': {
+        const player = this.players.find(message.playerId);
+        if (player) {
+          quiz.judge(player, message.verdict);
+        }
         break;
+      }
       case 'continue':
         quiz.continue();
         break;

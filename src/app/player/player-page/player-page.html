@@ -29,11 +29,12 @@
       [inert]="isReturning()"
       [snapshot]="snapshot"
       [playerId]="nameTag.id()"
-      (buzzed)="buzz()"
+      (buzzed)="hitBuzzer({ type: 'buzz' })"
+      (stolen)="hitBuzzer({ type: 'steal' })"
       (teamChosen)="say({ type: 'choose-team', teamId: $event })"
       (categoryChosen)="say({ type: 'choose-category', category: $event })"
       (revealRequested)="say({ type: 'reveal' })"
-      (judged)="say({ type: 'judge', verdict: $event })"
+      (judged)="say($event)"
       (continued)="say({ type: 'continue' })"
     />
   } @else {

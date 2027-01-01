@@ -89,21 +89,30 @@
         (failed)="handleBrokenSong($event)"
       />
       <sp-curtain [open]="isRevealed">
-        <div class="flex h-full flex-col items-center justify-center p-[5%] text-center">
+        <div class="@container flex h-full flex-col items-center justify-center p-[5%] text-center">
           @if (phase === 'answering') {
-            <div class="flex animate-pop flex-col items-center gap-6">
+            <div class="flex animate-pop flex-col items-center gap-5">
               @if (quiz().answeringPlayer()?.team(); as team) {
-                <p class="-mb-4 text-xl font-semibold text-secondary">{{ team.name() }}</p>
+                <p class="-mb-3 text-xl font-semibold text-secondary">{{ team.name() }}</p>
               }
               <p class="text-4xl font-bold tracking-tight wrap-break-word" [class]="headlineSize()">
-                <span class="text-primary">{{ quiz().answeringPlayer()?.name() }}</span>, what is
-                it?
+                <span [class]="victim() ? 'text-danger' : 'text-primary'">{{
+                  quiz().answeringPlayer()?.name()
+                }}</span>, what is it?
               </p>
               <sp-countdown-ring
-                class="w-36 lg:w-48"
+                class="w-36 lg:w-[min(12rem,25cqw)]"
                 [secondsLeft]="quiz().secondsLeft()"
                 [totalSeconds]="quiz().rules.answerSeconds"
               />
+              <!-- This line has a fixed height, so that nothing moves when its text appears. -->
+              <p class="min-h-7 text-xl font-semibold text-danger" role="status">
+                @if (victim(); as victim) {
+                  <span class="inline-block animate-pop">Stolen from {{ victim.name() }}</span>
+                } @else if (quiz().possibleThieves().length > 0) {
+                  <span class="inline-block animate-pop">Wrong or too slow? Steal it!</span>
+                }
+              </p>
             </div>
           } @else {
             <p class="text-2xl font-semibold tracking-tight text-secondary">
@@ -130,11 +139,21 @@
     @if (isRevealed && quiz().song(); as song) {
       <app-answer-reveal class="min-w-0 lg:ps-10" [song]="song">
         <sp-button (activated)="quiz().continue()">{{ continueLabel() }}</sp-button>
-        @if (quiz().answeringPlayer()) {
-          <!-- This line has a fixed height, so that nothing moves when the points arrive. -->
-          <p class="mt-4 min-h-7 text-xl font-medium wrap-break-word" role="status">
-            {{ verdictHint() }}
-          </p>
+        @if (quiz().answers().length > 0) {
+          <!--
+            Every answer has exactly one line from the beginning, so that nothing moves when the
+            points arrive. Names that are too long for it are cut off.
+          -->
+          <div class="mt-4 text-xl font-medium" role="status">
+            @for (answer of quiz().answers(); track answer.player) {
+              <p class="flex min-h-7 gap-1.5">
+                @if (answer.points !== null) {
+                  <span class="truncate">{{ answer.player.name() }}</span>&ngsp;
+                  <span class="shrink-0">gets {{ describePoints(answer.points) }}</span>
+                }
+              </p>
+            }
+          </div>
         }
       </app-answer-reveal>
     }

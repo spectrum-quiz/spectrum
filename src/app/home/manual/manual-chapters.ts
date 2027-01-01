@@ -21,6 +21,7 @@ export interface ManualChapter {
 export const manualChapters: readonly ManualChapter[] = [
   { id: 'start', title: 'Get started' },
   { id: 'round', title: 'How a round works' },
+  { id: 'steal', title: 'Steal the answer' },
   { id: 'points', title: 'Points' },
   { id: 'leader', title: 'Game leader' },
   { id: 'teams', title: 'Teams' },
