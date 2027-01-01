@@ -18,6 +18,7 @@ export class PageHeader {
    */
   protected readonly links = [
     { address: '/how-to-play', label: 'How to play' },
+    { address: '/create-songbook', label: 'Songbooks' },
     { address: '/privacy', label: 'Privacy' },
   ];
 }

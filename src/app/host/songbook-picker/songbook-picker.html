@@ -15,7 +15,7 @@
   <sp-choice-list stacked [choices]="shelfChoices" (chosen)="takeFromShelf($event)" />
 
   <sp-file-drop class="mt-3 block" accept=".json,application/json" (fileChosen)="open($event)">
-    <span class="font-semibold">Upload your own songbook</span>
+    <span class="font-semibold">Open your own songbook</span>
     <span class="text-sm text-muted">Drop a JSON file here or click to browse</span>
   </sp-file-drop>
 
@@ -31,11 +31,13 @@
     </div>
   }
 
-  <a
-    class="mt-3 inline-block rounded-sm text-sm font-medium text-secondary underline underline-offset-4 hover:text-primary"
-    download="spectrum-songbook.json"
-    [href]="shelf.defaultSongbook.address"
+  <!-- The instructions open in a new tab, because this one has to keep the room open. -->
+  <p
+    class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-secondary *:rounded-sm *:underline *:underline-offset-4 *:hover:text-primary"
   >
-    Download the default songbook as a template
-  </a>
+    <a routerLink="/create-songbook" target="_blank">How to make your own songbook</a>
+    <a download="spectrum-songbook.json" [href]="shelf.defaultSongbook.address"
+      >Download the default songbook as a template</a
+    >
+  </p>
 }

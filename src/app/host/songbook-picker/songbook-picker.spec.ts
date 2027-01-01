@@ -1,5 +1,6 @@
 import { signal, twoWayBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Songbook } from '../../songbook/songbook';
 import { SongbookShelf } from '../../songbook/songbook-shelf';
 import { SongbookPicker } from './songbook-picker';
@@ -11,6 +12,7 @@ describe('SongbookPicker', () => {
   let render: () => Promise<unknown>;
 
   beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     songbook.set(null);
     take.mockReset();
     take.mockImplementation((address) => Promise.resolve({ title: address, songs: [] }));
@@ -66,6 +68,6 @@ describe('SongbookPicker', () => {
     await openPicker();
     expect(songbook()).toBeNull();
     expect(element.textContent).toContain('Check your internet connection');
-    expect(element.textContent).toContain('Upload your own songbook');
+    expect(element.textContent).toContain('Open your own songbook');
   });
 });

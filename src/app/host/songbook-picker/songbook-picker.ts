@@ -1,4 +1,5 @@
 import { Component, OnInit, computed, inject, model, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { sortIntoCategories } from '../../songbook/category';
 import { Songbook } from '../../songbook/songbook';
 import { SongbookError } from '../../songbook/songbook-error';
@@ -17,7 +18,7 @@ import { Notice } from '../../ui/notice/notice';
  */
 @Component({
   selector: 'app-songbook-picker',
-  imports: [Button, ChoiceList, FileDrop, Notice],
+  imports: [Button, ChoiceList, FileDrop, Notice, RouterLink],
   templateUrl: './songbook-picker.html',
   styleUrl: './songbook-picker.scss',
 })

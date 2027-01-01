@@ -106,8 +106,8 @@ Each folder below `src/app` covers one topic. A folder may only use folders to i
   parts of the quiz on both the host screen and the phones live in `quiz` as well.
 - `ui` contains building blocks that know nothing about the game. They receive everything through inputs and
   report everything through outputs. Their tags start with `sp-`.
-- `home` contains the start page and the pages that explain the game and the handling of data. It
-  may use `ui`, `quiz` and `room`.
+- `home` contains the start page and the pages that explain the game, songbooks and the handling of data. It may
+  use everything except `host` and `player`.
 - `host` and `player` contain the screens. They must not use each other. Their tags start with `app-`.
 - One file contains one class. Small types that only make sense together with it may stay in the same file.
 - As soon as something is needed in a second place, turn it into a reusable building block. Add new ones to

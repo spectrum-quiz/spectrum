@@ -1,0 +1,167 @@
+<app-page-header />
+
+<main class="mx-auto w-full max-w-7xl px-5 pt-6 pb-16 sm:px-8 sm:pt-10 lg:px-12">
+  <h1
+    class="max-w-3xl text-5xl leading-[0.98] font-bold tracking-[-0.055em] text-balance sm:text-7xl"
+  >
+    Make your own songbook
+  </h1>
+  <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+    Play with the songs of your friends, your favourite band or your wedding. A songbook is just a
+    small text file. Download the example, replace the songs, and you are done.
+  </p>
+  <a
+    class="mt-7 inline-flex min-h-12 items-center rounded-lg bg-primary px-5 font-semibold text-on-primary transition-colors hover:bg-primary-hover"
+    download="my-songbook.json"
+    [href]="downloadAddress"
+    >Download the example</a
+  >
+
+  <section class="pt-16" aria-labelledby="steps-heading">
+    <h2 id="steps-heading" class="text-3xl font-bold tracking-tight">Three steps</h2>
+    <ol class="mt-6 grid gap-4 lg:grid-cols-3">
+      <li>
+        <app-manual-step [number]="1" heading="Get the example" place="On a computer">
+          <svg picture class="h-full fill-none stroke-2" viewBox="0 0 80 100">
+            <path
+              class="fill-surface stroke-secondary"
+              stroke-linejoin="round"
+              d="M8 4h42l22 22v70H8zM50 4v22h22"
+            />
+            <path
+              class="stroke-primary"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M40 42v32m-10-10 10 10 10-10"
+            />
+          </svg>
+          Download the example file. You can also copy it from this page and save it under a name
+          that ends with <strong class="font-semibold text-foreground">.json</strong>.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="2" heading="Replace the songs" place="In a text editor">
+          <div picture class="grid w-full max-w-44 gap-3 font-mono text-xs text-primary sm:text-sm">
+            <span class="flex items-center gap-2">
+              title <span class="h-2 flex-1 rounded-full bg-control"></span>
+            </span>
+            <span class="flex items-center gap-2">
+              artist <span class="h-2 flex-1 rounded-full bg-control"></span>
+            </span>
+            <span class="flex items-center gap-2">
+              tags <span class="h-2 flex-1 rounded-full bg-control"></span>
+            </span>
+          </div>
+          Open the file with a simple editor such as Notepad or TextEdit, not with Word. Copy a
+          whole song from <strong class="font-semibold text-foreground">{{ '{' }}</strong> to
+          <strong class="font-semibold text-foreground">{{ '}' }}</strong> to add another one.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="3" heading="Open it and play" place="On the host screen">
+          <span
+            picture
+            class="rounded-xl border-2 border-dashed border-control px-2 py-4 text-center text-xs font-semibold sm:px-5 sm:text-sm"
+            >my-songbook.json</span
+          >
+          Select <strong class="font-semibold text-foreground">Host a game</strong>, then
+          <strong class="font-semibold text-foreground">Change</strong> next to the songbook, and
+          drop your file there.
+        </app-manual-step>
+      </li>
+    </ol>
+  </section>
+
+  <section class="pt-16" aria-labelledby="example-heading">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <h2 id="example-heading" class="text-3xl font-bold tracking-tight">A complete example</h2>
+      @if (canCopy) {
+        <sp-button variant="secondary" (activated)="copyExample()">
+          <span aria-live="polite">{{ isCopied() ? 'Copied' : 'Copy the example' }}</span>
+        </sp-button>
+      }
+    </div>
+    <div class="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-[3fr_2fr]">
+      <div
+        class="overflow-x-auto rounded-2xl border border-border bg-surface p-5 text-sm leading-relaxed focus-visible:outline-2 focus-visible:outline-primary"
+        role="region"
+        tabindex="0"
+        aria-label="Example songbook"
+      >
+        <sp-json-text [text]="example" />
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold tracking-tight">This is what the players see</h3>
+        <p class="mt-2 mb-5 leading-relaxed text-secondary">
+          Every tag becomes a category. “Take On Me” has two tags, so it can appear in two
+          categories. Always write a tag in the same way, otherwise you get another category.
+        </p>
+        <app-category-picker displayOnly [categories]="categories" />
+        <p class="mt-5 leading-relaxed text-secondary">
+          The last song shows how short it can be: title, artist, link and tags are enough.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-16" aria-labelledby="entries-heading">
+    <h2 id="entries-heading" class="text-3xl font-bold tracking-tight">A song, line by line</h2>
+    <dl class="mt-6 rounded-2xl border border-border bg-surface px-5 sm:px-6">
+      @for (entry of entries; track entry.sample) {
+        <div
+          class="grid gap-x-8 gap-y-1.5 border-border py-4 not-first:border-t lg:grid-cols-[1fr_1fr] lg:items-center"
+        >
+          <dt class="overflow-x-auto text-sm"><sp-json-text [text]="entry.sample" /></dt>
+          <dd class="flex items-start justify-between gap-4">
+            <span class="leading-relaxed text-secondary">{{ entry.explanation }}</span>
+            <sp-tag [tone]="entry.isRequired ? 'primary' : 'neutral'">
+              {{ entry.isRequired ? 'Required' : 'Optional' }}
+            </sp-tag>
+          </dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section class="pt-16" aria-labelledby="mistakes-heading">
+    <h2 id="mistakes-heading" class="text-3xl font-bold tracking-tight">Commas and quotes</h2>
+    <p class="mt-2 text-lg text-muted">Two small rules prevent almost all mistakes.</p>
+    <div class="mt-6 grid gap-4 lg:grid-cols-2">
+      @for (mistake of mistakes; track mistake.rule) {
+        <div class="rounded-2xl border border-border bg-surface p-5">
+          <h3 class="text-lg font-semibold tracking-tight">{{ mistake.rule }}</h3>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <p class="mb-2 text-sm font-semibold text-warning">✗ Wrong</p>
+              <div
+                class="overflow-x-auto rounded-xl border border-warning/30 bg-canvas p-4 text-sm leading-relaxed"
+              >
+                <sp-json-text [text]="mistake.wrong" />
+              </div>
+            </div>
+            <div>
+              <p class="mb-2 text-sm font-semibold text-success">✓ Right</p>
+              <div
+                class="overflow-x-auto rounded-xl border border-success/30 bg-canvas p-4 text-sm leading-relaxed"
+              >
+                <sp-json-text [text]="mistake.right" />
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="pt-16" aria-labelledby="questions-heading">
+    <h2 id="questions-heading" class="text-3xl font-bold tracking-tight">Tips and help</h2>
+    <dl class="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+      @for (entry of questions; track entry.question) {
+        <div>
+          <dt class="text-lg font-semibold tracking-tight">{{ entry.question }}</dt>
+          <dd class="mt-1 leading-relaxed text-secondary">{{ entry.answer }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+</main>

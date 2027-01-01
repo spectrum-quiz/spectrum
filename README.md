@@ -87,7 +87,8 @@ order, sorted by the year in which they came out. A test checks this.
 
 A songbook is a JSON file, which is a plain text file with a fixed structure. The easiest way to start is
 to select **Change** and then **Download the default songbook as a template** in the lobby, and to change the
-downloaded file.
+downloaded file. The page **Songbooks** in the app explains all of this step by step for people who have never
+seen a JSON file, with a shorter example to download.
 
 ```json
 {

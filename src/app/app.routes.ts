@@ -16,6 +16,12 @@ export const routes: Routes = [
     loadComponent: () => import('./home/manual/manual').then((module) => module.Manual),
   },
   {
+    path: 'create-songbook',
+    title: 'Make your own songbook · Spectrum',
+    loadComponent: () =>
+      import('./home/songbook-guide/songbook-guide').then((module) => module.SongbookGuide),
+  },
+  {
     path: 'privacy',
     title: 'Privacy · Spectrum',
     loadComponent: () =>

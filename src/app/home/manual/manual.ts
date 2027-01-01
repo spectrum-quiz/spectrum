@@ -73,7 +73,7 @@ export class Manual {
     {
       question: 'Want to play with other songs?',
       answer:
-        'Select “Change” next to the songbook before the game starts. You can play with instrumentals or open your own songbook.',
+        'Select “Change” next to the songbook before the game starts. You can play with instrumentals or open your own songbook. “Songbooks” in the menu of this page shows how to make one.',
     },
   ];
 }

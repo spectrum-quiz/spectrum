@@ -8,6 +8,7 @@ import { Curtain } from '../ui/curtain/curtain';
 import { Dialog } from '../ui/dialog/dialog';
 import { Equalizer } from '../ui/equalizer/equalizer';
 import { Field } from '../ui/field/field';
+import { JsonText } from '../ui/json-text/json-text';
 import { Logo } from '../ui/logo/logo';
 import { Notice } from '../ui/notice/notice';
 import { Panel } from '../ui/panel/panel';
@@ -58,6 +59,7 @@ const ready = {
     Dialog,
     Equalizer,
     Field,
+    JsonText,
     Logo,
     Notice,
     Panel,

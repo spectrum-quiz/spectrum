@@ -30,6 +30,10 @@ describe('App', () => {
     expect(await readHeading('/how-to-play')).toContain('How to play');
   });
 
+  it('shows how to make a songbook', async () => {
+    expect(await readHeading('/create-songbook')).toContain('Make your own songbook');
+  });
+
   it('shows the privacy page', async () => {
     expect(await readHeading('/privacy')).toContain('Your game stays in the room');
   });
