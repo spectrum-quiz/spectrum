@@ -1,7 +1,8 @@
 # Spectrum
 
 Spectrum is a music quiz for parties and game nights. One screen plays the songs, your phones are the buzzers.
-There is nothing to install and no account to create.
+There is nothing to install and no account to create. The page **How to play**, which the start page links to,
+explains the game to your guests.
 
 See [PROJECT.md](PROJECT.md) for the original project brief and [STYLEGUIDE.md](STYLEGUIDE.md) for the
 rules that all code in this repository follows. Coding agents find their instructions in
@@ -10,7 +11,8 @@ rules that all code in this repository follows. Coding agents find their instruc
 ## How a game works
 
 1. Open the app on a screen that everybody can see, such as a laptop, a projector or a TV set. This is the
-   **host screen**. Select **Host a game**.
+   **host screen**. Select **Host a game**. Connect this device and all phones to the same Wi-Fi, because devices
+   in different networks often [cannot reach each other](#add-a-relay-server).
 2. The songbook **World hits** is already selected, so you can start right away. Select **Change** to play with
    the instrumentals of the same songs or with [your own songbook](#write-your-own-songbook). Then set the
    rules:

@@ -40,6 +40,11 @@ These are the rules from the style guide that are easiest to miss:
 - A folder below `src/app` may only use folders to its left: `ui`, `songbook` → `quiz` → `room` → `host`,
   `player`. `host` and `player` never use each other. What both need goes into `room`, `quiz` or `ui`.
 - New building blocks in `ui` are also added to the showcase (`/#/showcase`).
+- Nobody should have to scroll on the host screen during a game. The text size in `styles.css` depends on the
+  height of the window, so every step has to fit into a height of 42.5rem. Try it with 16 categories and long
+  names.
+- The rules are explained twice: in the README and, for players, in `home/manual` (`/#/how-to-play`). If a rule
+  changes, update both.
 
 ## How it works
 

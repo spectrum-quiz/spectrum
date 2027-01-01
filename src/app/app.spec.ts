@@ -26,6 +26,10 @@ describe('App', () => {
     expect(await readHeading('/join')).toContain('Join the game');
   });
 
+  it('shows the manual', async () => {
+    expect(await readHeading('/how-to-play')).toContain('How to play');
+  });
+
   it('shows the component showcase', async () => {
     expect(await readHeading('/showcase')).toMatch(/Component\s*showcase/);
   });

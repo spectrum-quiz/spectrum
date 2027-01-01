@@ -1,0 +1,181 @@
+<header
+  class="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8 lg:px-12"
+>
+  <a class="rounded-lg" routerLink="/"><sp-logo /></a>
+  <a
+    class="-me-3 inline-flex min-h-11 items-center rounded-lg px-3 font-semibold text-secondary transition-colors hover:bg-raised hover:text-foreground"
+    routerLink="/"
+    >Start page</a
+  >
+</header>
+
+<main class="mx-auto w-full max-w-7xl px-5 pt-6 pb-16 sm:px-8 sm:pt-10 lg:px-12">
+  <h1 class="text-5xl leading-[0.98] font-bold tracking-[-0.055em] sm:text-7xl">How to play</h1>
+  <p class="mt-5 mb-7 max-w-2xl text-lg leading-relaxed text-muted">
+    One screen plays a song. Whoever recognises it first hits the buzzer on their phone and says the
+    answer out loud. The most points win.
+  </p>
+  <app-table-of-contents />
+
+  <section id="start" class="pt-16" aria-labelledby="start-heading">
+    <h2 id="start-heading" class="text-3xl font-bold tracking-tight">Get started</h2>
+    <p class="mt-2 text-lg text-muted">
+      You need one screen with sound that everybody can see, the host screen, and a phone for every
+      player.
+    </p>
+    <ol class="mt-6 grid gap-4 lg:grid-cols-3">
+      <li>
+        <app-manual-step [number]="1" heading="Host a game" place="On the host screen">
+          <div
+            picture
+            class="flex aspect-video w-full max-w-44 items-center justify-center rounded-lg border-2 border-control bg-surface font-mono text-lg font-bold tracking-widest text-primary sm:text-2xl"
+          >
+            PLAY
+          </div>
+          Open this website on a laptop, a projector or a TV set and select
+          <strong class="font-semibold text-foreground">Host a game</strong>. It shows a QR code and
+          a room code.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="2" heading="Join the room" place="On the phones">
+          <div
+            picture
+            class="flex h-full w-18 flex-col justify-center gap-1.5 rounded-2xl border-2 border-control bg-surface px-2 text-center text-xs font-semibold"
+          >
+            <span class="rounded-md border border-control py-1 font-mono text-primary">PLAY</span>
+            <span class="rounded-md border border-control py-1">Anna</span>
+            <span class="rounded-md bg-primary py-1 text-on-primary">Join</span>
+          </div>
+          Scan the QR code, or select
+          <strong class="font-semibold text-foreground">Join a game</strong> and type in the room
+          code. Then enter your name.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="3" heading="Start" place="On the host screen">
+          <sp-button picture>Start game</sp-button>
+          Is everybody in? Select
+          <strong class="font-semibold text-foreground">Start game</strong>. Before that, you can
+          change the songbook, the number of rounds and the time to answer.
+        </app-manual-step>
+      </li>
+    </ol>
+    <app-network-hint class="mt-4" />
+  </section>
+
+  <section id="round" class="pt-16" aria-labelledby="round-heading">
+    <h2 id="round-heading" class="text-3xl font-bold tracking-tight">How a round works</h2>
+    <p class="mt-2 text-lg text-muted">
+      These five steps repeat until all rounds have been played.
+    </p>
+    <ol class="mt-6 grid gap-4 lg:grid-cols-5">
+      <li>
+        <app-manual-step [number]="1" heading="Choose" place="On one phone">
+          <div picture class="grid w-full max-w-40 gap-1.5 text-xs font-semibold sm:text-sm">
+            <span class="rounded-lg border border-border bg-raised px-3 py-1.5">80s pop</span>
+            <span class="rounded-lg border border-primary bg-primary/12 px-3 py-1.5"
+              >Party rap</span
+            >
+            <span class="rounded-lg border border-border bg-raised px-3 py-1.5">Disco</span>
+          </div>
+          The players take turns in choosing a category.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="2" heading="Listen" place="On the host screen">
+          <sp-equalizer picture class="h-24 w-full" playing />
+          A random song starts. The video stays hidden.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="3" heading="Buzz" place="On every phone">
+          <sp-buzzer picture class="w-24 sm:w-28">BUZZ</sp-buzzer>
+          You know it? Be quick! The music stops, and only the fastest player may answer.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="4" heading="Answer" place="Out loud">
+          <sp-countdown-ring picture class="w-24 sm:w-28" [secondsLeft]="7" [totalSeconds]="10" />
+          Name the artist and the song before the time is up.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="5" heading="Score" place="On the host screen">
+          <span picture class="text-6xl font-bold tracking-tight text-primary">+2</span>
+          The song is revealed, and the game leader decides what you got right.
+        </app-manual-step>
+      </li>
+    </ol>
+  </section>
+
+  <section id="points" class="pt-16" aria-labelledby="points-heading">
+    <h2 id="points-heading" class="text-3xl font-bold tracking-tight">Points</h2>
+    <p class="mt-2 text-lg text-muted">
+      What did you know? A wrong answer costs nothing, so just give it a try.
+    </p>
+    <dl class="mt-6 grid gap-4 sm:grid-cols-3">
+      @for (reward of rewards; track reward.points) {
+        <div
+          class="flex flex-row-reverse items-center justify-end gap-5 rounded-2xl border border-border bg-surface px-6 py-5"
+        >
+          <dt class="text-lg font-medium">{{ reward.condition }}</dt>
+          <dd
+            class="text-6xl font-bold tracking-tight tabular-nums"
+            [class]="reward.points > 0 ? 'text-primary' : 'text-muted'"
+          >
+            {{ reward.points }}<span class="sr-only"> points</span>
+          </dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <div class="grid gap-x-4 pt-10 lg:grid-cols-2">
+    <div id="leader" class="flex flex-col pt-6">
+      <sp-panel class="flex-1" labelledBy="leader-heading">
+        <h2 id="leader-heading" class="text-3xl font-bold tracking-tight">Game leader</h2>
+        <p class="mt-3 leading-relaxed text-secondary">
+          One player has additional buttons on their phone. They reveal the song, give the points
+          and start the next song, but they also play along like everybody else.
+        </p>
+        <p class="mt-3 leading-relaxed text-secondary">
+          At first, this is whoever joined first. Select the name next to
+          <strong class="font-semibold text-foreground">Game leader</strong> on the host screen to
+          choose somebody else.
+        </p>
+      </sp-panel>
+    </div>
+    <div id="teams" class="flex flex-col pt-6">
+      <sp-panel class="flex-1" labelledBy="teams-heading">
+        <h2 id="teams-heading" class="text-3xl font-bold tracking-tight">Teams</h2>
+        <p class="mt-3 leading-relaxed text-secondary">
+          Select <strong class="font-semibold text-foreground">Make teams</strong> on the host
+          screen before you start and name them. Everybody then picks a team on their phone, or you
+          let the app mix them.
+        </p>
+        <p class="mt-3 leading-relaxed text-secondary">
+          Everybody in a team may hit the buzzer at any time, and all points of a team count
+          together. The teams take turns in choosing a category.
+        </p>
+      </sp-panel>
+    </div>
+  </div>
+
+  <section id="help" class="pt-16" aria-labelledby="help-heading">
+    <h2 id="help-heading" class="text-3xl font-bold tracking-tight">Tips and help</h2>
+    <dl class="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+      @for (entry of questions; track entry.question) {
+        <div>
+          <dt class="text-lg font-semibold tracking-tight">{{ entry.question }}</dt>
+          <dd class="mt-1 leading-relaxed text-secondary">{{ entry.answer }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section class="mt-16" aria-labelledby="ready-heading">
+    <h2 id="ready-heading" class="mb-6 text-3xl font-bold tracking-tight">Ready?</h2>
+    <app-start-links />
+  </section>
+</main>
