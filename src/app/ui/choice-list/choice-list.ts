@@ -81,7 +81,7 @@ export class ChoiceList {
    */
   protected readonly boxWidth = computed(() =>
     this.isCrowded()
-      ? 'w-[calc(50%-0.3125rem)] @xl:w-[calc(33.333%-0.5rem)] @3xl:w-[calc(25%-0.5625rem)]'
+      ? 'w-[calc(50%-0.3125rem)] @xl:w-[calc(33.333%-0.5rem)] @min-[39rem]:w-[calc(25%-0.5625rem)]'
       : 'w-full @xl:w-[calc(50%-0.5rem)] @4xl:w-[calc(33.333%-0.75rem)]',
   );
 

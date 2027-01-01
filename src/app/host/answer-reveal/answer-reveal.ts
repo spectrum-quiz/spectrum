@@ -15,6 +15,16 @@ const openingDelay = 700;
 const stepDelay = 130;
 
 /**
+ * The largest number of letters in a title that is displayed in the largest size.
+ */
+const shortTitleLength = 24;
+
+/**
+ * The largest number of letters in the name of an artist that is displayed in the largest size.
+ */
+const shortArtistLength = 30;
+
+/**
  * Announces on the host screen which song it was: the title appears word by word, followed by the
  * artist and further details. The animation starts as soon as this element appears on the screen.
  *
@@ -37,6 +47,21 @@ export class AnswerReveal {
    * The words of the title. Each of them is animated separately.
    */
   protected readonly titleWords = computed(() => this.song().title.split(/\s+/));
+
+  /**
+   * CSS class for the size of the title. Long titles are smaller, so that nobody has to scroll.
+   */
+  protected readonly titleSize = computed(() =>
+    this.song().title.length > shortTitleLength ? 'text-4xl' : 'text-5xl',
+  );
+
+  /**
+   * CSS class for the size of the artist. Long lists of artists are smaller, so that nobody has to
+   * scroll.
+   */
+  protected readonly artistSize = computed(() =>
+    this.song().artist.length > shortArtistLength ? 'text-xl' : 'text-3xl',
+  );
 
   /**
    * Calculates when a part of the announcement appears.

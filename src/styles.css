@@ -5,6 +5,12 @@
 @theme {
   --font-sans: 'Geist Variable', system-ui, sans-serif;
 
+  /*
+   * From this width on, things are displayed next to each other. It is a little less than usual,
+   * because the browsers of some TV sets pretend that their screen is only 960 pixels wide.
+   */
+  --breakpoint-lg: 60rem;
+
   --color-canvas: #101015;
   --color-surface: #18181f;
   --color-raised: #22222b;
@@ -80,10 +86,11 @@
   /*
    * People watch the host screen from the sofa. All sizes are relative to the text size of the page, so
    * enlarging it on large screens enlarges everything. The height of the window sets a limit, so that
-   * the lobby fits without a scroll bar.
+   * nobody has to scroll: a wide window is always at least 42.5rem high (100 / 2.35), and the lobby
+   * and every step of a game have to fit into this height.
    */
   :root:has(app-host-page) {
-    font-size: clamp(0.875rem, min(max(1rem, 1.15vw), 2.35vh), 3rem);
+    font-size: clamp(0.75rem, min(max(1rem, 1.15vw), 2.35vh), 3rem);
   }
 
   /*

@@ -17,9 +17,13 @@ import { Button } from '../../ui/button/button';
 import { CountdownRing } from '../../ui/countdown-ring/countdown-ring';
 import { Curtain } from '../../ui/curtain/curtain';
 import { Equalizer } from '../../ui/equalizer/equalizer';
-import { Notice } from '../../ui/notice/notice';
 import { AnswerReveal } from '../answer-reveal/answer-reveal';
 import { Jukebox } from '../jukebox/jukebox';
+
+/**
+ * The largest number of letters in the name of a player that is displayed in the largest headlines.
+ */
+const shortNameLength = 12;
 
 /**
  * Everything that happens on the host screen while a game is running: choosing a category,
@@ -39,7 +43,6 @@ import { Jukebox } from '../jukebox/jukebox';
     Curtain,
     Equalizer,
     Jukebox,
-    Notice,
   ],
   templateUrl: './stage.html',
   styleUrl: './stage.scss',
@@ -72,6 +75,18 @@ export class Stage {
   protected readonly isRoundRunning = computed(() => {
     const phase = this.quiz().phase();
     return phase !== 'choosing' && phase !== 'finished';
+  });
+
+  /**
+   * CSS class for the size of the headlines that address a player by name. Long names get a smaller
+   * one that also depends on the available width, so that the headline does not need a second line
+   * and nobody has to scroll.
+   */
+  protected readonly headlineSize = computed(() => {
+    const player = this.quiz().answeringPlayer() ?? this.quiz().currentPlayer();
+    return (player?.name().length ?? 0) > shortNameLength
+      ? 'lg:text-[min(2.625rem,5cqw)]'
+      : 'lg:text-6xl';
   });
 
   /**

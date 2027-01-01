@@ -43,7 +43,7 @@
       <app-stage class="min-w-0" [quiz]="quiz" (closed)="returnToLobby()" />
     }
     <app-score-panel
-      class="shrink-0 lg:max-h-[calc(100dvh-7.5rem)] lg:w-68 lg:self-center lg:overflow-y-auto"
+      class="shrink-0 lg:max-h-[calc(100dvh-7.5rem)] lg:w-[clamp(14rem,22vw,17rem)] lg:self-center lg:overflow-y-auto"
       [scoreboard]="quiz.scoreboard"
     />
   </div>
