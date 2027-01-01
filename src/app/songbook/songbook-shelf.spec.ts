@@ -66,5 +66,11 @@ describe('SongbookShelf', () => {
         expect(repeated.map(({ title }) => title)).toEqual([]);
       }
     });
+
+    it('have enough songs in every category for several rounds', () => {
+      for (const { name, songs } of sortIntoCategories(original.songs)) {
+        expect(songs.length, name).toBeGreaterThanOrEqual(50);
+      }
+    });
   });
 });

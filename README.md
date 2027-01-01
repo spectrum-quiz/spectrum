@@ -79,10 +79,11 @@ To stop early, select **End game** at the top of the host screen. Everybody then
 
 ## The songbooks that come with the app
 
-- **World hits** is the default songbook. It contains 369 songs that almost everybody knows, from the sixties
+- **World hits** is the default songbook. It contains 1000 songs that almost everybody knows, from the sixties
   until today. The players choose between five decades, eight genres such as "Rock & Metal" or "Latin & Reggae",
-  and eight specials such as "Movies & TV" or "One-Hit Wonders". It uses the official videos of the artists. If a
-  video has a long opening scene or stops the music for its story, it uses the official audio instead.
+  and eight specials such as "Movies & TV" or "One-Hit Wonders". Every one of them has at least 50 songs, so
+  nobody runs out of songs after a few rounds. The songbook uses the official videos of the artists. If a video
+  has a long opening scene or stops the music for its story, it uses the official audio instead.
 - **World hits: instrumentals** contains the same songs without the vocals, which makes them much harder to
   recognise. It uses official instrumentals if there are any, and otherwise the most popular ones from other
   people.
