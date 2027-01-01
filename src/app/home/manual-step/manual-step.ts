@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 
 /**
- * One step of an instruction in the manual: a picture, a number, a heading and an explanation. The
+ * One step of an instruction or explanation: a picture, a number, a heading and an explanation. The
  * picture is above the text on wide screens and next to it on phones.
  *
  * The explanation is whatever is written between the tags. The element with the attribute `picture`

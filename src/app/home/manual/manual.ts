@@ -1,14 +1,13 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { pointsPerVerdict } from '../../quiz/verdict';
 import { Button } from '../../ui/button/button';
 import { Buzzer } from '../../ui/buzzer/buzzer';
 import { CountdownRing } from '../../ui/countdown-ring/countdown-ring';
 import { Equalizer } from '../../ui/equalizer/equalizer';
-import { Logo } from '../../ui/logo/logo';
 import { Panel } from '../../ui/panel/panel';
 import { ManualStep } from '../manual-step/manual-step';
 import { NetworkHint } from '../network-hint/network-hint';
+import { PageHeader } from '../page-header/page-header';
 import { StartLinks } from '../start-links/start-links';
 import { TableOfContents } from '../table-of-contents/table-of-contents';
 
@@ -23,11 +22,10 @@ import { TableOfContents } from '../table-of-contents/table-of-contents';
     Buzzer,
     CountdownRing,
     Equalizer,
-    Logo,
     ManualStep,
     NetworkHint,
+    PageHeader,
     Panel,
-    RouterLink,
     StartLinks,
     TableOfContents,
   ],

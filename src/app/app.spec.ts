@@ -30,6 +30,10 @@ describe('App', () => {
     expect(await readHeading('/how-to-play')).toContain('How to play');
   });
 
+  it('shows the privacy page', async () => {
+    expect(await readHeading('/privacy')).toContain('Your game stays in the room');
+  });
+
   it('shows the component showcase', async () => {
     expect(await readHeading('/showcase')).toMatch(/Component\s*showcase/);
   });

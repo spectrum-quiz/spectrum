@@ -153,6 +153,13 @@ account with a provider, for example [Metered](https://www.metered.ca/stun-turn)
 Everybody who opens the app can read this user name and password and could use up your free allowance.
 Do not store payment details with the provider, and create a new credential if that ever happens.
 
+## Privacy
+
+The app stores no personal data on a server, because there is none. Names, teams and points only exist on the
+host screen and on the phones. The page **Privacy** in the app explains this to your guests. It also lists the
+outside services that take part (GitHub, PeerJS, Google and YouTube) and what they can see. It is a simple
+explanation, not a legal document.
+
 ## Good to know
 
 - The host screen runs the whole game. Its page may be reloaded at any time: the room code, players, teams,

@@ -16,6 +16,12 @@ export const routes: Routes = [
     loadComponent: () => import('./home/manual/manual').then((module) => module.Manual),
   },
   {
+    path: 'privacy',
+    title: 'Privacy · Spectrum',
+    loadComponent: () =>
+      import('./home/privacy-page/privacy-page').then((module) => module.PrivacyPage),
+  },
+  {
     path: 'host',
     title: 'Host a game · Spectrum',
     loadComponent: () => import('./host/host-page/host-page').then((module) => module.HostPage),

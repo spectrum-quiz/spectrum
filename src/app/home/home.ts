@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Logo } from '../ui/logo/logo';
 import { NetworkHint } from './network-hint/network-hint';
+import { PageHeader } from './page-header/page-header';
 import { StartLinks } from './start-links/start-links';
 import { TableOfContents } from './table-of-contents/table-of-contents';
 
@@ -11,7 +10,7 @@ import { TableOfContents } from './table-of-contents/table-of-contents';
  */
 @Component({
   selector: 'app-home',
-  imports: [Logo, NetworkHint, RouterLink, StartLinks, TableOfContents],
+  imports: [NetworkHint, PageHeader, StartLinks, TableOfContents],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

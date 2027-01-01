@@ -45,6 +45,9 @@ These are the rules from the style guide that are easiest to miss:
   names.
 - The rules are explained twice: in the README and, for players, in `home/manual` (`/#/how-to-play`). If a rule
   changes, update both.
+- The page `/#/privacy` (`home/privacy-page`) promises that names never leave the devices of the players, and it
+  lists everything the browser stores and every outside service. If you store something new or contact another
+  service, update the page.
 
 ## How it works
 

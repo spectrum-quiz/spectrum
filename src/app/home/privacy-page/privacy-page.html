@@ -1,0 +1,189 @@
+<app-page-header />
+
+<main class="mx-auto w-full max-w-7xl px-5 pt-6 pb-16 sm:px-8 sm:pt-10 lg:px-12">
+  <h1
+    class="max-w-3xl text-5xl leading-[0.98] font-bold tracking-[-0.055em] text-balance sm:text-7xl"
+  >
+    Your game stays in the room
+  </h1>
+  <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+    We do not store any personal data. Your names, buzzes and points only travel between the phones
+    and the host screen. This page explains how that works.
+  </p>
+
+  <ul class="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-3">
+    @for (omission of omissions; track omission.heading) {
+      <li class="flex gap-3.5">
+        <svg class="mt-0.5 size-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle class="fill-success/15" cx="12" cy="12" r="12" />
+          <path
+            class="stroke-success stroke-2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M7 12.5l3.5 3.5L17 9"
+          />
+        </svg>
+        <div>
+          <p class="text-lg font-semibold tracking-tight">{{ omission.heading }}</p>
+          <p class="text-secondary">{{ omission.explanation }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+
+  <section class="pt-16" aria-labelledby="technology-heading">
+    <h2 id="technology-heading" class="text-3xl font-bold tracking-tight">How the app works</h2>
+    <p class="mt-2 text-lg text-muted">
+      Most games send everything to the server of a company. This one does not have such a server.
+    </p>
+    <ol class="mt-6 grid gap-4 lg:grid-cols-3">
+      <li>
+        <app-manual-step [number]="1" heading="The app is loaded" place="From the internet">
+          <svg picture class="w-full max-w-44 fill-none stroke-2" viewBox="0 -3 160 104">
+            <path
+              class="fill-surface stroke-secondary"
+              d="M52 40a14 14 0 0 1 4-27 20 20 0 0 1 38-2 15 15 0 0 1 10 29z"
+            />
+            <path
+              class="stroke-primary"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M80 30v24m-6-6 6 6 6-6"
+            />
+            <rect
+              class="fill-surface stroke-secondary"
+              x="65"
+              y="60"
+              width="30"
+              height="38"
+              rx="6"
+            />
+          </svg>
+          Your browser downloads the app when you open this website. From then on, the whole game
+          runs on your own devices.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="2" heading="The devices meet" place="With a little help">
+          <svg picture class="w-full max-w-44 fill-none stroke-2" viewBox="0 0 160 100">
+            <path
+              class="stroke-primary"
+              stroke-linecap="round"
+              stroke-dasharray="1 6"
+              d="M27 42 68 20M92 20l36 26"
+            />
+            <circle class="fill-surface stroke-secondary" cx="80" cy="16" r="13" />
+            <path class="stroke-primary" stroke-linecap="round" d="M75 12h10M75 16h10M75 20h6" />
+            <rect
+              class="fill-surface stroke-secondary"
+              x="10"
+              y="44"
+              width="30"
+              height="48"
+              rx="6"
+            />
+            <path
+              class="fill-surface stroke-secondary"
+              stroke-linejoin="round"
+              d="M98 50h54v34H98zM113 92h24"
+            />
+          </svg>
+          A free service works like a phone book. It tells your phone where to find the host screen
+          that belongs to your room code.
+        </app-manual-step>
+      </li>
+      <li>
+        <app-manual-step [number]="3" heading="They talk directly" place="From device to device">
+          <svg picture class="w-full max-w-44 fill-none stroke-2" viewBox="0 0 160 100">
+            <path class="stroke-primary" d="M40 56h58" />
+            <circle class="fill-canvas" cx="69" cy="56" r="15" />
+            <rect class="fill-primary" x="60" y="53" width="18" height="13" rx="3" />
+            <path class="stroke-primary" d="M64 53v-4a5 5 0 0 1 10 0v4" />
+            <rect
+              class="fill-surface stroke-secondary"
+              x="10"
+              y="32"
+              width="30"
+              height="48"
+              rx="6"
+            />
+            <path
+              class="fill-surface stroke-secondary"
+              stroke-linejoin="round"
+              d="M98 38h54v34H98zM113 80h24"
+            />
+          </svg>
+          Names, buzzes and points go straight from the phones to the host screen and back. They are
+          encrypted, so nobody can read them on the way.
+        </app-manual-step>
+      </li>
+    </ol>
+  </section>
+
+  <section class="pt-16" aria-labelledby="storage-heading">
+    <h2 id="storage-heading" class="text-3xl font-bold tracking-tight">What is saved, and where</h2>
+    <div class="mt-6 grid gap-4 lg:grid-cols-3">
+      <sp-panel labelledBy="phone-heading">
+        <h3 id="phone-heading" class="text-xl font-semibold tracking-tight">On your phone</h3>
+        <p class="mt-2 leading-relaxed text-secondary">
+          Your browser remembers your name, so that you do not have to type it in again. It also
+          keeps a random number that brings you back to your seat, but only until you close the tab.
+        </p>
+      </sp-panel>
+      <sp-panel labelledBy="host-heading">
+        <h3 id="host-heading" class="text-xl font-semibold tracking-tight">On the host screen</h3>
+        <p class="mt-2 leading-relaxed text-secondary">
+          The browser remembers the names, teams, points and songs, so that the game survives a
+          reload. All of it is gone when you close the tab. Your own songbooks are never uploaded.
+        </p>
+      </sp-panel>
+      <sp-panel variant="highlight" labelledBy="us-heading">
+        <h3 id="us-heading" class="text-xl font-semibold tracking-tight">With us</h3>
+        <p class="mt-2 leading-relaxed text-secondary">
+          <strong class="font-semibold text-foreground">Nothing.</strong> Your names and points
+          never reach us. We cannot lose them, sell them or look at them.
+        </p>
+      </sp-panel>
+    </div>
+  </section>
+
+  <section class="pt-16" aria-labelledby="services-heading">
+    <h2 id="services-heading" class="text-3xl font-bold tracking-tight">Who else takes part</h2>
+    <p class="mt-2 max-w-3xl text-lg text-muted">
+      The app needs a few services from others. They can see your IP address, which is the address
+      of your internet connection, just like every website you visit. They do not get the names in
+      your game.
+    </p>
+    <dl class="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+      @for (service of services; track service.name) {
+        <div>
+          <dt class="text-lg font-semibold tracking-tight">{{ service.name }}</dt>
+          <dd class="mt-1 leading-relaxed text-secondary">
+            {{ service.task }} {{ service.knowledge }}
+            @if (service.policyAddress; as address) {
+              <a
+                class="font-medium whitespace-nowrap text-foreground underline underline-offset-4 hover:text-primary-hover"
+                rel="noreferrer"
+                [href]="address"
+                [attr.aria-label]="'Privacy policy of ' + service.name"
+                >Privacy policy</a
+              >
+            }
+          </dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section class="pt-16" aria-labelledby="questions-heading">
+    <h2 id="questions-heading" class="text-3xl font-bold tracking-tight">Questions</h2>
+    <dl class="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+      @for (entry of questions; track entry.question) {
+        <div>
+          <dt class="text-lg font-semibold tracking-tight">{{ entry.question }}</dt>
+          <dd class="mt-1 leading-relaxed text-secondary">{{ entry.answer }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+</main>
