@@ -1,6 +1,6 @@
 import { computed, signal } from '@angular/core';
-import { Category } from '../songbook/category';
-import { Song, isSameSong } from '../songbook/song';
+import { Category, CategorySection } from '../songbook/category';
+import { Song, isSameSong, withoutRepetitions } from '../songbook/song';
 import { shuffle } from './shuffle';
 
 /**
@@ -14,6 +14,11 @@ export class SongDeck {
    * Name of the category all songs in this deck belong to.
    */
   readonly name: string;
+
+  /**
+   * What the songs in this deck have in common.
+   */
+  readonly section: CategorySection;
 
   /**
    * Songs that have not been played yet. The last one in the list is the top card.
@@ -32,10 +37,8 @@ export class SongDeck {
    */
   constructor(category: Category) {
     this.name = category.name;
-    const songs = category.songs.filter(
-      (song, index, all) => all.findIndex((candidate) => isSameSong(candidate, song)) === index,
-    );
-    this.cards.set(shuffle(songs));
+    this.section = category.section;
+    this.cards.set(shuffle(withoutRepetitions(category.songs)));
   }
 
   /**
@@ -47,16 +50,6 @@ export class SongDeck {
     const song = this.cards().at(-1) ?? null;
     this.cards.update((cards) => cards.slice(0, -1));
     return song;
-  }
-
-  /**
-   * Writes down which songs are left. A new deck built from these notes contains the same cards,
-   * but in another order.
-   *
-   * @returns The category with only those songs that have not been played yet.
-   */
-  takeNotes(): Category {
-    return { name: this.name, songs: this.cards() };
   }
 
   /**

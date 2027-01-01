@@ -1,6 +1,7 @@
 import defaultSongbook from '../../../public/songbooks/default.json';
 import instrumentalSongbook from '../../../public/songbooks/instrumentals.json';
-import { Song, isSameSong } from './song';
+import { sortIntoCategories } from './category';
+import { Song, withoutRepetitions } from './song';
 import { SongbookReader } from './songbook-reader';
 import { SongbookShelf } from './songbook-shelf';
 
@@ -38,12 +39,13 @@ describe('SongbookShelf', () => {
     const original = reader.read(JSON.stringify(defaultSongbook));
     const instrumental = reader.read(JSON.stringify(instrumentalSongbook));
 
-    it('contain the same songs with the same tags, but with other videos', () => {
-      const describeSong = ({ title, artist, year, album, tags }: Song) => ({
+    it('contain the same songs with the same genres and tags, but with other videos', () => {
+      const describeSong = ({ title, artist, year, album, genres, tags }: Song) => ({
         title,
         artist,
         year,
         album,
+        genres,
         tags,
       });
       expect(instrumental.songs.map(describeSong)).toEqual(original.songs.map(describeSong));
@@ -59,9 +61,8 @@ describe('SongbookShelf', () => {
 
     it('contain every song only once', () => {
       for (const { songs } of [original, instrumental]) {
-        const repeated = songs.filter((song, index) =>
-          songs.slice(index + 1).some((other) => isSameSong(song, other)),
-        );
+        const unique = new Set(withoutRepetitions(songs));
+        const repeated = songs.filter((song) => !unique.has(song));
         expect(repeated.map(({ title }) => title)).toEqual([]);
       }
     });

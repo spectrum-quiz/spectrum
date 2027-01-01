@@ -254,8 +254,8 @@ export class Quizmaster {
     this.answerSeconds.set(notes.rules.answerSeconds);
     this.isStealingAllowed.set(notes.rules.isStealingAllowed);
     this.players.restore(notes.players);
-    if (notes.quiz) {
-      const quiz = Quiz.resume(notes.quiz, this.players);
+    if (notes.quiz && notes.songbook) {
+      const quiz = Quiz.resume(notes.quiz, notes.songbook, this.players);
       this.runningQuiz.set(quiz);
       this.interruption.set(quiz.phase() !== 'finished');
     }

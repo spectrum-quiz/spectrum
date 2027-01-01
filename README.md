@@ -79,17 +79,18 @@ To stop early, select **End game** at the top of the host screen. Everybody then
 
 ## The songbooks that come with the app
 
-- **World hits** is the default songbook. It contains 369 songs that almost everybody knows, in 16 categories
-  such as "80s pop", "Festival bangers", "Modern hip hop" or "Film & game music". Many songs belong to
-  several of them. It uses the official videos of the artists, and their official audio where no video can be used.
+- **World hits** is the default songbook. It contains 369 songs that almost everybody knows, from the sixties
+  until today. The players choose between five decades, eight genres such as "Rock & Metal" or "Latin & Reggae",
+  and eight specials such as "Movies & TV" or "One-Hit Wonders". It uses the official videos of the artists. If a
+  video has a long opening scene or stops the music for its story, it uses the official audio instead.
 - **World hits: instrumentals** contains the same songs without the vocals, which makes them much harder to
   recognise. It uses official instrumentals if there are any, and otherwise the most popular ones from other
   people.
 
 YouTube blocks some videos in some countries, and videos can disappear at any time. The app skips them during
 the game. To replace one, change its link in the files in
-[`public/songbooks`](public/songbooks). Both files have to contain the same songs with the same tags in the same
-order, sorted by the year in which they came out. A test checks this.
+[`public/songbooks`](public/songbooks). Both files have to contain the same songs with the same genres and tags in
+the same order, sorted by the year in which they came out. A test checks this.
 
 ## Write your own songbook
 
@@ -109,7 +110,8 @@ seen a JSON file, with a shorter example to download.
       "startAt": "0:03",
       "year": 1985,
       "album": "Hunting High and Low",
-      "tags": ["80s pop", "One-hit wonders"]
+      "genres": ["Pop"],
+      "tags": ["Party Anthems"]
     }
   ]
 }
@@ -122,14 +124,23 @@ seen a JSON file, with a shorter example to download.
 | `songs[].title`      | yes      | Name of the song.                                                              |
 | `songs[].artist`     | yes      | Person or band that performs the song.                                         |
 | `songs[].youtubeUrl` | yes      | Link to the video. All common kinds of YouTube links work.                     |
-| `songs[].tags`       | yes      | List of categories the song belongs to. At least one.                          |
-| `songs[].year`       | no       | Year the song came out. It is shown together with the answer.                  |
+| `songs[].genres`     | yes\*    | List of genres the song belongs to, for example `["Pop", "Disco"]`.            |
+| `songs[].tags`       | yes\*    | List of other categories the song belongs to, for example `["Love Songs"]`.    |
+| `songs[].year`       | no       | Year the song came out. It decides the decade and is shown with the answer.    |
 | `songs[].album`      | no       | Album the song belongs to. It is shown together with the answer.               |
 | `songs[].startAt`    | no       | Where in the video the song starts, for example `"1:05"` to skip a long intro. |
 
-Every tag becomes a category that the players can choose. A song with several tags is part of several
-categories. Write a tag in the same way for all songs that belong together. The categories appear in the order
-in which their tags are used for the first time.
+\* Every song needs at least one genre or one tag. You do not have to use both.
+
+The players can choose from up to three groups of categories:
+
+- **Decades** are made from the years of the songs. They start with the 80s. Songs without a year and older songs
+  only appear in the other groups.
+- **Genres** are made from `genres`, the largest one first.
+- **Specials** are made from `tags`, the largest one first.
+
+A song with several genres or tags is part of several categories. Write a genre or tag in the same way for all
+songs that belong together.
 
 Write `startAt` the way YouTube shows it: minutes and seconds, or `"1:02:30"` with hours. Without it, the
 video plays from the beginning. If you prefer plain seconds, use `"startAtSeconds": 65` instead.

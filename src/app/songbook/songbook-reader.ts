@@ -87,7 +87,7 @@ export class SongbookReader {
       artist: this.readText(entries, 'artist', place),
       youtubeVideoId: this.readVideoId(entries, place),
       startAtSeconds: this.readStart(entries, place),
-      tags: this.readTags(entries, place),
+      ...this.readGenresAndTags(entries, place),
       year: this.readOptionalWholeNumber(entries, 'year', place),
       album: this.readOptionalText(entries, 'album', place),
     };
@@ -230,22 +230,59 @@ export class SongbookReader {
   }
 
   /**
-   * Reads the tags of a song.
+   * Reads to which genres a song belongs and which tags it has. Authors may leave out one of the
+   * two lists, but not both, because the players could never choose the song then.
    *
    * @param entries The group that describes the song.
    * @param place Where the song is located. Used in problem descriptions.
-   * @returns The tags without surrounding spaces. If a tag is repeated, only the first one is kept.
+   * @returns Both lists.
    */
-  private readTags(entries: UncheckedEntries, place: string): readonly string[] {
-    const tags = new Map<string, string>();
-    for (const tag of this.readList(entries, 'tags', place)) {
-      if (typeof tag !== 'string' || !tag.trim()) {
-        this.problems.push(`${place} has a tag that is not a text or that is empty.`);
+  private readGenresAndTags(
+    entries: UncheckedEntries,
+    place: string,
+  ): Pick<Song, 'genres' | 'tags'> {
+    const isEmpty = (value: unknown) =>
+      value === undefined || (Array.isArray(value) && value.length === 0);
+    if (isEmpty(entries['genres']) && isEmpty(entries['tags'])) {
+      this.problems.push(`${place} needs "genres" or "tags", a list with at least one entry.`);
+    }
+    return {
+      genres: this.readOptionalNames(entries, 'genres', place),
+      tags: this.readOptionalNames(entries, 'tags', place),
+    };
+  }
+
+  /**
+   * Reads a list of names that the author is allowed to leave out.
+   *
+   * @param entries The group that contains the entry.
+   * @param key Name of the entry.
+   * @param place Where the group is located. Used in problem descriptions.
+   * @returns The names without surrounding spaces. If a name is repeated, only the first one is
+   *   kept. The list is empty if the entry was left out or is wrong.
+   */
+  private readOptionalNames(
+    entries: UncheckedEntries,
+    key: string,
+    place: string,
+  ): readonly string[] {
+    const value = entries[key] ?? [];
+    if (!Array.isArray(value)) {
+      this.problems.push(`${place} has "${key}" that are not a list in square brackets.`);
+      return [];
+    }
+
+    const names = new Map<string, string>();
+    for (const name of value) {
+      if (typeof name !== 'string' || !name.trim()) {
+        this.problems.push(
+          `${place} has an entry in "${key}" that is not a text or that is empty.`,
+        );
         continue;
       }
-      const key = tag.trim().toLowerCase();
-      tags.set(key, tags.get(key) ?? tag.trim());
+      const spelling = name.trim().toLowerCase();
+      names.set(spelling, names.get(spelling) ?? name.trim());
     }
-    return [...tags.values()];
+    return [...names.values()];
   }
 }

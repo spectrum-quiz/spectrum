@@ -22,7 +22,8 @@ describe('SongbookReader', () => {
     artist: 'a-ha',
     youtubeUrl: 'https://youtu.be/djV11Xbc914',
     year: 1985,
-    tags: ['80s', ' Synth-pop '],
+    genres: ['Pop', ' Synth-pop '],
+    tags: ['One-hit wonders'],
   };
 
   it('reads a complete songbook', () => {
@@ -36,7 +37,8 @@ describe('SongbookReader', () => {
           artist: 'a-ha',
           youtubeVideoId: 'djV11Xbc914',
           startAtSeconds: 0,
-          tags: ['80s', 'Synth-pop'],
+          genres: ['Pop', 'Synth-pop'],
+          tags: ['One-hit wonders'],
           year: 1985,
           album: undefined,
         },
@@ -44,10 +46,16 @@ describe('SongbookReader', () => {
     });
   });
 
-  it('keeps a repeated tag only once', () => {
-    const songs = [{ ...song, tags: ['Pop', '80s', 'pop '] }];
+  it.each(['genres', 'tags'] as const)('keeps repeated %s only once', (key) => {
+    const songs = [{ ...song, [key]: ['Pop', 'Disco', 'pop '] }];
     const songbook = new SongbookReader().read(JSON.stringify({ title: 'Party', songs }));
-    expect(songbook.songs[0].tags).toEqual(['Pop', '80s']);
+    expect(songbook.songs[0][key]).toEqual(['Pop', 'Disco']);
+  });
+
+  it.each(['genres', 'tags'] as const)('accepts a song without %s', (key) => {
+    const songs = [{ ...song, [key]: undefined }];
+    const songbook = new SongbookReader().read(JSON.stringify({ title: 'Party', songs }));
+    expect(songbook.songs[0][key]).toEqual([]);
   });
 
   it.each([
@@ -77,8 +85,9 @@ describe('SongbookReader', () => {
     const problems = findProblems({
       songs: [
         { ...song, artist: '', year: '1985' },
-        { ...song, youtubeUrl: 'https://example.com', tags: ['80s', ' ', 90] },
-        { ...song, tags: [] },
+        { ...song, youtubeUrl: 'https://example.com', tags: ['Party', ' ', 90] },
+        { ...song, genres: [], tags: undefined },
+        { ...song, genres: 'Pop' },
         'not a song',
       ],
     });
@@ -88,14 +97,15 @@ describe('SongbookReader', () => {
       'Song 1 needs "artist", a text that is not empty.',
       'Song 1 has a "year" that is not a whole number of zero or more.',
       'Song 2 has a "youtubeUrl" that is not a link to a YouTube video.',
-      'Song 2 has a tag that is not a text or that is empty.',
-      'Song 2 has a tag that is not a text or that is empty.',
-      'Song 3 needs "tags", a list with at least one entry.',
-      'Song 4 must be an object in curly brackets.',
-      'Song 4 needs "title", a text that is not empty.',
-      'Song 4 needs "artist", a text that is not empty.',
-      'Song 4 needs "youtubeUrl", a text that is not empty.',
-      'Song 4 needs "tags", a list with at least one entry.',
+      'Song 2 has an entry in "tags" that is not a text or that is empty.',
+      'Song 2 has an entry in "tags" that is not a text or that is empty.',
+      'Song 3 needs "genres" or "tags", a list with at least one entry.',
+      'Song 4 has "genres" that are not a list in square brackets.',
+      'Song 5 must be an object in curly brackets.',
+      'Song 5 needs "title", a text that is not empty.',
+      'Song 5 needs "artist", a text that is not empty.',
+      'Song 5 needs "youtubeUrl", a text that is not empty.',
+      'Song 5 needs "genres" or "tags", a list with at least one entry.',
     ]);
   });
 

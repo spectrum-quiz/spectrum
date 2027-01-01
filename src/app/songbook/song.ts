@@ -26,9 +26,14 @@ export interface Song {
   readonly startAtSeconds: number;
 
   /**
-   * Short descriptions of the song, for example "80s pop" and "One-hit wonders". Every tag is
-   * the name of a category the song belongs to. There is always at least one, and none of them is
-   * repeated.
+   * The styles of music the song belongs to, for example "Pop" and "Disco". None of them is
+   * repeated. The list is only empty if the song has {@link tags}.
+   */
+  readonly genres: readonly string[];
+
+  /**
+   * Everything else that connects the song with others, for example "Movies & TV" or "Party
+   * Anthems". None of the tags is repeated. The list is only empty if the song has {@link genres}.
    */
   readonly tags: readonly string[];
 
@@ -54,6 +59,33 @@ export interface Song {
  *   no difference.
  */
 export function isSameSong(one: Song, other: Song): boolean {
-  const describe = ({ title, artist }: Song) => `${title}\n${artist}`.toLowerCase();
   return one.youtubeVideoId === other.youtubeVideoId || describe(one) === describe(other);
+}
+
+/**
+ * Leaves out songs that are already in the list, so that every song is only there once.
+ *
+ * @param songs Any songs, for example those of a category.
+ * @returns The songs in the same order. {@link isSameSong} says which ones count as the same. If a
+ *   song is repeated, the first entry stays.
+ */
+export function withoutRepetitions(songs: readonly Song[]): readonly Song[] {
+  const videoIds = new Set<string>();
+  const descriptions = new Set<string>();
+  return songs.filter((song) => {
+    const isKnown = videoIds.has(song.youtubeVideoId) || descriptions.has(describe(song));
+    videoIds.add(song.youtubeVideoId);
+    descriptions.add(describe(song));
+    return !isKnown;
+  });
+}
+
+/**
+ * Names a song in such a way that the same song always gets the same name.
+ *
+ * @param song The song to name.
+ * @returns Title and artist in small letters.
+ */
+function describe({ title, artist }: Song): string {
+  return `${title}\n${artist}`.toLowerCase();
 }

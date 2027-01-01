@@ -1,12 +1,12 @@
 <ul
-  class="flex flex-wrap justify-center"
-  [class]="isCrowded() ? 'gap-2.5 @xl:gap-3' : 'gap-3 @xl:gap-4'"
+  [class]="compact() ? 'grid auto-rows-fr gap-2' : 'flex flex-wrap justify-center gap-3 @xl:gap-4'"
+  [style.grid-template-columns]="columns()"
 >
   @for (choice of choices(); track choice.id; let index = $index) {
     <li
       class="animate-rise"
-      [class]="boxWidth()"
-      [style.animation-delay.ms]="index * (isCrowded() ? 30 : 60)"
+      [class]="compact() ? '' : 'w-full @xl:w-[calc(50%-0.5rem)] @4xl:w-[calc(33.333%-0.75rem)]'"
+      [style.animation-delay.ms]="index * (compact() ? 30 : 60)"
     >
       @if (displayOnly()) {
         <div
@@ -46,22 +46,18 @@
   <span
     class="flex w-full min-w-0 text-start"
     [class]="
-      isCrowded()
-        ? 'flex-col gap-0.5'
-        : stacked()
-          ? 'flex-col gap-1'
-          : 'items-center justify-between gap-4'
+      compact() ? 'flex-col' : stacked() ? 'flex-col gap-1' : 'items-center justify-between gap-4'
     "
   >
     <span
       class="min-w-0 leading-tight font-semibold wrap-break-word"
-      [class]="isCrowded() ? 'text-base @3xl:text-lg' : 'text-lg @4xl:text-2xl'"
+      [class]="compact() ? 'text-base' : 'text-lg @4xl:text-2xl'"
     >
       {{ choice.label }}
     </span>
     <span
       class="text-sm text-muted"
-      [class]="stacked() || isCrowded() ? 'wrap-break-word' : 'shrink-0'"
+      [class]="stacked() || compact() ? 'wrap-break-word' : 'shrink-0'"
     >
       {{ choice.detail }}
     </span>

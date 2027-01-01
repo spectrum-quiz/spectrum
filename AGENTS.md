@@ -41,7 +41,7 @@ These are the rules from the style guide that are easiest to miss:
   `player`. `host` and `player` never use each other. What both need goes into `room`, `quiz` or `ui`.
 - New building blocks in `ui` are also added to the showcase (`/#/showcase`).
 - Nobody should have to scroll on the host screen during a game. The text size in `styles.css` depends on the
-  height of the window, so every step has to fit into a height of 42.5rem. Try it with 16 categories and long
+  height of the window, so every step has to fit into a height of 42.5rem. Try it with the default songbook and long
   names.
 - The rules are explained twice: in the README and, for players, in `home/manual` (`/#/how-to-play`). If a rule
   changes, update both. The same applies to the format of songbooks, which players find in
@@ -69,6 +69,11 @@ something new, extend `GameSnapshot` and `Quizmaster.snapshot`.
 **The quiz is a state machine.** Its steps are explained at `QuizPhase`. Every method ignores calls that do not
 fit the current step, because several people act at the same time. `Stage` follows the quiz and operates the
 `Jukebox`. The buzzers open only after YouTube reports that the music really plays (`cueing` → `listening`).
+
+**Categories are not written down anywhere.** `sortIntoCategories` (`songbook/category.ts`) makes them from the
+songs: the year decides the decade, `genres` become the genres and `tags` the specials. Every category belongs to
+one of these three `CategorySection`s. Names are unique across all of them, because phones choose a category by its
+name. A song is usually part of several categories, so `Quiz` remembers the videos that have been played.
 
 **Somebody can steal the answer.** `Quiz.possibleThieves` says who may do that right now. It is always empty if the
 host has switched stealing off (`HouseRules.isStealingAllowed`). `Quiz.answers` contains up to two answers per song,
@@ -99,10 +104,10 @@ to survive this, extend `takeNotes` and `restore` (or `resume`) of the class tha
 
 - Never send the current song to the phones before the answer is revealed. Players could look it up in the
   data their phone receives.
-- `public/songbooks/default.json` and `instrumentals.json` contain the same songs with the same tags in the same
-  order, sorted by year, only with other videos. If you change one, change the other too. Before you add a
-  video, play it embedded on another website, because many videos may only be watched on YouTube itself or
-  not in every country.
+- `public/songbooks/default.json` and `instrumentals.json` contain the same songs with the same genres and tags in
+  the same order, sorted by year, only with other videos. If you change one, change the other too. Prefer the
+  channels of the artists and their labels. Before you add a video, play it embedded on another website, because
+  many videos may only be watched on YouTube itself or not in every country.
 - The jukebox has to stay on the page during the whole game. Hide it instead of removing it.
 - The app must work under any path. Use relative addresses and keep the hash routing (`/#/join`).
 - The code is compiled for ES2022. Newer methods such as `toSorted` do not exist for TypeScript.

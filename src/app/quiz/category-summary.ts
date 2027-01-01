@@ -1,3 +1,5 @@
+import { CategorySection } from '../songbook/category';
+
 /**
  * The few facts about a category that are needed to offer it as a choice.
  */
@@ -6,6 +8,11 @@ export interface CategorySummary {
    * Name to show on the screen. It also identifies the category, because names are unique.
    */
   readonly name: string;
+
+  /**
+   * What the songs have in common. Categories of the same section are displayed together.
+   */
+  readonly section: CategorySection;
 
   /**
    * Number of songs that have not been played yet.

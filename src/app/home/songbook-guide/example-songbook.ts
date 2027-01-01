@@ -12,7 +12,8 @@ export const exampleSongbook = `{
       "startAt": "0:03",
       "year": 1985,
       "album": "Hunting High and Low",
-      "tags": ["80s pop", "Sing along"]
+      "genres": ["Pop"],
+      "tags": ["Sing along"]
     },
     {
       "title": "Billie Jean",
@@ -21,13 +22,14 @@ export const exampleSongbook = `{
       "startAt": "0:01",
       "year": 1982,
       "album": "Thriller",
-      "tags": ["80s pop", "Dance floor"]
+      "genres": ["Pop", "Soul & Funk"],
+      "tags": ["Dance floor"]
     },
     {
       "title": "Bohemian Rhapsody",
       "artist": "Queen",
       "youtubeUrl": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
-      "tags": ["Sing along"]
+      "genres": ["Rock"]
     }
   ]
 }

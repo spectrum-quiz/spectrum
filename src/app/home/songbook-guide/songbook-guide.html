@@ -49,7 +49,7 @@
               artist <span class="h-2 flex-1 rounded-full bg-control"></span>
             </span>
             <span class="flex items-center gap-2">
-              tags <span class="h-2 flex-1 rounded-full bg-control"></span>
+              genres <span class="h-2 flex-1 rounded-full bg-control"></span>
             </span>
           </div>
           Open the file with a simple editor such as Notepad or TextEdit, not with Word. Copy a
@@ -93,12 +93,13 @@
       <div>
         <h3 class="text-xl font-semibold tracking-tight">This is what the players see</h3>
         <p class="mt-2 mb-5 leading-relaxed text-secondary">
-          Every tag becomes a category. “Take On Me” has two tags, so it can appear in two
-          categories. Always write a tag in the same way, otherwise you get another category.
+          The year, every genre and every tag become a category. “Take On Me” can therefore appear
+          in three of them. Always write a genre or tag in the same way, otherwise you get another
+          category.
         </p>
         <app-category-picker displayOnly [categories]="categories" />
         <p class="mt-5 leading-relaxed text-secondary">
-          The last song shows how short it can be: title, artist, link and tags are enough.
+          The last song shows how short it can be: title, artist, link and genres are enough.
         </p>
       </div>
     </div>

@@ -172,6 +172,16 @@ export class Showcase {
   ];
 
   /**
+   * The boxes in the sample list of small choices.
+   */
+  protected readonly categories = [
+    { id: 'pop', label: 'Pop', detail: '120 songs', isAvailable: true },
+    { id: 'rock', label: 'Rock & Metal', detail: '85 songs', isAvailable: true },
+    { id: 'dance', label: 'Dance & Electronic', detail: '90 songs', isAvailable: true },
+    { id: 'disco', label: 'Disco', detail: 'Already played', isAvailable: false },
+  ];
+
+  /**
    * All difficulties that can be selected.
    */
   protected readonly difficulties = ['Easy', 'Standard', 'Hard'];

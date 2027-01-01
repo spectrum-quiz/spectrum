@@ -45,7 +45,8 @@ export const songEntries: readonly SongEntry[] = [
   },
   {
     sample: '"year": 1985',
-    explanation: 'When the song came out. It is displayed together with the answer.',
+    explanation:
+      'When the song came out. It puts the song into the right decade and is displayed together with the answer.',
     isRequired: false,
   },
   {
@@ -54,8 +55,14 @@ export const songEntries: readonly SongEntry[] = [
     isRequired: false,
   },
   {
-    sample: '"tags": ["80s pop", "Sing along"]',
-    explanation: 'The categories in which the song can appear. One is enough.',
+    sample: '"genres": ["Pop", "Soul & Funk"]',
+    explanation: 'The styles of music the song belongs to. One is enough.',
     isRequired: true,
+  },
+  {
+    sample: '"tags": ["Sing along"]',
+    explanation:
+      'Whatever else connects your songs. They appear under “Specials”. A song with tags needs no genres.',
+    isRequired: false,
   },
 ];

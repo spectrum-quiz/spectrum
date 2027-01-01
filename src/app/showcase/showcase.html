@@ -246,6 +246,8 @@
       [selectedId]="selectedTeam()"
       (chosen)="selectedTeam.set($event)"
     />
+    <p class="mt-5 text-sm text-muted">As small as possible</p>
+    <sp-choice-list compact class="mt-2" [choices]="categories" />
   </section>
 
   <section class="mt-8 sm:mt-10" aria-labelledby="ranking-heading">

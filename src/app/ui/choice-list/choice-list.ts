@@ -2,12 +2,6 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, booleanAttribute, computed, input, output } from '@angular/core';
 
 /**
- * The largest number of choices that are displayed as large boxes. If there are more, the boxes are
- * smaller, so that people do not have to scroll as much.
- */
-const largestRoomyCount = 9;
-
-/**
  * One of several things people can choose from.
  */
 export interface Choice {
@@ -34,8 +28,7 @@ export interface Choice {
 
 /**
  * Shows several choices as large boxes that are easy to hit with a finger. The number of boxes in a
- * row depends on the space the list is given, not on the size of the screen. Many choices are
- * displayed in smaller boxes.
+ * row depends on the space the list is given, not on the size of the screen.
  */
 @Component({
   selector: 'sp-choice-list',
@@ -67,28 +60,37 @@ export class ChoiceList {
   readonly stacked = input(false, { transform: booleanAttribute });
 
   /**
+   * Whether the boxes are as small as possible, which suits many choices with short names.
+   */
+  readonly compact = input(false, { transform: booleanAttribute });
+
+  /**
    * Hands over the `id` of the choice somebody has selected.
    */
   readonly chosen = output<string>();
 
   /**
-   * Whether there are so many choices that the boxes have to be smaller.
+   * The width of a compact box in the CSS unit `rem`. The longest word of all labels decides, so
+   * that no word has to be broken.
    */
-  protected readonly isCrowded = computed(() => this.choices().length > largestRoomyCount);
+  private readonly smallestWidth = computed(() => {
+    const words = this.choices().flatMap(({ label }) => label.split(' '));
+    const longestWord = Math.max(0, ...words.map((word) => word.length));
+    return Math.max(7, 1.5 + longestWord * 0.55);
+  });
 
   /**
-   * CSS classes for the width of a box, which decides how many of them fit into a row.
+   * How many boxes are next to each other, as a CSS value. Compact lists have as many columns as
+   * fit. Otherwise, the classes of the boxes decide.
    */
-  protected readonly boxWidth = computed(() =>
-    this.isCrowded()
-      ? 'w-[calc(50%-0.3125rem)] @xl:w-[calc(33.333%-0.5rem)] @min-[39rem]:w-[calc(25%-0.5625rem)]'
-      : 'w-full @xl:w-[calc(50%-0.5rem)] @4xl:w-[calc(33.333%-0.75rem)]',
+  protected readonly columns = computed(() =>
+    this.compact() ? `repeat(auto-fill, minmax(min(100%, ${this.smallestWidth()}rem), 1fr))` : null,
   );
 
   /**
    * CSS classes for the height of a box and the space around its text.
    */
   protected readonly boxSize = computed(() =>
-    this.isCrowded() ? 'min-h-16 px-3.5 py-2' : 'min-h-18 px-5 py-4 @4xl:min-h-28',
+    this.compact() ? 'min-h-15 px-3 py-1.5' : 'min-h-18 px-5 py-4 @4xl:min-h-28',
   );
 }

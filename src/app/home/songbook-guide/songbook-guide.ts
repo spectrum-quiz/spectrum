@@ -44,7 +44,12 @@ export class SongbookGuide {
    */
   protected readonly categories: readonly CategorySummary[] = sortIntoCategories(
     new SongbookReader().read(exampleSongbook).songs,
-  ).map(({ name, songs }) => ({ name, songsLeft: songs.length, isAvailable: true }));
+  ).map(({ name, section, songs }) => ({
+    name,
+    section,
+    songsLeft: songs.length,
+    isAvailable: true,
+  }));
 
   /**
    * The lines that describe a song, with their explanations.

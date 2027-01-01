@@ -1,31 +1,31 @@
 import { Song } from '../songbook/song';
+import { Songbook } from '../songbook/songbook';
 import { PlayerCircle } from './player-circle';
 import { Quiz, secondsBeforeStealing } from './quiz';
 
 describe('Quiz', () => {
   const answerSeconds = 15;
+  const songbook: Songbook = {
+    title: 'Party',
+    songs: [createSong('A', 'Rock'), createSong('B', 'Rock'), createSong('C', 'Pop')],
+  };
   let players: PlayerCircle;
   let quiz: Quiz;
 
   /**
-   * Starts a game with three songs in two categories.
+   * Starts a game with the songs of the {@link songbook}.
    */
   function createQuiz(songsPerCategory: number, rounds = 50, isStealingAllowed = true): Quiz {
-    return Quiz.start(
-      {
-        title: 'Party',
-        songs: [createSong('A', 'Rock'), createSong('B', 'Rock'), createSong('C', 'Pop')],
-      },
-      players,
-      { rounds, songsPerCategory, answerSeconds, isStealingAllowed },
-    );
+    const rules = { rounds, songsPerCategory, answerSeconds, isStealingAllowed };
+    return Quiz.start(songbook, players, rules);
   }
 
   /**
-   * Creates a song that differs from others only by its title and tags.
+   * Creates a song that differs from others only by its title and genres.
    */
-  function createSong(title: string, ...tags: string[]): Song {
-    return { title, artist: 'Artist', youtubeVideoId: `video-${title}`, startAtSeconds: 0, tags };
+  function createSong(title: string, ...genres: string[]): Song {
+    const youtubeVideoId = `video-${title}`;
+    return { title, artist: 'Artist', youtubeVideoId, startAtSeconds: 0, genres, tags: [] };
   }
 
   beforeEach(() => {
@@ -466,7 +466,7 @@ describe('Quiz', () => {
     function interrupt(): Song | null {
       const notes = quiz.takeNotes();
       quiz.stop();
-      quiz = Quiz.resume(structuredClone(notes), players);
+      quiz = Quiz.resume(structuredClone(notes), songbook, players);
       return notes.song;
     }
 
@@ -478,8 +478,8 @@ describe('Quiz', () => {
       expect(quiz.roundCount).toBe(3);
       expect(quiz.currentPlayer()?.name()).toBe('Ben');
       expect(quiz.categories()).toEqual([
-        { name: 'Rock', songsLeft: 1, isAvailable: false },
-        { name: 'Pop', songsLeft: 1, isAvailable: true },
+        { name: 'Rock', section: 'genres', songsLeft: 1, isAvailable: false },
+        { name: 'Pop', section: 'genres', songsLeft: 1, isAvailable: true },
       ]);
     });
 

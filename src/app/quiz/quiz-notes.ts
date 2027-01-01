@@ -1,4 +1,3 @@
-import { Category } from '../songbook/category';
 import { Song } from '../songbook/song';
 import { AnswerNotes } from './answer-notes';
 import { HouseRules } from './house-rules';
@@ -26,9 +25,10 @@ export interface QuizNotes {
   readonly completedRounds: number;
 
   /**
-   * All categories, but only with those songs that have not been played yet.
+   * The video ids of all songs that have already been played. Everything else about the songs is in
+   * the songbook, which is written down separately.
    */
-  readonly decks: readonly Category[];
+  readonly playedVideoIds: readonly string[];
 
   /**
    * Names of the categories that cannot be chosen again before all others have been chosen, too.

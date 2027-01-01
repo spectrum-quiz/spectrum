@@ -20,7 +20,7 @@ describe('Quizmaster', () => {
     vi.useFakeTimers();
     latestNotes = null;
     loadPage();
-    const song = { artist: 'Artist', startAtSeconds: 0, tags: ['Rock'] };
+    const song = { artist: 'Artist', startAtSeconds: 0, genres: ['Rock'], tags: [] };
     const songs = [
       { ...song, title: 'Song One', youtubeVideoId: 'video-1' },
       { ...song, title: 'Song Two', youtubeVideoId: 'video-2' },

@@ -1,5 +1,20 @@
-<sp-choice-list
-  [choices]="choices()"
-  [displayOnly]="displayOnly()"
-  (chosen)="chosen.emit($event)"
-/>
+<div [class]="layout()">
+  @for (group of groups(); track group.section) {
+    <section [attr.aria-label]="group.heading">
+      @if (groups().length > 1) {
+        <p
+          class="mb-2 text-start text-sm font-semibold tracking-wide text-secondary uppercase"
+          aria-hidden="true"
+        >
+          {{ group.heading }}
+        </p>
+      }
+      <sp-choice-list
+        [choices]="group.choices"
+        [compact]="isCompact()"
+        [displayOnly]="displayOnly()"
+        (chosen)="chosen.emit($event)"
+      />
+    </section>
+  }
+</div>

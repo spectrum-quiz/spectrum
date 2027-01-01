@@ -81,6 +81,11 @@ export class Quiz {
   private readonly chosenDecks = signal<readonly SongDeck[]>([]);
 
   /**
+   * The video ids of all songs that have already been played, including the current one.
+   */
+  private readonly playedVideoIds = signal<readonly string[]>([]);
+
+  /**
    * The categories that can be chosen next: those that still have songs and have not been chosen
    * yet. If there are none, all categories with songs can be chosen once more.
    */
@@ -222,6 +227,7 @@ export class Quiz {
   readonly categories = computed<readonly CategorySummary[]>(() =>
     this.decks.map((deck) => ({
       name: deck.name,
+      section: deck.section,
       songsLeft: deck.songsLeft(),
       isAvailable: this.availableDecks().includes(deck),
     })),
@@ -279,15 +285,20 @@ export class Quiz {
    * same song is played again from its start and everybody may press the buzzer again.
    *
    * @param notes What was written down before the interruption.
+   * @param songbook The songs the game was started with.
    * @param players The people who take part. Their turns must already be restored.
    * @returns The game.
    */
-  static resume(notes: QuizNotes, players: PlayerCircle): Quiz {
-    const decks = notes.decks.map((deck) => new SongDeck(deck));
+  static resume(notes: QuizNotes, songbook: Songbook, players: PlayerCircle): Quiz {
+    const decks = sortIntoCategories(songbook.songs).map((category) => new SongDeck(category));
+    songbook.songs
+      .filter(({ youtubeVideoId }) => notes.playedVideoIds.includes(youtubeVideoId))
+      .forEach((song) => decks.forEach((deck) => deck.remove(song)));
     const quiz = new Quiz(decks, players, notes.rules, notes.roundCount);
     quiz.completedRounds.set(notes.completedRounds);
     quiz.drawnFrom.set(decks.find((deck) => deck.name === notes.categoryName) ?? null);
     quiz.chosenDecks.set(decks.filter((deck) => notes.chosenCategories.includes(deck.name)));
+    quiz.playedVideoIds.set(notes.playedVideoIds);
     quiz.drawnSong.set(notes.song);
     quiz.currentSongNumber.set(notes.songNumber);
 
@@ -314,7 +325,7 @@ export class Quiz {
       rules: this.rules,
       roundCount: this.roundCount,
       completedRounds: this.completedRounds(),
-      decks: this.decks.map((deck) => deck.takeNotes()),
+      playedVideoIds: this.playedVideoIds(),
       chosenCategories: this.chosenDecks().map((deck) => deck.name),
       phase: this.phase(),
       song: this.song(),
@@ -510,6 +521,7 @@ export class Quiz {
     const song = deck.draw();
     if (song) {
       this.decks.forEach((otherDeck) => otherDeck.remove(song));
+      this.playedVideoIds.update((ids) => [...ids, song.youtubeVideoId]);
     }
     this.drawnSong.set(song);
     this.givenAnswers.set([]);

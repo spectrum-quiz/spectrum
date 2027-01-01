@@ -27,8 +27,8 @@ describe('Handset', () => {
       secondsLeft: 0,
       answerSeconds: 10,
       categories: [
-        { name: 'Rock', songsLeft: 2, isAvailable: true },
-        { name: 'Pop', songsLeft: 0, isAvailable: false },
+        { name: 'Rock', section: 'genres', songsLeft: 2, isAvailable: true },
+        { name: 'Pop', section: 'genres', songsLeft: 0, isAvailable: false },
       ],
       nextStep: 'category',
       revealedSong: null,

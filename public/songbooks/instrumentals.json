@@ -7,7 +7,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=mNokby-rzvw",
       "year": 1974,
       "album": "Wovoka",
-      "tags": ["Disco & funk", "Film & game music"]
+      "genres": ["Soul & Funk", "Rock & Metal"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "Bohemian Rhapsody",
@@ -16,7 +17,8 @@
       "startAt": "0:02",
       "year": 1975,
       "album": "A Night at the Opera",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "Dancing Queen",
@@ -24,7 +26,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=WC186ssNNWw",
       "year": 1976,
       "album": "Arrival",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco", "Pop"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "Stayin' Alive",
@@ -32,7 +35,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=bFfAVaUtPHI",
       "year": 1977,
       "album": "Saturday Night Fever",
-      "tags": ["Disco & funk", "Film & game music"]
+      "genres": ["Disco"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "Baby Come Back",
@@ -41,7 +45,8 @@
       "startAt": "0:06",
       "year": 1977,
       "album": "Player",
-      "tags": ["Disco & funk"]
+      "genres": ["Rock & Metal", "Soul & Funk"],
+      "tags": ["Break-Up Songs", "One-Hit Wonders"]
     },
     {
       "title": "Heart of Glass",
@@ -49,7 +54,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=7LvvTxae1k4",
       "year": 1978,
       "album": "Parallel Lines",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco", "Pop"]
     },
     {
       "title": "Rasputin",
@@ -57,7 +62,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=kJPJT276ksE",
       "year": 1978,
       "album": "Nightflight to Venus",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Le Freak",
@@ -65,7 +71,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=sKB6igsD5vA",
       "year": 1978,
       "album": "C'est Chic",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco", "Soul & Funk"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "September",
@@ -73,7 +80,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=a7Zle7sdTTs",
       "year": 1978,
       "album": "The Best of Earth, Wind & Fire, Vol. 1",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco", "Soul & Funk"],
+      "tags": ["Party Anthems", "Summer Hits"]
     },
     {
       "title": "I Will Survive",
@@ -81,7 +89,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=CrBk_xXQi_8",
       "year": 1978,
       "album": "Love Tracks",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco"],
+      "tags": ["Break-Up Songs", "Power Anthems"]
     },
     {
       "title": "Y.M.C.A.",
@@ -90,7 +99,8 @@
       "startAt": "0:01",
       "year": 1978,
       "album": "Cruisin'",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco"],
+      "tags": ["Party Anthems", "Boy & Girl Bands"]
     },
     {
       "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
@@ -99,7 +109,8 @@
       "startAt": "0:01",
       "year": 1979,
       "album": "Greatest Hits Vol. 2",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco", "Pop"],
+      "tags": ["Movies & TV", "Party Anthems"]
     },
     {
       "title": "Highway to Hell",
@@ -108,7 +119,8 @@
       "startAt": "0:01",
       "year": 1979,
       "album": "Highway to Hell",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems", "Movies & TV"]
     },
     {
       "title": "I Was Made for Lovin' You",
@@ -116,7 +128,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=h3KTDfW5Mi4",
       "year": 1979,
       "album": "Dynasty",
-      "tags": ["Disco & funk", "Rock classics"]
+      "genres": ["Rock & Metal", "Disco"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Don't Stop 'Til You Get Enough",
@@ -124,7 +137,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=YRbIgcRpB2Y",
       "year": 1979,
       "album": "Off the Wall",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco", "Soul & Funk"]
     },
     {
       "title": "Don't Stop Me Now",
@@ -132,7 +145,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=B7k8MNBOpFE",
       "year": 1979,
       "album": "Jazz",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems", "Movies & TV"]
     },
     {
       "title": "Celebration",
@@ -141,7 +155,8 @@
       "startAt": "0:01",
       "year": 1980,
       "album": "Celebrate!",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco", "Soul & Funk"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Just Can't Get Enough",
@@ -149,7 +164,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=4OAUOfh98Po",
       "year": 1981,
       "album": "Speak & Spell",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Let's Groove",
@@ -157,7 +173,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=-0w30UJ1rJA",
       "year": 1981,
       "album": "Raise!",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco", "Soul & Funk"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Tainted Love",
@@ -165,7 +182,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=kt3B9kcmPdc",
       "year": 1981,
       "album": "Non-Stop Erotic Cabaret",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Break-Up Songs", "One-Hit Wonders"]
     },
     {
       "title": "Don't You Want Me",
@@ -174,7 +192,8 @@
       "startAt": "0:01",
       "year": 1981,
       "album": "Dare",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Give It Up",
@@ -182,7 +201,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=cVzivpF2f24",
       "year": 1982,
       "album": "All in a Night's Work",
-      "tags": ["Disco & funk"]
+      "genres": ["Disco", "Soul & Funk"]
     },
     {
       "title": "Beat It",
@@ -190,7 +209,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=8n2l9nuDmTQ",
       "year": 1982,
       "album": "Thriller",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Rock & Metal"]
     },
     {
       "title": "Billie Jean",
@@ -198,7 +217,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=73Jw7SmZsFY",
       "year": 1982,
       "album": "Thriller",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Soul & Funk"]
     },
     {
       "title": "Eye of the Tiger",
@@ -207,7 +226,8 @@
       "startAt": "0:01",
       "year": 1982,
       "album": "Eye of the Tiger",
-      "tags": ["Rock classics", "Film & game music"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems", "Movies & TV"]
     },
     {
       "title": "Africa",
@@ -215,7 +235,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=vQot4cVBLo8",
       "year": 1982,
       "album": "Toto IV",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Rock & Metal"]
     },
     {
       "title": "Total Eclipse of the Heart",
@@ -223,7 +243,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=MKR46nK2thI",
       "year": 1983,
       "album": "Faster Than the Speed of Night",
-      "tags": ["80s pop", "Singer-songwriters & ballads"]
+      "genres": ["Pop", "Rock & Metal"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Girls Just Want to Have Fun",
@@ -231,7 +252,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=WVDpUcPAVoM",
       "year": 1983,
       "album": "She's So Unusual",
-      "tags": ["80s pop"]
+      "genres": ["Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Sweet Dreams (Are Made of This)",
@@ -239,7 +261,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=oDs2hI057T4",
       "year": 1983,
       "album": "Sweet Dreams (Are Made of This)",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "All Night Long (All Night)",
@@ -247,7 +269,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=DwyQ2F41p_Q",
       "year": 1983,
       "album": "Can't Slow Down",
-      "tags": ["Disco & funk", "80s pop"]
+      "genres": ["Pop", "Latin & Reggae"],
+      "tags": ["Party Anthems", "Summer Hits"]
     },
     {
       "title": "99 Luftballons",
@@ -255,7 +278,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=JEGc1idwhME",
       "year": 1983,
       "album": "Nena",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Rock & Metal"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "Jump",
@@ -264,7 +288,8 @@
       "startAt": "0:01",
       "year": 1983,
       "album": "1984",
-      "tags": ["80s pop", "Rock classics"]
+      "genres": ["Rock & Metal", "Pop"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "Big in Japan",
@@ -272,7 +297,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=T3Cs-XsPCk4",
       "year": 1984,
       "album": "Forever Young",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "Careless Whisper",
@@ -280,7 +305,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=IxJx124O8zE",
       "year": 1984,
       "album": "Make It Big",
-      "tags": ["80s pop", "Singer-songwriters & ballads"]
+      "genres": ["Pop", "Soul & Funk"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "You're My Heart, You're My Soul",
@@ -288,7 +314,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=dXP-2rE6Fb8",
       "year": 1984,
       "album": "The 1st Album",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Ghostbusters",
@@ -296,7 +323,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=6-R0DV2z5DE",
       "year": 1984,
       "album": "Ghostbusters",
-      "tags": ["80s pop", "Film & game music"]
+      "genres": ["Pop"],
+      "tags": ["Movies & TV", "One-Hit Wonders"]
     },
     {
       "title": "Rock You Like a Hurricane",
@@ -304,7 +332,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ihH-IFojY8Q",
       "year": 1984,
       "album": "Love at First Sting",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Wake Me Up Before You Go-Go",
@@ -312,7 +341,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=hkiGXJ8dQ_Y",
       "year": 1984,
       "album": "Make It Big",
-      "tags": ["80s pop"]
+      "genres": ["Pop"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "Take On Me",
@@ -320,7 +350,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=o31YfuAYowA",
       "year": 1985,
       "album": "Hunting High and Low",
-      "tags": ["80s pop"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs", "One-Hit Wonders"]
     },
     {
       "title": "Everybody Wants to Rule the World",
@@ -328,7 +359,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=D9Oy_DeIvjc",
       "year": 1985,
       "album": "Songs from the Big Chair",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Rock & Metal"]
     },
     {
       "title": "Livin' on a Prayer",
@@ -337,7 +368,8 @@
       "startAt": "0:03",
       "year": 1986,
       "album": "Slippery When Wet",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "The Final Countdown",
@@ -345,7 +377,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=OFOv1FiZoWI",
       "year": 1986,
       "album": "The Final Countdown",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Sweet Child O' Mine",
@@ -354,7 +387,8 @@
       "startAt": "0:01",
       "year": 1987,
       "album": "Appetite for Destruction",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Smooth Criminal",
@@ -362,7 +396,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ud8xTLJYMlk",
       "year": 1987,
       "album": "Bad",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Soul & Funk"]
     },
     {
       "title": "It's a Sin",
@@ -370,7 +404,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=y22az0oNmhg",
       "year": 1987,
       "album": "Actually",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "Never Gonna Give You Up",
@@ -378,7 +412,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=0k7BvzQRrOI",
       "year": 1987,
       "album": "Whenever You Need Somebody",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "I Wanna Dance with Somebody (Who Loves Me)",
@@ -386,7 +421,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=zPp9ZzXHGBs",
       "year": 1987,
       "album": "Whitney",
-      "tags": ["80s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Like a Prayer",
@@ -395,7 +431,7 @@
       "startAt": "0:02",
       "year": 1989,
       "album": "Like a Prayer",
-      "tags": ["80s pop"]
+      "genres": ["Pop"]
     },
     {
       "title": "The Best",
@@ -403,7 +439,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Q2WlV2YkJd0",
       "year": 1989,
       "album": "Foreign Affair",
-      "tags": ["80s pop", "Rock classics"]
+      "genres": ["Pop", "Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Thunderstruck",
@@ -411,7 +448,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=mi0gw3iG1rE",
       "year": 1990,
       "album": "The Razors Edge",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "U Can't Touch This",
@@ -419,7 +457,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=CmFAhTm19r4",
       "year": 1990,
       "album": "Please Hammer, Don't Hurt 'Em",
-      "tags": ["Disco & funk"]
+      "genres": ["Hip-Hop & RnB", "Soul & Funk"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "Black or White",
@@ -427,7 +466,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=9wEiuLaHcNA",
       "year": 1991,
       "album": "Dangerous",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Pop", "Rock & Metal"]
     },
     {
       "title": "Smells Like Teen Spirit",
@@ -435,7 +474,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ihfJlCa1Mq0",
       "year": 1991,
       "album": "Nevermind",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Losing My Religion",
@@ -444,7 +483,8 @@
       "startAt": "0:04",
       "year": 1991,
       "album": "Out of Time",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Creep",
@@ -452,7 +492,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=bGn0ELQgz3I",
       "year": 1992,
       "album": "Pablo Honey",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Rhythm Is a Dancer",
@@ -460,7 +500,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=4O1bqRIqCnQ",
       "year": 1992,
       "album": "The Madman's Return",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Dance & Electronic"]
     },
     {
       "title": "What's Up?",
@@ -468,7 +508,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=s6nZjOrm_j4",
       "year": 1993,
       "album": "Bigger, Better, Faster, More!",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "The Rhythm of the Night",
@@ -476,7 +517,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=c0Bwu6HyhPs",
       "year": 1993,
       "album": "The Rhythm of the Night",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "Mr. Vain",
@@ -484,7 +526,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=kJke4ObLy6Q",
       "year": 1993,
       "album": "Serenity",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "What Is Love",
@@ -493,7 +536,8 @@
       "startAt": "0:01",
       "year": 1993,
       "album": "The Album",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["One-Hit Wonders", "Movies & TV"]
     },
     {
       "title": "Basket Case",
@@ -502,7 +546,7 @@
       "startAt": "0:02",
       "year": 1994,
       "album": "Dookie",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Cotton Eye Joe",
@@ -510,7 +554,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=GvhQMALiBw0",
       "year": 1994,
       "album": "Sex & Violins",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Country & Folk", "Dance & Electronic"],
+      "tags": ["One-Hit Wonders", "Party Anthems"]
     },
     {
       "title": "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)",
@@ -518,7 +563,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=0DXyIa2vk3U",
       "year": 1994,
       "album": "Scatman's World",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "Zombie",
@@ -527,7 +573,7 @@
       "startAt": "0:01",
       "year": 1994,
       "album": "No Need to Argue",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "California Love",
@@ -535,7 +581,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=5PJkBHMaWvk",
       "year": 1995,
       "album": "All Eyez on Me",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Gangsta's Paradise",
@@ -543,14 +590,16 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=MCOjdoLGBhY",
       "year": 1995,
       "album": "Gangsta's Paradise",
-      "tags": ["Hip hop classics", "Film & game music"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "Macarena (Bayside Boys Mix)",
       "artist": "Los del Río",
       "youtubeUrl": "https://www.youtube.com/watch?v=uoFij9JMmN4",
       "year": 1995,
-      "tags": ["90s pop & Eurodance", "Latin & dancehall"]
+      "genres": ["Latin & Reggae"],
+      "tags": ["One-Hit Wonders", "Party Anthems", "Summer Hits"]
     },
     {
       "title": "Wonderwall",
@@ -558,7 +607,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=7-x0Xms9m-E",
       "year": 1995,
       "album": "(What's the Story) Morning Glory?",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Back for Good",
@@ -566,7 +616,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=99x-SxKY63I",
       "year": 1995,
       "album": "Nobody Else",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Pop"],
+      "tags": ["Boy & Girl Bands", "Break-Up Songs"]
     },
     {
       "title": "Freed from Desire",
@@ -574,7 +625,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Fe63sMobhRc",
       "year": 1996,
       "album": "Come into My Life",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["One-Hit Wonders", "Party Anthems"]
     },
     {
       "title": "Pony",
@@ -582,7 +634,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=MnWiJUT0ZOI",
       "year": 1996,
       "album": "Ginuwine... the Bachelor",
-      "tags": ["Produced by Timbaland"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Wannabe",
@@ -590,7 +642,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=WmEBAFaKKvU",
       "year": 1996,
       "album": "Spice",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Pop"],
+      "tags": ["Boy & Girl Bands"]
     },
     {
       "title": "Tearin' Up My Heart",
@@ -599,7 +652,8 @@
       "startAt": "0:01",
       "year": 1997,
       "album": "*NSYNC",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Pop"],
+      "tags": ["Boy & Girl Bands", "Break-Up Songs"]
     },
     {
       "title": "Barbie Girl",
@@ -608,7 +662,8 @@
       "startAt": "0:01",
       "year": 1997,
       "album": "Aquarium",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "Everybody (Backstreet's Back)",
@@ -616,7 +671,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=F-VcpP2aAZo",
       "year": 1997,
       "album": "Backstreet's Back",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Pop"],
+      "tags": ["Boy & Girl Bands", "Party Anthems"]
     },
     {
       "title": "Song 2",
@@ -624,7 +680,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=S5fGUFvPvAc",
       "year": 1997,
       "album": "Blur",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "My Heart Will Go On",
@@ -633,7 +690,8 @@
       "startAt": "0:01",
       "year": 1997,
       "album": "Let's Talk About Love",
-      "tags": ["90s pop & Eurodance", "Singer-songwriters & ballads", "Film & game music"]
+      "genres": ["Pop"],
+      "tags": ["Movies & TV", "Love Songs"]
     },
     {
       "title": "MMMBop",
@@ -641,7 +699,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=8E0urW43DIY",
       "year": 1997,
       "album": "Middle of Nowhere",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Pop"],
+      "tags": ["Boy & Girl Bands", "One-Hit Wonders"]
     },
     {
       "title": "Truly Madly Deeply",
@@ -650,7 +709,8 @@
       "startAt": "0:02",
       "year": 1997,
       "album": "Savage Garden",
-      "tags": ["90s pop & Eurodance", "Singer-songwriters & ballads"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Bitter Sweet Symphony",
@@ -658,7 +718,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=F95294Vu-P0",
       "year": 1997,
       "album": "Urban Hymns",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "...Baby One More Time",
@@ -666,7 +727,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=SPnYGob2BYs",
       "year": 1998,
       "album": "...Baby One More Time",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Blue (Da Ba Dee)",
@@ -675,7 +737,8 @@
       "startAt": "0:03",
       "year": 1998,
       "album": "Europop",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "Better Off Alone",
@@ -683,7 +746,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=WyakIxzo9bw",
       "year": 1999,
       "album": "Who Needs Guitars Anyway?",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "I Want It That Way",
@@ -691,7 +755,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=CTSMsWcPjNo",
       "year": 1999,
       "album": "Millennium",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Pop"],
+      "tags": ["Boy & Girl Bands", "Love Songs"]
     },
     {
       "title": "Genie in a Bottle",
@@ -699,7 +764,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=IomLi8q9cys",
       "year": 1999,
       "album": "Christina Aguilera",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Pop"]
     },
     {
       "title": "Still D.R.E.",
@@ -707,7 +772,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=3MufzuaKfZg",
       "year": 1999,
       "album": "2001",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Californication",
@@ -715,7 +780,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=jYhL1o59prM",
       "year": 1999,
       "album": "Californication",
-      "tags": ["Rock classics"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Livin' la Vida Loca",
@@ -724,7 +789,8 @@
       "startAt": "0:02",
       "year": 1999,
       "album": "Ricky Martin",
-      "tags": ["Latin & dancehall"]
+      "genres": ["Latin & Reggae", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Smooth",
@@ -732,7 +798,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=TDjDIhiIXQs",
       "year": 1999,
       "album": "Supernatural",
-      "tags": ["Latin & dancehall"]
+      "genres": ["Latin & Reggae", "Rock & Metal"]
     },
     {
       "title": "No Scrubs",
@@ -740,7 +806,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=DKVlYPHLQKE",
       "year": 1999,
       "album": "FanMail",
-      "tags": ["90s pop & Eurodance"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Boy & Girl Bands"]
     },
     {
       "title": "Bye Bye Bye",
@@ -748,7 +815,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=uOt3kRIG9tg",
       "year": 2000,
       "album": "No Strings Attached",
-      "tags": ["2000s pop"]
+      "genres": ["Pop"],
+      "tags": ["Boy & Girl Bands", "Break-Up Songs"]
     },
     {
       "title": "Oops!... I Did It Again",
@@ -756,7 +824,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=rkXKEc3XRZU",
       "year": 2000,
       "album": "Oops!... I Did It Again",
-      "tags": ["2000s pop"]
+      "genres": ["Pop"]
     },
     {
       "title": "The Next Episode",
@@ -764,7 +832,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=kSeRv9Afg_E",
       "year": 2000,
       "album": "2001",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "The Real Slim Shady",
@@ -772,7 +840,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=T4Y9F2CSUS4",
       "year": 2000,
       "album": "The Marshall Mathers LP",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Can't Get You Out of My Head",
@@ -780,7 +848,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ZauESSmi2_4",
       "year": 2001,
       "album": "Fever",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "In the End",
@@ -788,7 +856,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=gxKX_mB_nrU",
       "year": 2001,
       "album": "Hybrid Theory",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Murder on the Dancefloor",
@@ -796,7 +864,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=EJf4tTLhNHA",
       "year": 2001,
       "album": "Read My Lips",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Party Anthems", "Movies & TV"]
     },
     {
       "title": "Chop Suey!",
@@ -805,7 +874,7 @@
       "startAt": "0:02",
       "year": 2001,
       "album": "Toxicity",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Sk8er Boi",
@@ -813,7 +882,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=U9DgRhxbavk",
       "year": 2002,
       "album": "Let Go",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Pop", "Rock & Metal"]
     },
     {
       "title": "Lose Yourself",
@@ -822,7 +891,8 @@
       "startAt": "0:03",
       "year": 2002,
       "album": "8 Mile",
-      "tags": ["Hip hop classics", "Film & game music"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Movies & TV", "Power Anthems"]
     },
     {
       "title": "Without Me",
@@ -830,7 +900,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=IcW7s5sryUc",
       "year": 2002,
       "album": "The Eminem Show",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Cry Me a River",
@@ -838,7 +908,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=B030gG9_kmc",
       "year": 2002,
       "album": "Justified",
-      "tags": ["Produced by Timbaland"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Hot in Herre",
@@ -846,7 +917,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=gAZ0Iaxw9PI",
       "year": 2002,
       "album": "Nellyville",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Summer Hits", "Party Anthems"]
     },
     {
       "title": "In Da Club",
@@ -854,7 +926,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=jRec58unzvw",
       "year": 2003,
       "album": "Get Rich or Die Tryin'",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Crazy in Love",
@@ -863,7 +936,8 @@
       "startAt": "0:01",
       "year": 2003,
       "album": "Dangerously in Love",
-      "tags": ["Hip hop classics", "2000s pop"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Baby Boy",
@@ -871,7 +945,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=vHpxEGeGewo",
       "year": 2003,
       "album": "Dangerously in Love",
-      "tags": ["2000s pop", "Latin & dancehall"]
+      "genres": ["Hip-Hop & RnB", "Latin & Reggae"]
     },
     {
       "title": "Bring Me to Life",
@@ -880,7 +954,8 @@
       "startAt": "0:01",
       "year": 2003,
       "album": "Fallen",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Movies & TV", "One-Hit Wonders"]
     },
     {
       "title": "Numb",
@@ -888,7 +963,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=CN34X0u5eWY",
       "year": 2003,
       "album": "Meteora",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Hey Ya!",
@@ -896,7 +971,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ewheAtveREQ",
       "year": 2003,
       "album": "Speakerboxxx/The Love Below",
-      "tags": ["Hip hop classics", "2000s pop"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Get Busy",
@@ -904,7 +980,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=bLjCmn9eM6Y",
       "year": 2003,
       "album": "Dutty Rock",
-      "tags": ["2000s pop", "Latin & dancehall"]
+      "genres": ["Latin & Reggae"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Where Is the Love?",
@@ -912,7 +989,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=srN_Sh_8KjI",
       "year": 2003,
       "album": "Elephunk",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB", "Pop"]
     },
     {
       "title": "Mr. Brightside",
@@ -921,7 +998,8 @@
       "startAt": "0:03",
       "year": 2003,
       "album": "Hot Fuss",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Seven Nation Army",
@@ -930,7 +1008,8 @@
       "startAt": "0:04",
       "year": 2003,
       "album": "Elephant",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Disco Inferno",
@@ -938,7 +1017,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=mgy5ApBgimg",
       "year": 2004,
       "album": "The Massacre",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Toxic",
@@ -946,7 +1026,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=qveCKOA-qTE",
       "year": 2004,
       "album": "In the Zone",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "Gasolina",
@@ -954,14 +1034,16 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=w_1cbBdH0mA",
       "year": 2004,
       "album": "Barrio Fino",
-      "tags": ["Latin & dancehall"]
+      "genres": ["Latin & Reggae"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Call on Me",
       "artist": "Eric Prydz",
       "youtubeUrl": "https://www.youtube.com/watch?v=-1U5-2clqFM",
       "year": 2004,
-      "tags": ["2000s pop"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "Boulevard of Broken Dreams",
@@ -970,7 +1052,7 @@
       "startAt": "0:01",
       "year": 2004,
       "album": "American Idiot",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Dirt Off Your Shoulder",
@@ -978,7 +1060,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Cvl6lLTFExU",
       "year": 2004,
       "album": "The Black Album",
-      "tags": ["Hip hop classics", "Produced by Timbaland"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Drop It Like It's Hot",
@@ -986,7 +1068,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=94ebDYiySwc",
       "year": 2004,
       "album": "R&G (Rhythm & Gangsta): The Masterpiece",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Lean Back",
@@ -995,7 +1077,8 @@
       "startAt": "0:01",
       "year": 2004,
       "album": "True Story",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Yeah!",
@@ -1003,7 +1086,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ze5RdMIZlCc",
       "year": 2004,
       "album": "Confessions",
-      "tags": ["Hip hop classics", "2000s pop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Just a Lil Bit",
@@ -1011,7 +1095,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=95FSngkYhDg",
       "year": 2005,
       "album": "The Massacre",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Candy Shop",
@@ -1019,7 +1103,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=zLOLubOCmdQ",
       "year": 2005,
       "album": "The Massacre",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Sugar, We're Goin Down",
@@ -1027,7 +1111,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=a09UgVbS0cA",
       "year": 2005,
       "album": "From Under the Cork Tree",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Gold Digger",
@@ -1035,7 +1119,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=wru3_AjcYcQ",
       "year": 2005,
       "album": "Late Registration",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Hung Up",
@@ -1043,7 +1127,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=oPM4YkaETXA",
       "year": 2005,
       "album": "Confessions on a Dance Floor",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Temperature",
@@ -1051,7 +1136,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=lgsnwgH-odI",
       "year": 2005,
       "album": "The Trinity",
-      "tags": ["2000s pop", "Latin & dancehall"]
+      "genres": ["Latin & Reggae"],
+      "tags": ["Party Anthems", "Summer Hits"]
     },
     {
       "title": "We Be Burnin'",
@@ -1059,7 +1145,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=YOga3zrjt34",
       "year": 2005,
       "album": "The Trinity",
-      "tags": ["2000s pop", "Latin & dancehall"]
+      "genres": ["Latin & Reggae"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Too Little Too Late",
@@ -1067,7 +1154,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=N8wi64GF2dI",
       "year": 2006,
       "album": "The High Road",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "What Goes Around... Comes Around",
@@ -1075,7 +1163,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Ow655aLcxPM",
       "year": 2006,
       "album": "FutureSex/LoveSounds",
-      "tags": ["Produced by Timbaland"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "My Love",
@@ -1083,7 +1172,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=d1w1Vzf7IZk",
       "year": 2006,
       "album": "FutureSex/LoveSounds",
-      "tags": ["Produced by Timbaland"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "SexyBack",
@@ -1091,7 +1181,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=zg9EU3bCyl0",
       "year": 2006,
       "album": "FutureSex/LoveSounds",
-      "tags": ["2000s pop", "Produced by Timbaland"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Welcome to the Black Parade",
@@ -1099,7 +1190,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=PFtQVBt0t2E",
       "year": 2006,
       "album": "The Black Parade",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Maneater",
@@ -1108,7 +1199,7 @@
       "startAt": "0:03",
       "year": 2006,
       "album": "Loose",
-      "tags": ["2000s pop", "Produced by Timbaland"]
+      "genres": ["Pop"]
     },
     {
       "title": "Say It Right",
@@ -1116,7 +1207,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=cLY85JfRIN8",
       "year": 2006,
       "album": "Loose",
-      "tags": ["2000s pop", "Produced by Timbaland"]
+      "genres": ["Pop"]
     },
     {
       "title": "Promiscuous",
@@ -1125,7 +1216,7 @@
       "startAt": "0:04",
       "year": 2006,
       "album": "Loose",
-      "tags": ["2000s pop", "Produced by Timbaland"]
+      "genres": ["Pop", "Hip-Hop & RnB"]
     },
     {
       "title": "I Write Sins Not Tragedies",
@@ -1133,7 +1224,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=zlpIOQDtU1c",
       "year": 2006,
       "album": "A Fever You Can't Sweat Out",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"]
     },
     {
       "title": "Hips Don't Lie",
@@ -1141,7 +1232,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=BWqT70xBMiA",
       "year": 2006,
       "album": "Oral Fixation, Vol. 2",
-      "tags": ["2000s pop", "Latin & dancehall"]
+      "genres": ["Latin & Reggae", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Buttons",
@@ -1149,7 +1241,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=WeLMBUKxCn4",
       "year": 2006,
       "album": "PCD",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Boy & Girl Bands"]
     },
     {
       "title": "Low",
@@ -1157,7 +1250,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=awMG7987Hb8",
       "year": 2007,
       "album": "Mail on Sunday",
-      "tags": ["Hip hop classics", "2000s pop"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Summer Love",
@@ -1165,7 +1259,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=AQNgJsgBBFE",
       "year": 2007,
       "album": "FutureSex/LoveSounds",
-      "tags": ["2000s pop", "Produced by Timbaland"]
+      "genres": ["Pop"],
+      "tags": ["Summer Hits", "Love Songs"]
     },
     {
       "title": "Can't Tell Me Nothing",
@@ -1173,7 +1268,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Opq04CrPgao",
       "year": 2007,
       "album": "Graduation",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Stronger",
@@ -1182,7 +1277,8 @@
       "startAt": "0:02",
       "year": 2007,
       "album": "Graduation",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB", "Dance & Electronic"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Don't Stop the Music",
@@ -1191,7 +1287,8 @@
       "startAt": "0:01",
       "year": 2007,
       "album": "Good Girl Gone Bad",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Umbrella",
@@ -1199,7 +1296,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ozqF7SDmlag",
       "year": 2007,
       "album": "Good Girl Gone Bad",
-      "tags": ["Hip hop classics", "2000s pop"]
+      "genres": ["Pop", "Hip-Hop & RnB"]
     },
     {
       "title": "The Way I Are",
@@ -1207,7 +1304,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=YamNRzay2bg",
       "year": 2007,
       "album": "Shock Value",
-      "tags": ["2000s pop", "Produced by Timbaland"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Give It to Me",
@@ -1216,7 +1314,7 @@
       "startAt": "0:08",
       "year": 2007,
       "album": "Shock Value",
-      "tags": ["Hip hop classics", "Produced by Timbaland"]
+      "genres": ["Hip-Hop & RnB", "Pop"]
     },
     {
       "title": "Apologize",
@@ -1224,7 +1322,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=b3jqkj9srgM",
       "year": 2007,
       "album": "Shock Value",
-      "tags": ["Produced by Timbaland", "Singer-songwriters & ballads"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Halo",
@@ -1232,7 +1331,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=bI-t_H2f7To",
       "year": 2008,
       "album": "I Am... Sasha Fierce",
-      "tags": ["2000s pop", "Singer-songwriters & ballads"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Single Ladies (Put a Ring on It)",
@@ -1240,7 +1340,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=uNlXqWf6WaE",
       "year": 2008,
       "album": "I Am... Sasha Fierce",
-      "tags": ["2000s pop"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Boy & Girl Bands", "Party Anthems"]
     },
     {
       "title": "Circus",
@@ -1248,7 +1349,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=WeFoMuK5kBA",
       "year": 2008,
       "album": "Circus",
-      "tags": ["2000s pop"]
+      "genres": ["Pop"]
     },
     {
       "title": "Viva la Vida",
@@ -1256,7 +1357,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=nAGp4kMt0zI",
       "year": 2008,
       "album": "Viva la Vida or Death and All His Friends",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal", "Pop"]
     },
     {
       "title": "Hot n Cold",
@@ -1264,7 +1365,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=iC3ndGaMUPU",
       "year": 2008,
       "album": "One of the Boys",
-      "tags": ["2000s pop"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Poker Face",
@@ -1272,7 +1374,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=PSHGcfbRP0g",
       "year": 2008,
       "album": "The Fame",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "4 Minutes",
@@ -1280,7 +1382,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Z9hJ703L9w0",
       "year": 2008,
       "album": "Hard Candy",
-      "tags": ["2000s pop", "Produced by Timbaland"]
+      "genres": ["Pop"]
     },
     {
       "title": "Live Your Life",
@@ -1288,7 +1390,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=9Y3mmQpXt1U",
       "year": 2008,
       "album": "Paper Trail",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Love Story",
@@ -1297,7 +1400,8 @@
       "startAt": "0:01",
       "year": 2008,
       "album": "Fearless",
-      "tags": ["2000s pop", "Singer-songwriters & ballads"]
+      "genres": ["Country & Folk", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Sexy Bitch",
@@ -1305,7 +1409,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=nwmM8i8wzcg",
       "year": 2009,
       "album": "One Love",
-      "tags": ["2000s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "When Love Takes Over",
@@ -1313,7 +1418,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=rBefJ3GWtFk",
       "year": 2009,
       "album": "One Love",
-      "tags": ["2000s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Right Round",
@@ -1322,7 +1428,8 @@
       "startAt": "0:01",
       "year": 2009,
       "album": "R.O.O.T.S.",
-      "tags": ["Hip hop classics", "2000s pop"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Empire State of Mind",
@@ -1330,7 +1437,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=eL95KRRjJAw",
       "year": 2009,
       "album": "The Blueprint 3",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Run This Town",
@@ -1338,7 +1445,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ojMHywAcTuM",
       "year": 2009,
       "album": "The Blueprint 3",
-      "tags": ["Hip hop classics"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "TiK ToK",
@@ -1346,7 +1453,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=XqdiEX6UsqI",
       "year": 2009,
       "album": "Animal",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Bad Romance",
@@ -1355,7 +1463,7 @@
       "startAt": "0:04",
       "year": 2009,
       "album": "The Fame Monster",
-      "tags": ["2000s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "Party in the U.S.A.",
@@ -1363,7 +1471,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=6IAag-OuX18",
       "year": 2009,
       "album": "The Time of Our Lives",
-      "tags": ["2000s pop"]
+      "genres": ["Pop"],
+      "tags": ["Party Anthems", "Movies & TV"]
     },
     {
       "title": "I Gotta Feeling",
@@ -1371,7 +1480,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=RltqR77j_eM",
       "year": 2009,
       "album": "The E.N.D.",
-      "tags": ["2000s pop", "Festival bangers"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Carry Out",
@@ -1379,7 +1489,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=KoHJdKVJIXw",
       "year": 2009,
       "album": "Shock Value II",
-      "tags": ["Hip hop classics", "Produced by Timbaland"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Morning After Dark",
@@ -1387,7 +1497,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=4-Bt1lWiQu4",
       "year": 2009,
       "album": "Shock Value II",
-      "tags": ["2000s pop", "Produced by Timbaland"]
+      "genres": ["Pop", "Hip-Hop & RnB"]
     },
     {
       "title": "Rolling in the Deep",
@@ -1396,7 +1506,8 @@
       "startAt": "0:02",
       "year": 2010,
       "album": "21",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Soul & Funk", "Pop"],
+      "tags": ["Break-Up Songs", "Power Anthems"]
     },
     {
       "title": "Magic",
@@ -1405,7 +1516,7 @@
       "startAt": "0:01",
       "year": 2010,
       "album": "B.o.B Presents: The Adventures of Bobby Ray",
-      "tags": ["Party rap"]
+      "genres": ["Hip-Hop & RnB", "Pop"]
     },
     {
       "title": "Grenade",
@@ -1413,7 +1524,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=a-g8Gopo1Is",
       "year": 2010,
       "album": "Doo-Wops & Hooligans",
-      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Just the Way You Are",
@@ -1421,7 +1533,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ZCSDK3iZTLg",
       "year": 2010,
       "album": "Doo-Wops & Hooligans",
-      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Memories",
@@ -1429,7 +1542,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=y95hIQ2VF-g",
       "year": 2010,
       "album": "One Love",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Who's That Chick?",
@@ -1437,7 +1551,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=tcsbVBP727g",
       "year": 2010,
       "album": "One More Love",
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"]
     },
     {
       "title": "All I Do Is Win",
@@ -1445,7 +1559,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ojkKtk2qcMg",
       "year": 2010,
       "album": "Victory",
-      "tags": ["Party rap", "Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Power Anthems", "Party Anthems"]
     },
     {
       "title": "Danza Kuduro",
@@ -1453,7 +1568,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=h8jKmp9m5mI",
       "year": 2010,
       "album": "Meet the Orphans",
-      "tags": ["Latin & dancehall"]
+      "genres": ["Latin & Reggae"],
+      "tags": ["Party Anthems", "Summer Hits"]
     },
     {
       "title": "Love the Way You Lie",
@@ -1462,7 +1578,8 @@
       "startAt": "0:02",
       "year": 2010,
       "album": "Recovery",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Turn Around (5, 4, 3, 2, 1)",
@@ -1470,7 +1587,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=iIZoD0Igr7Q",
       "year": 2010,
       "album": "Only One Flo (Part 1)",
-      "tags": ["Party rap"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Club Can't Handle Me",
@@ -1478,7 +1595,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=7UPU5w0gKlU",
       "year": 2010,
       "album": "Only One Flo (Part 1)",
-      "tags": ["Party rap", "Festival bangers", "Film & game music"]
+      "genres": ["Dance & Electronic", "Hip-Hop & RnB"],
+      "tags": ["Movies & TV", "Party Anthems"]
     },
     {
       "title": "Baby",
@@ -1486,7 +1604,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Wpsc6oGXNAM",
       "year": 2010,
       "album": "My World 2.0",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Power",
@@ -1494,7 +1613,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=8ruNS34sxAs",
       "year": 2010,
       "album": "My Beautiful Dark Twisted Fantasy",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Runaway",
@@ -1502,7 +1622,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=OZ7wmxrQULU",
       "year": 2010,
       "album": "My Beautiful Dark Twisted Fantasy",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Firework",
@@ -1510,7 +1631,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Jer4UoFnlqA",
       "year": 2010,
       "album": "Teenage Dream",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Teenage Dream",
@@ -1518,7 +1640,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=nzpQTy7LCvA",
       "year": 2010,
       "album": "Teenage Dream",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "California Gurls",
@@ -1526,7 +1649,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=hecrOmouLeM",
       "year": 2010,
       "album": "Teenage Dream",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "We R Who We R",
@@ -1534,7 +1658,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Tpx2W7dqEqg",
       "year": 2010,
       "album": "Cannibal",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Waka Waka (This Time for Africa)",
@@ -1543,7 +1668,8 @@
       "startAt": "0:01",
       "year": 2010,
       "album": "Sale el Sol",
-      "tags": ["Latin & dancehall"]
+      "genres": ["Latin & Reggae", "Pop"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Dynamite",
@@ -1551,7 +1677,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=RqSl4GzjLi8",
       "year": 2010,
       "album": "Rokstarr",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Break Your Heart",
@@ -1559,7 +1686,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=PU1D6YwY0F0",
       "year": 2010,
       "album": "Rokstarr",
-      "tags": ["2010s pop", "Party rap"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "More (RedOne Jimmy Joker Remix)",
@@ -1567,7 +1695,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=uSE6rLKoe7g",
       "year": 2010,
       "album": "Raymond v. Raymond",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "DJ Got Us Fallin' in Love",
@@ -1576,7 +1705,8 @@
       "startAt": "0:04",
       "year": 2010,
       "album": "Versus",
-      "tags": ["2010s pop", "Party rap"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Black and Yellow",
@@ -1585,7 +1715,7 @@
       "startAt": "0:01",
       "year": 2010,
       "album": "Rolling Papers",
-      "tags": ["Party rap", "Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Someone Like You",
@@ -1593,14 +1723,16 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=dNS1bK9f2GA",
       "year": 2011,
       "album": "21",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Pop", "Soul & Funk"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Levels",
       "artist": "Avicii",
       "youtubeUrl": "https://www.youtube.com/watch?v=1j2lm2NYj3E",
       "year": 2011,
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "The Lazy Song",
@@ -1609,7 +1741,7 @@
       "startAt": "0:05",
       "year": 2011,
       "album": "Doo-Wops & Hooligans",
-      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+      "genres": ["Pop", "Latin & Reggae"]
     },
     {
       "title": "Feel So Close",
@@ -1617,7 +1749,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=wYMhUWSRugE",
       "year": 2011,
       "album": "18 Months",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Call Me Maybe",
@@ -1626,7 +1759,8 @@
       "startAt": "0:01",
       "year": 2011,
       "album": "Kiss",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs", "One-Hit Wonders"]
     },
     {
       "title": "Where Them Girls At",
@@ -1635,7 +1769,8 @@
       "startAt": "0:02",
       "year": 2011,
       "album": "Nothing but the Beat",
-      "tags": ["Party rap", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Hip-Hop & RnB"],
+      "tags": ["Party Anthems", "Summer Hits"]
     },
     {
       "title": "Turn Me On",
@@ -1643,7 +1778,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=mKzzj8JV85M",
       "year": 2011,
       "album": "Nothing but the Beat",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Titanium",
@@ -1651,7 +1787,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=f7tbL5jn3Ug",
       "year": 2011,
       "album": "Nothing but the Beat",
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Little Bad Girl",
@@ -1659,7 +1796,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=7dwVHWXdfQA",
       "year": 2011,
       "album": "Nothing but the Beat",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Without You",
@@ -1667,7 +1805,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=aUjo_zCIxv0",
       "year": 2011,
       "album": "Nothing but the Beat",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Love Songs", "Break-Up Songs"]
     },
     {
       "title": "Good Feeling",
@@ -1675,7 +1814,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=HkRQuyYlzBk",
       "year": 2011,
       "album": "Wild Ones",
-      "tags": ["Party rap", "Festival bangers"]
+      "genres": ["Hip-Hop & RnB", "Dance & Electronic"],
+      "tags": ["Power Anthems", "Party Anthems"]
     },
     {
       "title": "Somebody That I Used to Know",
@@ -1683,7 +1823,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=pLlYAceRxAs",
       "year": 2011,
       "album": "Making Mirrors",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Pop", "Rock & Metal"],
+      "tags": ["Break-Up Songs", "One-Hit Wonders"]
     },
     {
       "title": "I'm Into You",
@@ -1692,7 +1833,8 @@
       "startAt": "0:03",
       "year": 2011,
       "album": "Love?",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Latin & Reggae"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "On the Floor",
@@ -1700,7 +1842,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=egLqJ8Qod3A",
       "year": 2011,
       "album": "Love?",
-      "tags": ["2010s pop", "Latin & dancehall"]
+      "genres": ["Pop", "Latin & Reggae"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "All of the Lights",
@@ -1708,7 +1851,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=5ztrzKf8uCg",
       "year": 2011,
       "album": "My Beautiful Dark Twisted Fantasy",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Last Friday Night (T.G.I.F.)",
@@ -1716,7 +1859,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Aan9OLbic50",
       "year": 2011,
       "album": "Teenage Dream",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Sexy and I Know It",
@@ -1724,7 +1868,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ET1wkCS4o8I",
       "year": 2011,
       "album": "Sorry for Party Rocking",
-      "tags": ["Party rap", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Party Rock Anthem",
@@ -1732,7 +1877,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Eeh4s6X4RwY",
       "year": 2011,
       "album": "Sorry for Party Rocking",
-      "tags": ["2010s pop", "Party rap", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Can't Hold Us",
@@ -1740,7 +1886,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=T8B4un4gUI8",
       "year": 2011,
       "album": "The Heist",
-      "tags": ["Party rap", "Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Moves Like Jagger",
@@ -1748,7 +1895,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=aCYxge6Zd4Q",
       "year": 2011,
       "album": "Hands All Over",
-      "tags": ["Disco & funk", "2010s pop"]
+      "genres": ["Pop", "Disco"]
     },
     {
       "title": "Give Me Everything",
@@ -1757,7 +1904,8 @@
       "startAt": "0:01",
       "year": 2011,
       "album": "Planet Pit",
-      "tags": ["Party rap", "Festival bangers"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "S&M",
@@ -1765,7 +1913,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=B7JVMjB4F54",
       "year": 2011,
       "album": "Loud",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "We Found Love",
@@ -1773,7 +1921,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=xZZDB6UHyQI",
       "year": 2011,
       "album": "Talk That Talk",
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "She Doesn't Mind",
@@ -1781,7 +1930,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ptg6-3ANmjw",
       "year": 2011,
       "album": "Tomahawk Technique",
-      "tags": ["2010s pop", "Latin & dancehall"]
+      "genres": ["Latin & Reggae"]
     },
     {
       "title": "Got 2 Luv U",
@@ -1789,7 +1938,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=B8iJqz8vgSQ",
       "year": 2011,
       "album": "Tomahawk Technique",
-      "tags": ["2010s pop", "Latin & dancehall"]
+      "genres": ["Latin & Reggae", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Sweat",
@@ -1797,7 +1947,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=3zi4BcDYMMw",
       "year": 2011,
       "album": "Doggumentary",
-      "tags": ["Party rap", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Save the World",
@@ -1805,7 +1956,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=MmUVKm4g1Ts",
       "year": 2011,
       "album": "Until Now",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"]
     },
     {
       "title": "Hangover",
@@ -1813,7 +1964,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ejbfmmEZPJ4",
       "year": 2011,
       "album": "TY.O",
-      "tags": ["2010s pop", "Party rap"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Locked Out of Heaven",
@@ -1821,7 +1973,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=o5Q0x1_nwc8",
       "year": 2012,
       "album": "Unorthodox Jukebox",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Rock & Metal"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "She Wolf (Falling to Pieces)",
@@ -1829,7 +1982,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=EpfERl-1M1o",
       "year": 2012,
       "album": "Nothing but the Beat 2.0",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Let It Roll",
@@ -1838,7 +1992,8 @@
       "startAt": "0:01",
       "year": 2012,
       "album": "Wild Ones",
-      "tags": ["Party rap"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Whistle",
@@ -1846,7 +2001,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=CL4ia5zsJ9Q",
       "year": 2012,
       "album": "Wild Ones",
-      "tags": ["Party rap"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Radioactive",
@@ -1854,7 +2010,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Pwl3G4SI698",
       "year": 2012,
       "album": "Night Visions",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Die Young",
@@ -1862,7 +2019,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ppyV6GvRU3s",
       "year": 2012,
       "album": "Warrior",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Thrift Shop",
@@ -1870,7 +2028,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=nKSxKfRORt8",
       "year": 2012,
       "album": "The Heist",
-      "tags": ["Party rap", "Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "Starships",
@@ -1878,7 +2037,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=K2Zfz6WZ9Os",
       "year": 2012,
       "album": "Pink Friday: Roman Reloaded",
-      "tags": ["2010s pop", "Party rap"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems", "Summer Hits"]
     },
     {
       "title": "Va Va Voom",
@@ -1886,7 +2046,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Sj4YCCuL7Js",
       "year": 2012,
       "album": "Pink Friday: Roman Reloaded",
-      "tags": ["2010s pop", "Party rap"]
+      "genres": ["Pop", "Hip-Hop & RnB"]
     },
     {
       "title": "Troublemaker",
@@ -1895,7 +2055,7 @@
       "startAt": "0:06",
       "year": 2012,
       "album": "Right Place Right Time",
-      "tags": ["Disco & funk", "2010s pop"]
+      "genres": ["Pop", "Soul & Funk"]
     },
     {
       "title": "Good Time",
@@ -1903,7 +2063,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=IvO0LMRcfbY",
       "year": 2012,
       "album": "The Midsummer Station",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Let Her Go",
@@ -1912,7 +2073,8 @@
       "startAt": "0:01",
       "year": 2012,
       "album": "All the Little Lights",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Country & Folk", "Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Gangnam Style",
@@ -1920,7 +2082,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=7N4rdNFNWTU",
       "year": 2012,
       "album": "Psy 6 (Six Rules), Part 1",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["One-Hit Wonders", "Party Anthems"]
     },
     {
       "title": "Diamonds",
@@ -1928,7 +2091,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=d9rg_Ph5ems",
       "year": 2012,
       "album": "Unapologetic",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Don't You Worry Child",
@@ -1937,7 +2101,8 @@
       "startAt": "0:01",
       "year": 2012,
       "album": "Until Now",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "There She Goes",
@@ -1946,7 +2111,7 @@
       "startAt": "0:01",
       "year": 2012,
       "album": "TY.O",
-      "tags": ["2010s pop", "Party rap"]
+      "genres": ["Pop", "Hip-Hop & RnB"]
     },
     {
       "title": "Hall of Fame",
@@ -1954,7 +2119,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=cxnvqRs7pwI",
       "year": 2012,
       "album": "#3",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Pop", "Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Scream",
@@ -1962,7 +2128,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=qHwzJoiiFpE",
       "year": 2012,
       "album": "Looking 4 Myself",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Scream & Shout",
@@ -1970,7 +2137,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=mTkfL1C1Sz0",
       "year": 2012,
       "album": "#willpower",
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Clarity",
@@ -1978,7 +2146,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=xQS7mNfrvCQ",
       "year": 2012,
       "album": "Clarity",
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Hey Brother",
@@ -1986,7 +2155,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=fT5SKDmlYcw",
       "year": 2013,
       "album": "True",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic", "Country & Folk"]
     },
     {
       "title": "Wake Me Up",
@@ -1994,7 +2163,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=6CGtiqpou44",
       "year": 2013,
       "album": "True",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic", "Country & Folk"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Treasure",
@@ -2002,7 +2172,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=trDNF0vuJOE",
       "year": 2013,
       "album": "Unorthodox Jukebox",
-      "tags": ["Disco & funk", "2010s pop"]
+      "genres": ["Soul & Funk", "Disco"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "When I Was Your Man",
@@ -2010,7 +2181,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=p72QYhIi5GE",
       "year": 2013,
       "album": "Unorthodox Jukebox",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Pop", "Soul & Funk"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Play Hard",
@@ -2018,14 +2190,16 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=BjQah_iElYI",
       "year": 2013,
       "album": "Nothing but the Beat 2.0",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic", "Hip-Hop & RnB"],
+      "tags": ["Party Anthems", "Power Anthems"]
     },
     {
       "title": "Turn Down for What",
       "artist": "DJ Snake & Lil Jon",
       "youtubeUrl": "https://www.youtube.com/watch?v=BRrPmgilN64",
       "year": 2013,
-      "tags": ["Party rap", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Take Me to Church",
@@ -2034,7 +2208,7 @@
       "startAt": "0:04",
       "year": 2013,
       "album": "Hozier",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Rock & Metal", "Soul & Funk"]
     },
     {
       "title": "All of Me",
@@ -2043,7 +2217,8 @@
       "startAt": "0:01",
       "year": 2013,
       "album": "Love in the Future",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Pop", "Soul & Funk"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Mirrors",
@@ -2051,7 +2226,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=SP9fE_gk40A",
       "year": 2013,
       "album": "The 20/20 Experience",
-      "tags": ["Produced by Timbaland"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Roar",
@@ -2059,7 +2235,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=bq94v1_StpY",
       "year": 2013,
       "album": "Prism",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Applause",
@@ -2067,7 +2244,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=x-vz156K91s",
       "year": 2013,
       "album": "Artpop",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "Hard Out Here",
@@ -2076,14 +2253,15 @@
       "startAt": "0:01",
       "year": 2013,
       "album": "Sheezus",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"]
     },
     {
       "title": "Animals",
       "artist": "Martin Garrix",
       "youtubeUrl": "https://www.youtube.com/watch?v=wPCL07CwBJA",
       "year": 2013,
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Wrecking Ball",
@@ -2091,7 +2269,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=IFoAlJ5cuYQ",
       "year": 2013,
       "album": "Bangerz",
-      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Counting Stars",
@@ -2099,7 +2278,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=OEkDnamdc-g",
       "year": 2013,
       "album": "Native",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Pop", "Rock & Metal"]
     },
     {
       "title": "Happy",
@@ -2107,7 +2286,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=bSgl08QkR-U",
       "year": 2013,
       "album": "G I R L",
-      "tags": ["Disco & funk", "2010s pop", "Film & game music"]
+      "genres": ["Soul & Funk", "Pop"],
+      "tags": ["Movies & TV", "Summer Hits"]
     },
     {
       "title": "Feel This Moment",
@@ -2116,7 +2296,7 @@
       "startAt": "0:01",
       "year": 2013,
       "album": "Global Warming",
-      "tags": ["Party rap"]
+      "genres": ["Pop", "Hip-Hop & RnB"]
     },
     {
       "title": "Timber",
@@ -2124,7 +2304,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=8j2ywW1k4ac",
       "year": 2013,
       "album": "Global Warming: Meltdown",
-      "tags": ["Party rap"]
+      "genres": ["Pop", "Country & Folk"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Red Lights",
@@ -2132,7 +2313,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=32K3FffWxtU",
       "year": 2013,
       "album": "A Town Called Paradise",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"]
     },
     {
       "title": "Riptide",
@@ -2140,7 +2321,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=nz_cJ8R95Zo",
       "year": 2013,
       "album": "Dream Your Life Away",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Country & Folk", "Rock & Metal"],
+      "tags": ["Love Songs", "One-Hit Wonders"]
     },
     {
       "title": "Problem",
@@ -2149,7 +2331,8 @@
       "startAt": "0:01",
       "year": 2014,
       "album": "My Everything",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "The Nights",
@@ -2157,7 +2340,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=4e8g02O1qWc",
       "year": 2014,
       "album": "The Days / Nights",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Summer",
@@ -2166,7 +2350,8 @@
       "startAt": "0:05",
       "year": 2014,
       "album": "Motion",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Lovers on the Sun",
@@ -2174,7 +2359,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=mGbJxng_a-M",
       "year": 2014,
       "album": "Listen",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic", "Country & Folk"]
     },
     {
       "title": "Thinking Out Loud",
@@ -2182,7 +2367,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=ncdu0d0uqyM",
       "year": 2014,
       "album": "x",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Pop", "Soul & Funk"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Bailando",
@@ -2190,7 +2376,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Ik0YsRWfjYU",
       "year": 2014,
       "album": "Sex and Love",
-      "tags": ["Latin & dancehall"]
+      "genres": ["Latin & Reggae"],
+      "tags": ["Summer Hits", "Love Songs"]
     },
     {
       "title": "Uptown Funk",
@@ -2199,7 +2386,8 @@
       "startAt": "0:04",
       "year": 2014,
       "album": "Uptown Special",
-      "tags": ["Disco & funk", "2010s pop"]
+      "genres": ["Soul & Funk", "Disco"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Time of Our Lives",
@@ -2207,7 +2395,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=GfUHGO2Yam0",
       "year": 2014,
       "album": "Globalization",
-      "tags": ["Party rap"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Stay with Me",
@@ -2215,7 +2404,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=vOhxmHepCag",
       "year": 2014,
       "album": "In the Lonely Hour",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Pop", "Soul & Funk"]
     },
     {
       "title": "Chandelier",
@@ -2223,7 +2412,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=mmPg4f4qcM8",
       "year": 2014,
       "album": "1000 Forms of Fear",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"]
     },
     {
       "title": "Blank Space",
@@ -2231,7 +2420,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=KrRe-L6v_To",
       "year": 2014,
       "album": "1989",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Shake It Off",
@@ -2240,7 +2430,8 @@
       "startAt": "0:01",
       "year": 2014,
       "album": "1989",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs", "Party Anthems"]
     },
     {
       "title": "Superheroes",
@@ -2248,7 +2439,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=e7Q4x5xtkTk",
       "year": 2014,
       "album": "No Sound Without Silence",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Pop", "Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Wasted",
@@ -2256,7 +2448,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=uGg2RJcL4gQ",
       "year": 2014,
       "album": "A Town Called Paradise",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"]
     },
     {
       "title": "Shut Up and Dance",
@@ -2264,7 +2456,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=OUv7sO0Z9oA",
       "year": 2014,
       "album": "Talking Is Hard",
-      "tags": ["Disco & funk", "2000s & 2010s rock"]
+      "genres": ["Rock & Metal", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Hello",
@@ -2272,7 +2465,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=P6csnX-n5oQ",
       "year": 2015,
       "album": "25",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Pop", "Soul & Funk"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Faded",
@@ -2280,7 +2474,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Rmtx9slmodw",
       "year": 2015,
       "album": "Different World",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"]
     },
     {
       "title": "Waiting for Love",
@@ -2288,7 +2482,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=FP9rREV2ULI",
       "year": 2015,
       "album": "Stories",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "I Really Like You",
@@ -2296,7 +2491,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=taboWVoeWBY",
       "year": 2015,
       "album": "Emotion",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Hey Mama",
@@ -2304,14 +2500,15 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=dQeQYAPOH7g",
       "year": 2015,
       "album": "Listen",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic", "Hip-Hop & RnB"]
     },
     {
       "title": "Five More Hours",
       "artist": "Deorro & Chris Brown",
       "youtubeUrl": "https://www.youtube.com/watch?v=MF6JvbfYI-8",
       "year": 2015,
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Hotline Bling",
@@ -2319,7 +2516,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=TFSq_C5ZYfw",
       "year": 2015,
       "album": "Views",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "My House",
@@ -2327,7 +2525,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=5heQjgytP00",
       "year": 2015,
       "album": "My House",
-      "tags": ["Party rap"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Love Yourself",
@@ -2336,7 +2535,8 @@
       "startAt": "0:03",
       "year": 2015,
       "album": "Purpose",
-      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+      "genres": ["Pop", "Country & Folk"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Sorry",
@@ -2344,7 +2544,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=0Ns1z-1nTmI",
       "year": 2015,
       "album": "Purpose",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Lean On",
@@ -2352,7 +2553,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=-zKOd6vOHzw",
       "year": 2015,
       "album": "Peace Is the Mission",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Sugar",
@@ -2360,7 +2562,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=gwevYKYWVBc",
       "year": 2015,
       "album": "V",
-      "tags": ["Disco & funk", "2010s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Can't Feel My Face",
@@ -2368,7 +2571,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=bGrnlu5_GYo",
       "year": 2015,
       "album": "Beauty Behind the Madness",
-      "tags": ["Disco & funk", "2010s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "The Hills",
@@ -2376,7 +2580,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=JAUvnJtJrfo",
       "year": 2015,
       "album": "Beauty Behind the Madness",
-      "tags": ["2010s pop"]
+      "genres": ["Hip-Hop & RnB", "Pop"]
     },
     {
       "title": "See You Again",
@@ -2384,7 +2588,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=eV-K0Sdunnw",
       "year": 2015,
       "album": "Furious 7: Original Motion Picture Soundtrack",
-      "tags": ["Modern hip hop", "Film & game music"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "24K Magic",
@@ -2392,7 +2597,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=a3ewwsVPGUU",
       "year": 2016,
       "album": "24K Magic",
-      "tags": ["Disco & funk", "2010s pop"]
+      "genres": ["Soul & Funk", "Disco"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "This Is What You Came For",
@@ -2400,7 +2606,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=jL0j2k7ngbc",
       "startAt": "0:04",
       "year": 2016,
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Rockabye",
@@ -2409,7 +2616,7 @@
       "startAt": "0:01",
       "year": 2016,
       "album": "What Is Love?",
-      "tags": ["2010s pop", "Latin & dancehall"]
+      "genres": ["Dance & Electronic", "Latin & Reggae"]
     },
     {
       "title": "One Dance",
@@ -2417,7 +2624,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=cb4XGW9BP44",
       "year": 2016,
       "album": "Views",
-      "tags": ["Modern hip hop", "Latin & dancehall"]
+      "genres": ["Hip-Hop & RnB", "Latin & Reggae"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Can't Stop the Feeling!",
@@ -2425,14 +2633,16 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=IdCrhwDW8hA",
       "year": 2016,
       "album": "Trolls",
-      "tags": ["Disco & funk", "2010s pop", "Film & game music"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Movies & TV", "Summer Hits"]
     },
     {
       "title": "In the Name of Love",
       "artist": "Martin Garrix & Bebe Rexha",
       "youtubeUrl": "https://www.youtube.com/watch?v=sAY9onEgSM0",
       "year": 2016,
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Bad and Boujee",
@@ -2440,7 +2650,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=iP9Sf07of3I",
       "year": 2016,
       "album": "Culture",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "No Lie",
@@ -2448,7 +2658,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=LNAsa4rsYfI",
       "year": 2016,
       "album": "Mad Love the Prequel",
-      "tags": ["Latin & dancehall"]
+      "genres": ["Latin & Reggae"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Cheap Thrills",
@@ -2457,7 +2668,8 @@
       "startAt": "0:01",
       "year": 2016,
       "album": "This Is Acting",
-      "tags": ["2010s pop", "Latin & dancehall"]
+      "genres": ["Pop", "Latin & Reggae"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Don't Let Me Down",
@@ -2465,7 +2677,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=_5WeFg0Qcbs",
       "year": 2016,
       "album": "Collage",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"]
     },
     {
       "title": "Closer",
@@ -2473,7 +2685,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Pkt9IrzOiPk",
       "year": 2016,
       "album": "Collage",
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Starboy",
@@ -2482,7 +2695,7 @@
       "startAt": "0:01",
       "year": 2016,
       "album": "Starboy",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Hip-Hop & RnB"]
     },
     {
       "title": "goosebumps",
@@ -2490,7 +2703,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=CJU_5ejlVsw",
       "year": 2016,
       "album": "Birds in the Trap Sing McKnight",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "That's What I Like",
@@ -2498,7 +2711,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=1rgw0lFoMr4",
       "year": 2017,
       "album": "24K Magic",
-      "tags": ["Disco & funk", "2010s pop"]
+      "genres": ["Soul & Funk", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Bodak Yellow",
@@ -2506,7 +2720,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=rkWYakmRyuE",
       "year": 2017,
       "album": "Invasion of Privacy",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "I'm the One",
@@ -2514,7 +2728,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=dklDFeSbEE8",
       "year": 2017,
       "album": "Grateful",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Wild Thoughts",
@@ -2522,7 +2737,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=a799Rm6YVi8",
       "year": 2017,
       "album": "Grateful",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB", "Latin & Reggae"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "New Rules",
@@ -2530,7 +2746,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=cUCe3lkzKzo",
       "year": 2017,
       "album": "Dua Lipa",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Perfect",
@@ -2538,7 +2755,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=R2cO3--z6vU",
       "year": 2017,
       "album": "÷",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Shape of You",
@@ -2546,7 +2764,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=bOETZNpWrZc",
       "year": 2017,
       "album": "÷",
-      "tags": ["2010s pop", "Singer-songwriters & ballads"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Mask Off",
@@ -2555,7 +2774,7 @@
       "startAt": "0:01",
       "year": 2017,
       "album": "Future",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Believer",
@@ -2564,7 +2783,8 @@
       "startAt": "0:01",
       "year": 2017,
       "album": "Evolve",
-      "tags": ["2000s & 2010s rock"]
+      "genres": ["Rock & Metal"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Mi Gente",
@@ -2572,7 +2792,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=MSvtpi69EKA",
       "year": 2017,
       "album": "Vibras",
-      "tags": ["Latin & dancehall"]
+      "genres": ["Latin & Reggae", "Dance & Electronic"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "HUMBLE.",
@@ -2580,7 +2801,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=uuX_pZ--chg",
       "year": 2017,
       "album": "DAMN.",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "Despacito",
@@ -2588,14 +2810,16 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=FT7sNRvs7GM",
       "year": 2017,
       "album": "Vida",
-      "tags": ["Latin & dancehall"]
+      "genres": ["Latin & Reggae"],
+      "tags": ["Summer Hits", "Love Songs"]
     },
     {
       "title": "Scared to Be Lonely",
       "artist": "Martin Garrix & Dua Lipa",
       "youtubeUrl": "https://www.youtube.com/watch?v=mXrxVG7uVXk",
       "year": 2017,
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "rockstar",
@@ -2603,7 +2827,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=azjvTjEtDzg",
       "year": 2017,
       "album": "Beerbongs & Bentleys",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Something Just Like This",
@@ -2611,14 +2835,16 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=jNtCvsCXLkE",
       "year": 2017,
       "album": "Memories...Do Not Open",
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "One Kiss",
       "artist": "Calvin Harris & Dua Lipa",
       "youtubeUrl": "https://www.youtube.com/watch?v=ENHjKFaRwyM",
       "year": 2018,
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Summer Hits", "Love Songs"]
     },
     {
       "title": "I Like It",
@@ -2626,7 +2852,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Ie01tnPgigo",
       "year": 2018,
       "album": "Invasion of Privacy",
-      "tags": ["Modern hip hop", "Latin & dancehall"]
+      "genres": ["Latin & Reggae", "Hip-Hop & RnB"],
+      "tags": ["Summer Hits", "Party Anthems"]
     },
     {
       "title": "God's Plan",
@@ -2634,7 +2861,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=MnTkvf0r_3c",
       "year": 2018,
       "album": "Scorpion",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Lucid Dreams",
@@ -2642,7 +2869,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=UB0-W1IYZi4",
       "year": 2018,
       "album": "Goodbye & Good Riddance",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Shallow",
@@ -2651,7 +2879,8 @@
       "startAt": "0:03",
       "year": 2018,
       "album": "A Star Is Born",
-      "tags": ["Singer-songwriters & ballads", "Film & game music"]
+      "genres": ["Country & Folk", "Pop"],
+      "tags": ["Movies & TV", "Love Songs"]
     },
     {
       "title": "Someone You Loved",
@@ -2659,7 +2888,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=1_AC2tbBTSw",
       "year": 2018,
       "album": "Divinely Uninspired to a Hellish Extent",
-      "tags": ["Singer-songwriters & ballads"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Yes Indeed",
@@ -2667,7 +2897,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=pU826KB1oOs",
       "year": 2018,
       "album": "Harder Than Ever",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Drip Too Hard",
@@ -2675,14 +2905,15 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=uYZaP6PzcyE",
       "year": 2018,
       "album": "Drip Harder",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Happier",
       "artist": "Marshmello & Bastille",
       "youtubeUrl": "https://www.youtube.com/watch?v=Z4oVZERzTdg",
       "year": 2018,
-      "tags": ["2010s pop", "Festival bangers"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Sunflower",
@@ -2690,7 +2921,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=3ApM0HfNtV4",
       "year": 2018,
       "album": "Spider-Man: Into the Spider-Verse",
-      "tags": ["Modern hip hop", "Film & game music"]
+      "genres": ["Hip-Hop & RnB", "Pop"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "SICKO MODE",
@@ -2698,7 +2930,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=BrDWPBG3tW0",
       "year": 2018,
       "album": "Astroworld",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "7 rings",
@@ -2706,7 +2938,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=0FEzf597ieI",
       "year": 2019,
       "album": "Thank U, Next",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Hip-Hop & RnB"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "bad guy",
@@ -2714,7 +2947,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=2fDZ4Fd9pw8",
       "year": 2019,
       "album": "When We All Fall Asleep, Where Do We Go?",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"]
     },
     {
       "title": "Don't Start Now",
@@ -2723,7 +2956,8 @@
       "startAt": "0:02",
       "year": 2019,
       "album": "Future Nostalgia",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Watermelon Sugar",
@@ -2731,7 +2965,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Pi7cpqFa_hs",
       "year": 2019,
       "album": "Fine Line",
-      "tags": ["2020s pop"]
+      "genres": ["Pop"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Old Town Road",
@@ -2739,7 +2974,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=m1d3h7ywQdA",
       "year": 2019,
       "album": "7",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB", "Country & Folk"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "The Box",
@@ -2747,7 +2983,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=5H3qf3PG9Lw",
       "year": 2019,
       "album": "Please Excuse Me for Being Antisocial",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Cruel Summer",
@@ -2755,7 +2991,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=jYYyAxNeEFE",
       "year": 2019,
       "album": "Lover",
-      "tags": ["2010s pop"]
+      "genres": ["Pop"],
+      "tags": ["Summer Hits", "Love Songs"]
     },
     {
       "title": "Blinding Lights",
@@ -2764,7 +3001,8 @@
       "startAt": "0:01",
       "year": 2019,
       "album": "After Hours",
-      "tags": ["2020s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Dance Monkey",
@@ -2772,7 +3010,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=TKpl3qtP8L0",
       "year": 2019,
       "album": "The Kids Are Coming",
-      "tags": ["2010s pop"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["One-Hit Wonders"]
     },
     {
       "title": "Dynamite",
@@ -2780,7 +3019,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=0rUO0pxJKdw",
       "year": 2020,
       "album": "BE",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Boy & Girl Bands", "Summer Hits"]
     },
     {
       "title": "Say So",
@@ -2788,7 +3028,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=8Q2RCzjMtjk",
       "year": 2020,
       "album": "Hot Pink",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Disco", "Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Levitating",
@@ -2796,7 +3037,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=SL32yKwgm-U",
       "year": 2020,
       "album": "Future Nostalgia",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Save Your Tears",
@@ -2804,7 +3046,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=jV4QAUXldpg",
       "year": 2020,
       "album": "After Hours",
-      "tags": ["2020s pop"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "The Business",
@@ -2812,7 +3055,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Gj9XpN1Du_s",
       "year": 2020,
       "album": "Drive",
-      "tags": ["Festival bangers"]
+      "genres": ["Dance & Electronic"]
     },
     {
       "title": "Bad Habits",
@@ -2820,7 +3063,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=gpFtb4yYSXM",
       "year": 2021,
       "album": "=",
-      "tags": ["2020s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     },
     {
       "title": "Shivers",
@@ -2828,7 +3071,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=U_XkAQOCFPc",
       "year": 2021,
       "album": "=",
-      "tags": ["2020s pop"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Cold Heart (PNAU Remix)",
@@ -2836,7 +3080,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=6pnu_OSHiWk",
       "year": 2021,
       "album": "The Lockdown Sessions",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Dance & Electronic", "Disco"]
     },
     {
       "title": "INDUSTRY BABY",
@@ -2844,7 +3088,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=zCFguXyqj4Q",
       "year": 2021,
       "album": "Montero",
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"],
+      "tags": ["Power Anthems"]
     },
     {
       "title": "good 4 u",
@@ -2852,7 +3097,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=s6AFvt2cB7o",
       "year": 2021,
       "album": "Sour",
-      "tags": ["2020s pop"]
+      "genres": ["Rock & Metal", "Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Stay",
@@ -2860,14 +3106,16 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=fUgELOI3ivU",
       "year": 2021,
       "album": "F*ck Love 3: Over You",
-      "tags": ["2020s pop"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "I'm Good (Blue)",
       "artist": "David Guetta & Bebe Rexha",
       "youtubeUrl": "https://www.youtube.com/watch?v=oqNNJHZf_js",
       "year": 2022,
-      "tags": ["Festival bangers", "2020s pop"]
+      "genres": ["Dance & Electronic", "Pop"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "As It Was",
@@ -2875,7 +3123,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=oP-93Mtt3Cc",
       "year": 2022,
       "album": "Harry's House",
-      "tags": ["2020s pop"]
+      "genres": ["Pop"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Anti-Hero",
@@ -2883,7 +3132,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=TATpMb8pIrY",
       "year": 2022,
       "album": "Midnights",
-      "tags": ["2020s pop"]
+      "genres": ["Pop"]
     },
     {
       "title": "Dance the Night",
@@ -2891,7 +3140,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=bZW72isk2lI",
       "year": 2023,
       "album": "Barbie: The Album",
-      "tags": ["Disco & funk", "2020s pop", "Film & game music"]
+      "genres": ["Disco", "Pop"],
+      "tags": ["Movies & TV", "Party Anthems"]
     },
     {
       "title": "Houdini",
@@ -2899,7 +3149,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=BUylWNWwOCU",
       "year": 2023,
       "album": "Radical Optimism",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Pop", "Disco"]
     },
     {
       "title": "Flowers",
@@ -2908,7 +3158,8 @@
       "startAt": "0:03",
       "year": 2023,
       "album": "Endless Summer Vacation",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Break-Up Songs", "Power Anthems"]
     },
     {
       "title": "Beautiful Things",
@@ -2916,7 +3167,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=yKGWdveqdVA",
       "year": 2024,
       "album": "Fireworks & Rollerblades",
-      "tags": ["Singer-songwriters & ballads", "2020s pop"]
+      "genres": ["Pop", "Rock & Metal"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Birds of a Feather",
@@ -2924,14 +3176,15 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=B62xRPGgi5g",
       "year": 2024,
       "album": "Hit Me Hard and Soft",
-      "tags": ["2020s pop"]
+      "genres": ["Pop"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "Not Like Us",
       "artist": "Kendrick Lamar",
       "youtubeUrl": "https://www.youtube.com/watch?v=FmJZD4LeHrQ",
       "year": 2024,
-      "tags": ["Modern hip hop"]
+      "genres": ["Hip-Hop & RnB"]
     },
     {
       "title": "Die With a Smile",
@@ -2939,7 +3192,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=koGyvheXKvM",
       "year": 2024,
       "album": "Mayhem",
-      "tags": ["Singer-songwriters & ballads", "2020s pop"]
+      "genres": ["Pop", "Soul & Funk"],
+      "tags": ["Love Songs"]
     },
     {
       "title": "APT.",
@@ -2947,7 +3201,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=623CyMHTHcU",
       "year": 2024,
       "album": "rosie",
-      "tags": ["2020s pop"]
+      "genres": ["Pop", "Rock & Metal"],
+      "tags": ["Party Anthems"]
     },
     {
       "title": "Espresso",
@@ -2955,7 +3210,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Qiif2bUgLZM",
       "year": 2024,
       "album": "Short n' Sweet",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Pop", "Disco"],
+      "tags": ["Summer Hits"]
     },
     {
       "title": "Golden",
@@ -2963,7 +3219,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=Wbt9E3YCiWo",
       "year": 2025,
       "album": "KPop Demon Hunters",
-      "tags": ["2020s pop", "Film & game music"]
+      "genres": ["Pop", "Dance & Electronic"],
+      "tags": ["Movies & TV", "Boy & Girl Bands", "Power Anthems"]
     },
     {
       "title": "Gabriela",
@@ -2971,7 +3228,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=rQQ6bXd1kS0",
       "year": 2025,
       "album": "Beautiful Chaos",
-      "tags": ["Latin & dancehall", "2020s pop"]
+      "genres": ["Latin & Reggae", "Pop"],
+      "tags": ["Boy & Girl Bands"]
     },
     {
       "title": "House Tour",
@@ -2979,7 +3237,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=FMt7dwQ35Ro",
       "year": 2025,
       "album": "Man's Best Friend",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Pop", "Disco"]
     },
     {
       "title": "Manchild",
@@ -2988,7 +3246,8 @@
       "startAt": "0:03",
       "year": 2025,
       "album": "Man's Best Friend",
-      "tags": ["2020s pop"]
+      "genres": ["Pop", "Country & Folk"],
+      "tags": ["Break-Up Songs"]
     },
     {
       "title": "Dracula",
@@ -2996,7 +3255,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=RN2gfdBhPUg",
       "year": 2025,
       "album": "Deadbeat",
-      "tags": ["Disco & funk", "2020s pop"]
+      "genres": ["Pop", "Disco"]
     },
     {
       "title": "Flower in a Hurricane",
@@ -3004,7 +3263,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=sTiLUN5Gbmg",
       "year": 2026,
       "album": "Grand Theft Auto VI: The Album",
-      "tags": ["2020s pop", "Film & game music"]
+      "genres": ["Dance & Electronic", "Rock & Metal"],
+      "tags": ["Movies & TV"]
     },
     {
       "title": "SaWaDiKa",
@@ -3012,7 +3272,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=vpfuk1vWqp8",
       "year": 2026,
       "album": "Press Play",
-      "tags": ["2020s pop"]
+      "genres": ["Pop", "Dance & Electronic"]
     }
   ]
 }

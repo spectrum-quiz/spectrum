@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { PlayerCircle } from '../../quiz/player-circle';
 import { Quiz } from '../../quiz/quiz';
+import { Songbook } from '../../songbook/songbook';
 import { YoutubeApi } from '../jukebox/youtube-api';
 import { Stage } from './stage';
 
@@ -25,6 +26,7 @@ describe('Stage', () => {
   let youtubeEvents: PlayerSettings['events'];
   let quiz: Quiz;
   let players: PlayerCircle;
+  let songbook: Songbook;
   let element: HTMLElement;
   let render: () => Promise<void>;
 
@@ -44,12 +46,13 @@ describe('Stage', () => {
 
     players = new PlayerCircle();
     players.welcome('1', 'Anna');
-    const song = { artist: 'Artist', startAtSeconds: 12, tags: ['Rock'] };
+    const song = { artist: 'Artist', startAtSeconds: 12, genres: ['Rock'], tags: [] };
     const songs = [
       { ...song, title: 'Song One', youtubeVideoId: 'video-1' },
       { ...song, title: 'Song Two', youtubeVideoId: 'video-2' },
     ];
-    quiz = Quiz.start({ title: 'Party', songs }, players, {
+    songbook = { title: 'Party', songs };
+    quiz = Quiz.start(songbook, players, {
       rounds: 5,
       songsPerCategory: 1,
       answerSeconds: 10,
@@ -177,7 +180,7 @@ describe('Stage', () => {
     quiz.startListening();
     quiz.reveal();
     await render();
-    quiz = Quiz.resume(structuredClone(quiz.takeNotes()), players);
+    quiz = Quiz.resume(structuredClone(quiz.takeNotes()), songbook, players);
     video.loadVideoById.mockClear();
     await openStage();
     expect(video.loadVideoById).toHaveBeenCalledTimes(1);

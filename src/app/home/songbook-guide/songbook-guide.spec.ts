@@ -16,11 +16,11 @@ describe('SongbookGuide', () => {
     }
   });
 
-  it('shows the categories that result from the tags of the example', async () => {
+  it('shows the categories that result from the example', async () => {
     TestBed.configureTestingModule({ imports: [SongbookGuide], providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(SongbookGuide);
     await fixture.whenStable();
     const categories = (fixture.nativeElement as HTMLElement).querySelector('app-category-picker');
-    expect(categories?.textContent).toMatch(/80s pop\s*2 songs.*Sing along\s*2 songs/s);
+    expect(categories?.textContent).toMatch(/80s\s*2 songs.*Pop\s*2 songs.*Sing along\s*1 song/s);
   });
 });
