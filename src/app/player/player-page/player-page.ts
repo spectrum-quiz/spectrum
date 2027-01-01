@@ -5,12 +5,12 @@ import { OnlineCount } from '../../room/online-count/online-count';
 import { BuzzMessage, PlayerMessage, StealMessage } from '../../room/player-message';
 import { tidyRoomCode } from '../../room/room-code';
 import { RoomVisit } from '../../room/room-visit';
+import { ScreenLight } from '../../room/screen-light';
 import { Button } from '../../ui/button/button';
 import { Logo } from '../../ui/logo/logo';
 import { Handset } from '../handset/handset';
 import { JoinForm, JoinRequest } from '../join-form/join-form';
 import { NameTag } from '../name-tag';
-import { ScreenLight } from '../screen-light';
 
 /**
  * Milliseconds the phone vibrates after the buzzer was pressed.

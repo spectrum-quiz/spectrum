@@ -270,13 +270,17 @@ export class RoomVisit {
    */
   private explainFailure(reason?: string): string {
     if (reason === nobodyThere) {
-      return 'There is no room with this code. Check the code on the host screen.';
+      return (
+        'There is no room with this code. Check the code, and make sure that the host screen is ' +
+        'on and shows the game.'
+      );
     }
     if (this.line && !reason) {
-      // PeerJS knows the room and did not complain, so only the way between the devices is blocked.
+      // PeerJS knows the room and did not complain. Usually, the way between the devices is blocked.
+      // If the host screen is a phone or a tablet, it may also be locked.
       return (
-        'This phone cannot connect to the host screen. Connect both to the same Wi-Fi, but not ' +
-        'to the hotspot of a phone, and try again.'
+        'This phone cannot connect to the host screen. Make sure that the host screen is on and ' +
+        'shows the game. Then connect both to the same Wi-Fi, but not to the hotspot of a phone.'
       );
     }
     return 'The room could not be reached. Check your internet connection and try again.';

@@ -55,7 +55,7 @@ export class Manual {
     {
       question: 'A phone cannot join?',
       answer:
-        'Connect it to the same Wi-Fi as the host screen and switch off mobile data. Networks for guests or companies often keep devices apart.',
+        'Connect it to the same Wi-Fi as the host screen and switch off mobile data. Networks for guests or companies often keep devices apart. If you host on a phone or a tablet, keep it unlocked and this website open.',
     },
     {
       question: 'Lost the connection?',

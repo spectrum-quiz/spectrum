@@ -174,6 +174,9 @@ explanation, not a legal document.
 - The host screen runs the whole game. Its page may be reloaded at any time: the room code, players, teams,
   points and songs stay the same, and all phones return on their own. Then select **Continue the game** on the
   host screen. If this happens while the players are guessing, the song starts again.
+- If the host screen is a phone or a tablet, keep it unlocked and the page open. While it is locked or shows
+  another app, the page stands still: nobody can join, and the players lose their connection until the host
+  comes back. The app keeps the screen switched on if the browser allows it. A laptop is the better choice.
 - Closing the browser tab on the host screen ends the game for good. A new tab always gets a new room.
 - Phones may lose their connection or be reloaded at any time. They get their place in the game back. During
   the game, the host screen and the phones show how many players are online. It takes a few seconds until a

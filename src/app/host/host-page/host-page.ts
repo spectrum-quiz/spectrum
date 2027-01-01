@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OnlineCount } from '../../room/online-count/online-count';
 import { Room } from '../../room/room';
+import { ScreenLight } from '../../room/screen-light';
 import { Button } from '../../ui/button/button';
 import { Dialog } from '../../ui/dialog/dialog';
 import { Logo } from '../../ui/logo/logo';
@@ -33,7 +34,7 @@ import { TeamPlanner } from '../team-planner/team-planner';
     Stage,
     TeamPlanner,
   ],
-  providers: [Room, Quizmaster],
+  providers: [Room, Quizmaster, ScreenLight],
   templateUrl: './host-page.html',
   styleUrl: './host-page.scss',
   host: { '(window:beforeunload)': 'warnBeforeLeaving($event)' },
@@ -64,8 +65,10 @@ export class HostPage {
 
   /**
    * Opens the room right away, so that the players can join as soon as they see the host screen.
+   * The screen stays switched on as long as the page is open.
    */
   constructor() {
+    inject(ScreenLight).keepOn();
     void this.quizmaster.openRoom();
   }
 

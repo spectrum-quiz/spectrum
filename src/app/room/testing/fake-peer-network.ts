@@ -93,6 +93,12 @@ export class FakePeer extends FakeEventSource {
   disconnected = false;
 
   /**
+   * Whether the pretended PeerJS service knows the device, so that others can call it. The service
+   * can forget a device without telling it.
+   */
+  isRegistered = true;
+
+  /**
    * Whether the device was switched off for good.
    */
   destroyed = false;
@@ -142,11 +148,21 @@ export class FakePeer extends FakeEventSource {
   }
 
   /**
+   * Gives up the contact to the pretended PeerJS service. Connections to other devices stay open.
+   */
+  disconnect(): void {
+    this.disconnected = true;
+    this.isRegistered = false;
+    this.emit('disconnected');
+  }
+
+  /**
    * Gets back in touch with the pretended PeerJS service.
    */
   reconnect(): void {
     this.reconnects++;
     this.disconnected = false;
+    this.isRegistered = true;
   }
 
   /**
@@ -189,12 +205,14 @@ export class FakePeerNetwork {
   };
 
   /**
-   * Looks for a device that is switched on.
+   * Looks for a device that is switched on and registered.
    *
    * @param address The address of the device.
    * @returns The device, or `undefined` if nobody can be reached there.
    */
   find(address: string): FakePeer | undefined {
-    return this.peers.find((peer) => peer.address === address && !peer.destroyed);
+    return this.peers.find(
+      (peer) => peer.address === address && peer.isRegistered && !peer.destroyed,
+    );
   }
 }

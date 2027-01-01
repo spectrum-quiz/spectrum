@@ -1,4 +1,4 @@
-import { DestroyRef, Injectable, inject, signal } from '@angular/core';
+import { DOCUMENT, DestroyRef, Injectable, inject, signal } from '@angular/core';
 import type { DataConnection, Peer } from 'peerjs';
 import { Subject } from 'rxjs';
 import { GameSnapshot } from './game-snapshot';
@@ -63,6 +63,11 @@ export class Room {
    * Creates the "telephone" that phones call to enter the room.
    */
   private readonly createPeer = inject(peerFactory);
+
+  /**
+   * The web page. It knows whether the host is currently looking at it.
+   */
+  private readonly document = inject(DOCUMENT);
 
   /**
    * The telephone of the room, or `null` before the room was opened.
@@ -136,10 +141,16 @@ export class Room {
   doorkeeper: Doorkeeper = () => true;
 
   /**
-   * Makes sure the room is closed when the screen it belongs to disappears.
+   * Starts watching whether the host looks at the page, and makes sure the room is closed when the
+   * screen it belongs to disappears.
    */
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.peer?.destroy());
+    const registerAgain = () => this.registerAgainAfterBreak();
+    this.document.addEventListener('visibilitychange', registerAgain);
+    inject(DestroyRef).onDestroy(() => {
+      this.document.removeEventListener('visibilitychange', registerAgain);
+      this.peer?.destroy();
+    });
   }
 
   /**
@@ -256,6 +267,23 @@ export class Room {
         peer.reconnect();
       }
     }, reconnectDelay);
+  }
+
+  /**
+   * Registers the room with the PeerJS service once more when the host comes back to the page. If
+   * the host screen is a phone that was locked or showed another app, the service may have
+   * forgotten the room without any notice. New players would then be told that it does not exist.
+   * Players inside the room do not notice any of this.
+   */
+  private registerAgainAfterBreak(): void {
+    const peer = this.peer;
+    if (this.document.visibilityState !== 'visible' || this.status() !== 'open' || !peer) {
+      return;
+    }
+
+    // The telephone may still believe that it is in contact with the service, so it is not asked.
+    peer.disconnect();
+    peer.reconnect();
   }
 
   /**

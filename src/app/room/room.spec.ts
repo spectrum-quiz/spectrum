@@ -271,4 +271,27 @@ describe('Room and RoomVisit', () => {
     await vi.advanceTimersByTimeAsync(3000);
     expect(peer.reconnects).toBe(1);
   });
+
+  it('can be found again after the host screen was asleep, and nobody has to leave', async () => {
+    await enter();
+    // In this test, Anna's phone shows the same page as the host screen and therefore also believes
+    // that it was asleep. It calls again, but must not hang up before.
+    network.peers[1].destroy = () => undefined;
+    network.peers[0].isRegistered = false;
+    const lateVisit = TestBed.runInInjectionContext(() => new RoomVisit());
+    lateVisit.enter({ roomCode: room.code(), playerId: 'ben', name: 'Ben' });
+    await settle();
+    expect(lateVisit.problem()).toContain('no room with this code');
+
+    document.dispatchEvent(new Event('visibilitychange'));
+    lateVisit.enter({ roomCode: room.code(), playerId: 'ben', name: 'Ben' });
+    await settle();
+    expect(lateVisit.status()).toBe('inside');
+    expect(departures).toEqual([]);
+
+    // The repeated registration must not be mistaken for a lost one a moment later.
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(network.peers[0].reconnects).toBe(1);
+    lateVisit.leave();
+  });
 });
