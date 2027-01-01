@@ -278,6 +278,7 @@ describe('Quizmaster', () => {
   it('continues the quiz after the page was reloaded', async () => {
     await quizmaster.openRoom();
     quizmaster.answerSeconds.set(20);
+    quizmaster.isStealingAllowed.set(false);
     quizmaster.players.teams.prepare();
     const [team] = quizmaster.players.teams.teams();
     hear('1', { type: 'join', playerId: '1', name: 'Anna' });
@@ -292,6 +293,7 @@ describe('Quizmaster', () => {
     await quizmaster.openRoom();
     expect(quizmaster.isInterrupted()).toBe(true);
     expect(announce()).toMatchObject({ phase: 'cueing', players: [], answerSeconds: 20 });
+    expect(quizmaster.isStealingAllowed()).toBe(false);
     expect(latestNotes?.roomKey).toEqual(roomKey);
     expect(quizmaster.quiz()?.song()).toEqual(song);
 

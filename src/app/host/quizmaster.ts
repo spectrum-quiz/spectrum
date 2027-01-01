@@ -76,12 +76,19 @@ export class Quizmaster {
   readonly answerSeconds = signal(10);
 
   /**
+   * Whether players may steal the answer from the one who has pressed the buzzer. The host can
+   * change it before the quiz starts.
+   */
+  readonly isStealingAllowed = signal(true);
+
+  /**
    * The rules for the next quiz.
    */
   private readonly rules = computed<HouseRules>(() => ({
     rounds: this.rounds(),
     songsPerCategory: this.songsPerCategory(),
     answerSeconds: this.answerSeconds(),
+    isStealingAllowed: this.isStealingAllowed(),
   }));
 
   /**
@@ -245,6 +252,7 @@ export class Quizmaster {
     this.rounds.set(notes.rules.rounds);
     this.songsPerCategory.set(notes.rules.songsPerCategory);
     this.answerSeconds.set(notes.rules.answerSeconds);
+    this.isStealingAllowed.set(notes.rules.isStealingAllowed);
     this.players.restore(notes.players);
     if (notes.quiz) {
       const quiz = Quiz.resume(notes.quiz, this.players);

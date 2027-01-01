@@ -4,6 +4,7 @@ import { ConnectionWarning } from '../../room/connection-warning/connection-warn
 import { Button } from '../../ui/button/button';
 import { Panel } from '../../ui/panel/panel';
 import { Slider } from '../../ui/slider/slider';
+import { Switch } from '../../ui/switch/switch';
 import { Tag } from '../../ui/tag/tag';
 import { Invitation } from '../invitation/invitation';
 import { LeaderPicker } from '../leader-picker/leader-picker';
@@ -27,6 +28,7 @@ import { SongbookPicker } from '../songbook-picker/songbook-picker';
     RoomDoor,
     Slider,
     SongbookPicker,
+    Switch,
     Tag,
   ],
   templateUrl: './lobby.html',

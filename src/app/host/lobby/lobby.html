@@ -19,7 +19,15 @@
 
     @if (quizmaster.songbook()) {
       <sp-panel labelledBy="rules-heading">
-        <h2 id="rules-heading" class="mb-2 text-xl font-semibold tracking-tight">Rules</h2>
+        <div class="mb-2 flex items-center justify-between gap-4">
+          <h2 id="rules-heading" class="text-xl font-semibold tracking-tight">Rules</h2>
+          <!-- The negative margin keeps the row as low as the headings of the other boxes. -->
+          <sp-switch
+            class="-my-2"
+            label="Players may steal answers"
+            [(checked)]="quizmaster.isStealingAllowed"
+          />
+        </div>
         <div class="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-x-6 gap-y-4">
           <sp-slider label="Rounds" [min]="1" [max]="50" [(value)]="quizmaster.rounds" />
           <sp-slider

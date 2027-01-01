@@ -5,7 +5,7 @@ describe('Logbook', () => {
   const notes: GameNotes = {
     roomKey: { code: 'KQTB', secret: 'secret' },
     songbook: null,
-    rules: { rounds: 10, songsPerCategory: 1, answerSeconds: 10 },
+    rules: { rounds: 10, songsPerCategory: 1, answerSeconds: 10, isStealingAllowed: true },
     players: {
       players: [],
       turns: [],

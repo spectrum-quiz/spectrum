@@ -53,6 +53,7 @@ describe('Stage', () => {
       rounds: 5,
       songsPerCategory: 1,
       answerSeconds: 10,
+      isStealingAllowed: true,
     });
     await openStage();
   });

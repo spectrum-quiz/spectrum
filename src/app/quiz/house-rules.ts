@@ -18,4 +18,9 @@ export interface HouseRules {
    * Number of seconds a player has to say the answer after pressing the buzzer.
    */
   readonly answerSeconds: number;
+
+  /**
+   * Whether other players may steal the answer from the one who has pressed the buzzer.
+   */
+  readonly isStealingAllowed: boolean;
 }

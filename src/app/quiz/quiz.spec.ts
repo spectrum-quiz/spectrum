@@ -10,14 +10,14 @@ describe('Quiz', () => {
   /**
    * Starts a game with three songs in two categories.
    */
-  function createQuiz(songsPerCategory: number, rounds = 50): Quiz {
+  function createQuiz(songsPerCategory: number, rounds = 50, isStealingAllowed = true): Quiz {
     return Quiz.start(
       {
         title: 'Party',
         songs: [createSong('A', 'Rock'), createSong('B', 'Rock'), createSong('C', 'Pop')],
       },
       players,
-      { rounds, songsPerCategory, answerSeconds },
+      { rounds, songsPerCategory, answerSeconds, isStealingAllowed },
     );
   }
 
@@ -205,6 +205,14 @@ describe('Quiz', () => {
       expect(listThieves()).toEqual([]);
     });
 
+    it('lets nobody steal if the group has agreed to play without it', () => {
+      quiz = createQuiz(1, 50, false);
+      letAnnaAnswer();
+      expect(listThieves()).toEqual([]);
+      quiz.steal(players.find('2')!);
+      expect(quiz.answeringPlayer()?.name()).toBe('Anna');
+    });
+
     it('protects players from their own team, and from people without a team', () => {
       players.welcome('3', 'Cleo');
       players.welcome('4', 'Dan');
@@ -312,7 +320,7 @@ describe('Quiz', () => {
   });
 
   it('never plays a song twice, even if it belongs to several categories', () => {
-    const rules = { rounds: 50, songsPerCategory: 1, answerSeconds };
+    const rules = { rounds: 50, songsPerCategory: 1, answerSeconds, isStealingAllowed: true };
     const songs = [createSong('A', 'Rock', 'Party'), createSong('B', 'Party')];
     quiz = Quiz.start({ title: 'Party', songs }, players, rules);
     expect(quiz.roundCount).toBe(2);
@@ -324,7 +332,7 @@ describe('Quiz', () => {
     const songs = ['A', 'B', 'C', 'D'].map((title, index) =>
       createSong(title, index < 2 ? 'Rock' : 'Pop'),
     );
-    const rules = { rounds: 50, songsPerCategory: 1, answerSeconds };
+    const rules = { rounds: 50, songsPerCategory: 1, answerSeconds, isStealingAllowed: true };
     quiz = Quiz.start({ title: 'Party', songs }, players, rules);
     const findAvailable = () =>
       quiz.categories().flatMap(({ name, isAvailable }) => (isAvailable ? [name] : []));

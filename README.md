@@ -19,6 +19,8 @@ rules that all code in this repository follows. Coding agents find their instruc
    - **Rounds:** how often somebody chooses a category before the game is over (up to 50).
    - **Songs per category:** how many songs are played in each round (up to 25).
    - **Time to answer:** 5 to 30 seconds.
+   - **Players may steal answers:** whether others can answer instead if they think that an answer is wrong.
+     Switch it off to play without stealing.
 3. If you want to play in teams, select **Make teams** and type in a name for each of them. You can do this
    before or after the players have joined.
 4. All players scan the QR code with their phones, or open the app and type in the room code. Everybody enters

@@ -164,14 +164,18 @@ export class Quiz {
   readonly answeringPlayer = computed(() => this.givenAnswers().at(-1)?.player ?? null);
 
   /**
-   * Everybody who may steal the answer right now. This is possible once per song, as soon as the
-   * first player has had {@link secondsBeforeStealing} for themselves. Nobody can steal from their
-   * own team.
+   * Everybody who may steal the answer right now. If the {@link rules} allow it, this is possible
+   * once per song, as soon as the first player has had {@link secondsBeforeStealing} for
+   * themselves. Nobody can steal from their own team.
    */
   readonly possibleThieves = computed<readonly Player[]>(() => {
-    const secondsGone = this.rules.answerSeconds - this.secondsLeft();
+    if (!this.rules.isStealingAllowed || this.phase() !== 'answering') {
+      return [];
+    }
+
     const [firstAnswer, stolenAnswer] = this.givenAnswers();
-    if (this.phase() !== 'answering' || stolenAnswer || secondsGone < secondsBeforeStealing) {
+    const secondsGone = this.rules.answerSeconds - this.secondsLeft();
+    if (stolenAnswer || secondsGone < secondsBeforeStealing) {
       return [];
     }
 
